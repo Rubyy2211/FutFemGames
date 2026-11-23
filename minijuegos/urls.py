@@ -5,7 +5,7 @@ urlpatterns = [
     path('', views.index, name='index'),
     path('minigames', views.minijuegos, name='minijuegos'),
     path('loading', views.loading),
-    path('nosotros', views.nosotros, name='nosotros'),
+    #path('nosotros', views.nosotros, name='nosotros'),
     path('minigames/career', views.futfemTrajectory),
     path('minigames/grid', views.futfemGrid),
     path('minigames/bingo', views.futfemBingo),

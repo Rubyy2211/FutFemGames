@@ -246,7 +246,9 @@ async function companyerasPerder() {
     }, 1000);
 }
 
-const texto = '"Futfem Relations" es un juego en el que los jugadores deben adivinar el nombre de una jugadora de fútbol basándose en sus compañeras a lo largo de su carrera. El juego presenta una serie de pistas sobre compañeras con las que la jugadora ha jugado, y el objetivo es identificar correctamente a la jugadora lo más rápido posible. ¡Pon a prueba tus conocimientos!';
+const texto = gettext(
+  'Adivina la futbolista misteriosa a partir de las compañeras con las que compartió vestuario. ¡Resuélvelo lo más rápido posible y mantén tu racha!'
+);
 const imagen = '/static/img/ComingSoon.webp';
 play().then(r => r);
 async function play() {
@@ -258,7 +260,7 @@ async function play() {
     if (comprobarRachaResult.result === false) {
         console.log('Racha rota, actualizando...');
         const {updateRacha} = await import("/static/usuarios/js/rachas.js");
-        await updateRacha(5, 0, 'loss'+ultimaRespuesta.ultima_respuesta);
+        await updateRacha(5, 0, '');
     }
 
     const lastAnswer= localStorage.getItem('Attr8');

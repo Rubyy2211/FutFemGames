@@ -1,97 +1,12 @@
-/*const buttons = document.querySelectorAll('.game-button');
-const expo = document.getElementById('juego-expo');
-const expoTitulo = document.getElementById('juego-titulo');
-const expoParrafo = document.getElementById('juego-parrafo');
-const expoImagen = document.getElementById('juego-imagen');
-const webButtons = document.querySelectorAll('.web-button');*/
-const hoverSound = new Audio('/static/sounds/hover2.mp3');
-
-/*webButtons.forEach(card => {
-  // Buscamos la imagen dentro de la etiqueta picture de ESTE botón web
-  const innerImg = card.querySelector('picture img');
-
-  // ENTRAR: Suena el audio y escalamos la imagen interna con GSAP
-  card.addEventListener('mouseenter', () => {
-    hoverSound.currentTime = 0;
-    hoverSound.play();
-
-    if (innerImg) {
-      gsap.to(innerImg, { 
-        scale: 1.05,        // Cambia este valor si quieres que se estire más o menos
-        duration: 0.4, 
-        ease: "power2.out" 
-      });
-    }
-  });
-
-  // SALIR: Restauramos la imagen a su tamaño original (scale: 1)
-  card.addEventListener('mouseleave', () => {
-    if (innerImg) {
-      gsap.to(innerImg, { 
-        scale: 1, 
-        duration: 0.3, 
-        ease: "power2.out" 
-      });
-    }
-  });
-});
-
-buttons.forEach(card => {
-  card.addEventListener('mouseenter', () => {
-    // 1. Extraer datos del dataset del botón
-    const { bg, titulo, descripcion, img } = card.dataset;
-
-    // 2. Actualizar contenido de la expo
-    expoTitulo.textContent = titulo;
-    expoParrafo.textContent = descripcion;
-    expoImagen.src = img;
-
-    // 3. Cambiar fondo y mostrar contenedor con GSAP
-    gsap.to(expo, {
-      duration: 0.4,
-      autoAlpha: 1, // Esto maneja visibility y opacity a la vez
-      backgroundImage: `linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0)), url(${bg})`,
-      display: 'flex', // Asegura que se vea si estaba en none
-      ease: "power2.out"
-    });
-
-    // --- Tu lógica previa de hoverSound y opacidad de otros botones ---
-    hoverSound.currentTime = 0;
-    hoverSound.play();
-
-    buttons.forEach(other => {
-      if (other !== card) gsap.to(other, { opacity: 1, duration: 0.3 });
-    });
-    gsap.to(card, { scale: 1.05, duration: 0.3 });
-  });
-
-  card.addEventListener('mouseleave', () => {
-    // Opcional: Ocultar la expo al salir del botón o dejar la última seleccionada
-    // Si quieres que desaparezca:
-    /*
-    gsap.to(expoContainer, { autoAlpha: 0, duration: 0.3 });
-    */
-
-    // Restaurar botones
-    //gsap.to(card, { scale: 1, duration: 0.3 });
-    //buttons.forEach(other => {
-    //  gsap.to(other, { opacity: 1, duration: 0.3 });
-    //});
-  //});
-//});
-
 // 1. ANIMACIÓN DE ENTRADA (Zoom Out de llegada)
-// Función para ejecutar la animación de entrada (Zoom Out)
 function animateIn() {
-  gsap.fromTo('#container-index', 
-    { scale: 1.3, opacity: 0 }, // Estado inicial
-    { scale: 1, opacity: 1, duration: 0.5, ease: 'power2.out' } // Estado final
+  gsap.fromTo('#container-index',
+    { scale: 1.3, opacity: 0 },
+    { scale: 1, opacity: 1, duration: 0.5, ease: 'power2.out' }
   );
 }
 
-// 1. ANIMACIÓN DE ENTRADA (Carga inicial y Navegación Atrás/Adelante)
 window.addEventListener('pageshow', (event) => {
-  // event.persisted es true si la página se recuperó desde el BFCache (botón Atrás)
   if (event.persisted) {
     animateIn();
   }
@@ -101,40 +16,21 @@ document.addEventListener('DOMContentLoaded', () => {
   animateIn();
 });
 
-// 2. ANIMACIÓN DE SALIDA (Zoom In al hacer clic)
-document.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', (e) => {
-    const href = link.getAttribute('href');
+// Helper para detectar móvil o dispositivo sin hover real
+const esMovilOTactil = () =>
+  window.matchMedia('(hover: none), (max-width: 768px)').matches;
 
-    // Ignorar anclas (#), enlaces externos en pestaña nueva y javascript:
-    if (href && !href.startsWith('#') && !href.startsWith('javascript:') && link.target !== '_blank') {
-      e.preventDefault();
-
-      gsap.to('#container-index', {
-        scale: 1.5,
-        opacity: 0,
-        duration: 0.4,
-        ease: 'power2.in',
-        onComplete: () => {
-          window.location.href = href;
-        }
-      });
-    }
-  });
-});
-
-
-// ANIMACION MENÚ PRINCIPAL
+// ANIMACIÓN MENÚ PRINCIPAL
 const selectorLinks = document.querySelectorAll('#selector a');
+const panelsStack = document.querySelector('.panels-stack');
 const dynamicBg = document.getElementById('dynamic-bg');
 const defaultSection = document.getElementById('default');
 const hoverSections = document.querySelectorAll('#juegos, #wiki, #online, #nosotros');
 
-// Variables para rastrear el estado activo
 let currentActiveSection = defaultSection;
 let currentActiveLink = null;
 
-// 1. Estado inicial de secciones y sus .panel-info
+// Estado inicial de secciones y sus .panel-info
 gsap.set(hoverSections, { autoAlpha: 0, display: 'none', y: 10 });
 
 hoverSections.forEach(sec => {
@@ -148,8 +44,103 @@ if (defaultSection) {
   gsap.set(defaultInfos, { autoAlpha: 1, y: 0 });
 }
 
+// Función centralizada para activar una opción del menú (PC hover o móvil tap)
+function activarOpcion(link) {
+  const dataSection = link.getAttribute('data-section');
+  const href = link.getAttribute('href');
+  let targetId = dataSection ? `#${dataSection}` : href;
+
+  if (!targetId) {
+    const text = link.querySelector('p')?.textContent.trim().toLowerCase();
+    if (text) targetId = `#${text}`;
+  }
+
+  const targetSection = targetId && targetId.startsWith('#')
+    ? document.querySelector(targetId)
+    : null;
+
+  if (typeof hoverSound !== 'undefined') {
+    hoverSound.currentTime = 0;
+    hoverSound.play().catch(() => {});
+  }
+
+  // 1. Gestión de clase active y esquinas neón
+  selectorLinks.forEach(otherLink => {
+    gsap.killTweensOf(otherLink);
+
+    if (otherLink === link) {
+      otherLink.classList.add('active');
+      gsap.to(otherLink, {
+        "--arrowOpacity": 1,
+        "--arrowScale": 1,
+        "--arrowYTop": "0px",
+        "--arrowYBottom": "0px",
+        duration: 0.3,
+        ease: "back.out(1.7)"
+      });
+    } else {
+      otherLink.classList.remove('active');
+      gsap.to(otherLink, {
+        "--arrowOpacity": 0,
+        "--arrowScale": 1.5,
+        "--arrowYTop": "-25px",
+        "--arrowYBottom": "25px",
+        duration: 0.2,
+        ease: "power2.in"
+      });
+    }
+  });
+
+  currentActiveLink = link;
+
+  // 2. Cambio de fondo dinámico
+  const newBg = link.dataset.bg;
+  if (newBg && dynamicBg) {
+    gsap.killTweensOf(dynamicBg);
+    gsap.to(dynamicBg, {
+      opacity: 0,
+      duration: 0.15,
+      ease: "power1.in",
+      onComplete: () => {
+        dynamicBg.style.backgroundImage = `url('${newBg}')`;
+        gsap.to(dynamicBg, { opacity: 1, duration: 0.35, ease: "power2.out" });
+      }
+    });
+  }
+
+  // 3. Cambio de sección panel
+  if (targetSection && targetSection !== currentActiveSection) {
+    if (currentActiveSection) {
+      gsap.killTweensOf(currentActiveSection);
+      gsap.to(currentActiveSection, {
+        autoAlpha: 0,
+        display: 'none',
+        y: -10,
+        duration: 0.15
+      });
+    }
+
+    const panelInfos = targetSection.querySelectorAll('.panel-info');
+    if (panelInfos.length > 0) {
+      gsap.set(panelInfos, { autoAlpha: 1, y: 0 });
+    }
+
+    gsap.killTweensOf(targetSection);
+    gsap.set(targetSection, { y: 15 });
+    gsap.to(targetSection, {
+      duration: 0.35,
+      autoAlpha: 1,
+      display: 'flex',
+      y: 0,
+      delay: 0.1,
+      ease: "power2.out"
+    });
+
+    currentActiveSection = targetSection;
+  }
+}
+
 selectorLinks.forEach(link => {
-  // Inicializar variables CSS de las esquinas neón
   gsap.set(link, {
     "--arrowOpacity": 0,
     "--arrowScale": 1.5,
@@ -157,97 +148,60 @@ selectorLinks.forEach(link => {
     "--arrowYBottom": "25px"
   });
 
-  const href = link.getAttribute('href');
-  const targetId = link.getAttribute('data-section') ? `#${link.getAttribute('data-section')}` : link.getAttribute('href');
-  const targetSection = targetId && targetId.startsWith('#') ? document.querySelector(targetId) : null;
-  
-  if (!targetId) {
-    const text = link.querySelector('p')?.textContent.trim().toLowerCase();
-    if (text) targetId = `#${text}`;
-  }
-
-
+  // Escritorio: activa con hover
   link.addEventListener('mouseenter', () => {
-    // Sonido hover
-    if (typeof hoverSound !== 'undefined') {
-      hoverSound.currentTime = 0;
-      hoverSound.play();
+    if (!esMovilOTactil()) {
+      activarOpcion(link);
+    }
+  });
+
+  // Móvil / táctil: abre el panel y lleva la vista hacia él; segundo toque en ruta navega
+  link.addEventListener('click', (e) => {
+    if (!esMovilOTactil()) return;
+
+    const href = link.getAttribute('href');
+    const esRutaInterna = href && href.startsWith('/');
+    const yaEstabaActivo = currentActiveLink === link && link.classList.contains('active');
+
+    if (esRutaInterna && yaEstabaActivo) {
+      return; // Permite que el listener de salida navegue en el segundo toque
     }
 
-    // 🟢 1. GESTIÓN DE CLASE ACTIVE Y ESQUINAS NEÓN
-    selectorLinks.forEach(otherLink => {
-      gsap.killTweensOf(otherLink); // Detiene animaciones en curso
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    activarOpcion(link);
 
-      if (otherLink === link) {
-        // Añadir clase active al botón actual
-        otherLink.classList.add('active');
+    // Lleva suavemente hacia la pila de paneles para ver el contenido y su botón de acceso
+    setTimeout(() => {
+      panelsStack?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  });
+});
 
-        // Encender únicamente el botón activo con GSAP
-        gsap.to(otherLink, {
-          "--arrowOpacity": 1,
-          "--arrowScale": 1,
-          "--arrowYTop": "0px",
-          "--arrowYBottom": "0px",
-          duration: 0.3,
-          ease: "back.out(1.7)"
-        });
-      } else {
-        // Quitar clase active a los demás
-        otherLink.classList.remove('active');
+// 2. ANIMACIÓN DE SALIDA (Zoom In al hacer clic en enlaces internos de la misma pestaña)
+document.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href');
+    const esEnlaceExternoHttp = href && /^https?:\/\//i.test(href) && !href.startsWith(window.location.origin);
 
-        // Apagar todos los demás
-        gsap.to(otherLink, {
-          "--arrowOpacity": 0,
-          "--arrowScale": 1.5,
-          "--arrowYTop": "-25px",
-          "--arrowYBottom": "25px",
-          duration: 0.2,
-          ease: "power2.in"
-        });
-      }
-    });
+    if (
+      href &&
+      !href.startsWith('#') &&
+      !href.startsWith('javascript:') &&
+      !esEnlaceExternoHttp &&
+      link.target !== '_blank'
+    ) {
+      e.preventDefault();
 
-    currentActiveLink = link;
-
-    // 2. CAMBIO DE FONDO DINÁMICO
-    const newBg = link.dataset.bg;
-    if (newBg && dynamicBg) {
-      gsap.killTweensOf(dynamicBg);
-      gsap.to(dynamicBg, {
+      gsap.to('#container-index', {
+        scale: 1.5,
         opacity: 0,
-        duration: 0.15,
-        ease: "power1.in",
+        duration: 0.4,
+        ease: 'power2.in',
         onComplete: () => {
-          dynamicBg.style.backgroundImage = `url('${newBg}'`;
-          gsap.to(dynamicBg, { opacity: 1, duration: 0.35, ease: "power2.out" });
+          window.location.href = href;
         }
       });
     }
-
-    // 3. CAMBIO DE SECCIÓN PANEL
-    if (targetSection && targetSection !== currentActiveSection) {
-            if (currentActiveSection) {
-                gsap.killTweensOf(currentActiveSection);
-                gsap.to(currentActiveSection, { 
-                    autoAlpha: 0, 
-                    display: 'none', 
-                    y: -10, 
-                    duration: 0.15 
-                });
-            }
-
-            gsap.killTweensOf(targetSection);
-            gsap.set(targetSection, { y: 15 });
-            gsap.to(targetSection, {
-                duration: 0.35,
-                autoAlpha: 1,
-                display: 'flex',
-                y: 0,
-                delay: 0.1,
-                ease: "power2.out"
-            });
-
-            currentActiveSection = targetSection;
-        }
   });
 });

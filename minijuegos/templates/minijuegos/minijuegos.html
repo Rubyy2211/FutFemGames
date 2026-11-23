@@ -98,7 +98,6 @@
                      <!-- Estado de los diarios -->
                     <div id="daily-games-status">
                         <div id="daily-games-status-text">
-                            <span id="daily-status-icon">🎮</span>
                             <span id="daily-status-message">
                                 {% trans "Juega los diarios de hoy" %}
                             </span>
@@ -111,11 +110,11 @@
                     </div>
 
                     <div class="row sibling-fade d-flex justify-content-center">
-                        {% include 'partials/game_card.html' with racha_id="racha-1" destino_js="/minigames/career" imagen="img/career-logo.webp" titulo=_("Futfem Career") descripcion=_("Descubre una jugadora por su trayectoria") %}
-                        {% include 'partials/game_card.html' with racha_id="racha-4" destino_js="/minigames/grid" imagen="img/grid-logo.webp" imagen_hover="img/grid1.webp" titulo=_("Futfem Grid") descripcion=_("Completa el grid de Futfem") %}
-                        {% include 'partials/game_card.html' with racha_id="racha-6" destino_js="/minigames/bingo" imagen="img/bingo-logo.webp" imagen_hover="img/Bingo.webp" titulo=_("Futfem Bingo") descripcion=_("Juega el bingo de Futfem") %}
-                        {% include 'partials/game_card.html' with racha_id="racha-3" destino_js="/minigames/guess" imagen="img/guess-logo.webp" titulo=_("Futfem Guess") descripcion=_("Adivina la jugadora de Futfem") %}
-                        {% include 'partials/game_card.html' with racha_id="racha-5" destino_js="/minigames/mates" imagen="img/bingo-logo.webp" titulo=_("Futfem Mates") descripcion=_("Descubre la jugadora por sus compañeras") %}        
+                        {% include 'partials/game_card.html' with racha_id="racha-1" destino_js="/minigames/career" imagen="img/career-logo.webp" titulo=_("Futfem Career") descripcion=_("Adivina la jugadora según los clubes en los que ha jugado") %}
+                        {% include 'partials/game_card.html' with racha_id="racha-4" destino_js="/minigames/grid" imagen="img/grid-logo.webp" imagen_hover="img/grid1.webp" titulo=_("Futfem Grid") descripcion=_("Rellena cada casilla combinando equipos") %}
+                        {% include 'partials/game_card.html' with racha_id="racha-6" destino_js="/minigames/bingo" imagen="img/bingo-logo.webp" imagen_hover="img/Bingo.webp" titulo=_("Futfem Bingo") descripcion=_("Marca jugadoras que cumplan las categorías del cartón") %}
+                        {% include 'partials/game_card.html' with racha_id="racha-3" destino_js="/minigames/guess" imagen="img/guess-logo.webp" titulo=_("Futfem Guess") descripcion=_("Elige una jugadora y afina con 6 pistas: equipo, país, altura, pie, edad y posición") %}
+                        {% include 'partials/game_card.html' with racha_id="racha-5" destino_js="/minigames/mates" imagen="img/bingo-logo.webp" titulo=_("Futfem Mates") descripcion=_("Adivina la jugadora a partir de quienes compartieron vestuario con ella") %}        
                         <div class="col-md-4" style="display: none;">
                             <div class="game-button glow" onclick="redireccionarA('XI_Clubs')">
                                 <img src="{% static 'img/ComingSoon.png' %}" alt="Game 3">

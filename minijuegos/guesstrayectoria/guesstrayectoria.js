@@ -36,7 +36,7 @@ async function iniciar(dificultad) {
 
     if(ultimaRespuesta.ultima_respuesta === jugadoraId){
         console.log('Se ha guardado la respuesta'); 
-        localStorage.setItem('Attr1', ultimaRespuesta);
+        localStorage.setItem('Attr1', ultimaRespuesta.ultima_respuesta);
     }
 
     if(ultimaRespuesta.ultima_respuesta === 'loss'+jugadoraId){
@@ -87,14 +87,14 @@ async function play() {
     if (comprobarRachaResult.result === false) {
         console.log('Racha rota, actualizando...');
         const {updateRacha} = await import("/static/usuarios/js/rachas.js");
-        await updateRacha(1, 0, 'loss'+ultimaRespuesta.ultima_respuesta);
+        await updateRacha(1, 0, '');
     }
 
     let jugadora = await fetchData(1);
     jugadoraId = jugadora.idJugadora.toString(); // Convertir a string para comparación segura
     const res = localStorage.getItem('res1');
 
-    const texto = gettext('Adivina la Jugadora de Fútbol es un juego de trivia donde debes identificar a una futbolista según los equipos en los que ha jugado. Usa las pistas, demuestra tu conocimiento y compite para ver quién acierta más.');
+    const texto = gettext('Sigue la trayectoria de la jugadora escudo a escudo y descubre de quién se trata. Demuestra cuánto sabes de fútbol femenino y mantén tu racha.');
     const imagen = '/static/img/trayectoria.png';
     const {crearPopupInicialJuego} = await import("/static/js/games/funciones-comunes.js");
     if(ultimaRespuesta.ultima_respuesta && ultimaRespuesta.ultima_respuesta === jugadoraId){       

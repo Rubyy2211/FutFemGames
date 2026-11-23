@@ -371,6 +371,9 @@ h2[data-game-title="Futfem Mates"]{
 }
 
 @media (max-width: 768px) {
+    #daily-games-status-text{
+        display: none !important;
+    }
     #container-index {
         padding-inline: 0 !important;
         padding-bottom: 10px !important;

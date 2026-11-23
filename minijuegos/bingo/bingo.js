@@ -111,7 +111,7 @@ async function play() {
     if (comprobarRachaResult.result === false) {
         console.log('Racha rota, actualizando...');
         const {updateRacha} = await import("/static/usuarios/js/rachas.js");
-        await updateRacha(6, 0, 'loss'+ultimaRespuesta.ultima_respuesta);
+        await updateRacha(6, 0, '');
     }
 
     jugadora = await fetchData(6);
@@ -120,7 +120,7 @@ async function play() {
     ligas = [jugadora.ligas[0], jugadora.ligas[1], jugadora.ligas[2]];
     idres = paises.map(String).concat(clubes.map(String), ligas.map(String)).join('');
     const res = localStorage.getItem('res6');
-    const texto = gettext('¡Pon a prueba tu memoria en "Futfem Bingo"! En este juego recibirás jugadoras al azar y deberás colocarlas en las casillas de país, equipo o liga que coincidan con su trayectoria. Cada jugadora tiene varias características, y tu objetivo es encajarla correctamente en el tablero. Gana quien logre completar su tarjeta como en un bingo tradicional, ¡pero con fútbol femenino!');
+    const texto = gettext('Recibe futbolistas al azar y colócalas en las casillas de equipo, país o liga que encajen con su trayectoria. ¡Llena el tablero y canta bingo!');
     const imagen = '/static/img/Bingo.webp';
     const {crearPopupInicialJuego} = await import('/static/js/games/funciones-comunes.js');
     if(ultimaArray && ultimaArray[ultimaArray.length - 1].answer === idres){

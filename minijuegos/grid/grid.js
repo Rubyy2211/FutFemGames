@@ -125,7 +125,7 @@ export async function play() {
     if (comprobarRachaResult.result === false) {
         console.log('Racha rota, actualizando...');
         const {updateRacha} = await import("/static/usuarios/js/rachas.js");
-        await updateRacha(4, 0, 'loss'+ultimaRespuesta.ultima_respuesta);
+        await updateRacha(4, 0, ultimaRespuesta.ultima_respuesta);
     }
 
     let jugadora = await fetchData(4);
@@ -139,7 +139,7 @@ export async function play() {
     filas = [jugadora.club1, jugadora.club2, jugadora.club3];
     idres = columnas.map(String).concat(filas.map(String)).join('');
     const res = localStorage.getItem('res4');
-    const texto = gettext('¡Pon a prueba tu conocimiento! Rellena la cuadrícula con nombres de jugadoras que hayan militado en los dos equipos que coinciden en cada celda (fila y columna). ¡Completa el tablero y demuestra que eres quien más sabe de fútbol femenino!');
+    const texto = gettext('Cruza los equipos de cada fila y columna y completa el tablero con las jugadoras exactas. ¡Demuestra tu dominio del fútbol femenino y mantén tu racha!');
     const imagen = '/static/img/grid.webp';
     const titulo = gettext('Futfem Grid');
     if(ultimaArray && ultimaArray[ultimaArray.length - 1].answer === idres){

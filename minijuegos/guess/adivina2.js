@@ -3,7 +3,9 @@ import { handleAutocompletePlayer, cargarJugadoraDatos } from "/static/futfem/js
 import { Ganaste, crearPopupInicialJuego } from "/static/js/games/funciones-comunes.js";
 import { victory } from "/static/js/sounds.js";
 
-const texto = 'Guess Player" es un juego de trivia en el que los jugadores deben adivinar el nombre de una jugadora de fútbol basándose en los equipos en los que ha jugado a lo largo de su carrera. El juego presenta una serie de pistas sobre los clubes y selecciones nacionales en los que la jugadora ha jugado, y el objetivo es identificar correctamente a la jugadora lo más rápido posible. A medida que avanzas, las pistas se hacen más desafiantes y los jugadores deben demostrar su conocimiento sobre el fútbol femenino y sus estrellas. ¡Pon a prueba tus conocimientos y compite para ver quién adivina más jugadoras correctamente!';
+const texto = gettext(
+  'Elige una jugadora y usa las 6 pistas para afinar: descubre qué coincide y si es mayor o más alta que tu intento. ¡Tienes 10 intentos para adivinarla y mantener tu racha!'
+);
 const imagen = '/static/img/ComingSoon.webp';
 const btn = document.getElementById('botonVerificar');
 const div = document.getElementById('game-results');
@@ -84,7 +86,7 @@ async function play() {
     if (comprobarRachaResult.result === false) {
         console.log('Racha rota, actualizando...');
         const {updateRacha} = await import("/static/usuarios/js/rachas.js");
-        await updateRacha(3, 0, 'loss'+ultimaRespuesta.ultima_respuesta);
+        await updateRacha(3, 0, '');
     }
 
     jugadoraId = jugadora.idJugadora.toString(); // Convertir a string para comparación segura

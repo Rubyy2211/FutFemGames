@@ -373,8 +373,10 @@ def juego_racha(request):
         if racha_obj:
             # ACTUALIZAR
             racha_obj.racha_actual = racha_actual
-
-            racha_obj.ultima_vez_jugado = timezone.now()
+            if not ultima_respuesta:
+                racha_obj.ultima_vez_jugado = None  # Si no hay respuesta, no actualizamos la fecha
+            else:
+                racha_obj.ultima_vez_jugado = timezone.now()
             
             # Solo actualizamos la mejor racha si la recibida es mayor a la que ya tenemos
             if mejor_racha_input > racha_obj.mejor_racha:
