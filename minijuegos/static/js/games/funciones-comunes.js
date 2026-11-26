@@ -1,146 +1,148 @@
-//----------------------------------------------------------------------------------
-//---------------Funciones para colocar banderas, clubes, edades--------------------
-//----------------------------------------------------------------------------------
-//------------------Poner Banderas--------------------------------------------------
-export async function ponerBanderas(ids, posiciones) {
+/**
+ * Renderiza elementos (banderas, clubes, ligas o trofeos) en una lista de IDs del DOM.
+ */
+async function renderizarEntidades({
+    ids,
+    posiciones,
+    cargarDatos,
+    mapearItem,
+}) {
+    const data = await cargarDatos(ids);
+    if (!Array.isArray(data)) return;
 
-    const { fetchPaisesById } = await import("/static/futfem/js/pais.js");
-    const data = await fetchPaisesById(ids)
+    data.forEach((item, index) => {
+        const posicionId = posiciones?.[index];
+        const th = posicionId ? document.getElementById(posicionId) : null;
 
-    data.forEach((pais, index) => {
-        const th = document.getElementById(posiciones[index]);
+        if (!th) {
+            console.error(`Elemento con id ${posicionId} no encontrado.`);
+            return;
+        }
 
-            if (th) {
+        const config = mapearItem(item);
 
-                th.innerHTML = ''; // Limpiar el contenido previo
-                const p = document.getElementById('nombre');
-                if(p){
-                     p.textContent = pais.nombre;
-                }
-                // Crear y configurar la imagen
-                const img = document.createElement('img');
-                const span = document.createElement('span');
-                span.classList.add(`fi`);
-                span.classList.add(`fi-${pais.iso}`);
-                span.style.fontSize = 'xx-large';
-                img.alt = pais.nombre;
-                img.src = '#';
-                img.id='logo';
-                img.style.width = "50px";
-                img.style.height = "auto";
-                img.classList.add('pais'+pais.pais);
-                img.style.display = 'none'
+        const p = document.getElementById('nombre');
+        if (p && config.nombre) {
+            p.textContent = config.nombre;
+        }
 
-                // Añadir imagen y texto al elemento th
-                th.appendChild(img);
-                th.appendChild(span);
-                } else {
-                    console.error(`Elemento con id ${posiciones[index]} no encontrado.`);
-                }
-                });
+        th.innerHTML = '';
+
+        if (typeof config.beforeRender === 'function') {
+            config.beforeRender(th, config);
+        }
+
+        const img = document.createElement('img');
+        img.alt = config.nombre || '';
+        img.src = config.src || '#';
+        img.style.width = config.width || '50px';
+        img.style.height = config.height || 'auto';
+
+        if (config.imgId) {
+            img.id = config.imgId;
+        }
+        if (config.imgClass) {
+            img.className = config.imgClass;
+        }
+        if (config.imgStyle) {
+            Object.assign(img.style, config.imgStyle);
+        }
+
+        th.appendChild(img);
+
+        if (typeof config.afterRender === 'function') {
+            config.afterRender(th, config);
+        }
+    });
 }
-//--------------------Poner Clubes--------------------------------------------------
+
+// -------------------- Poner Banderas --------------------
+export async function ponerBanderas(ids, posiciones) {
+    const { fetchPaisesById } = await import("/static/futfem/js/pais.js");
+
+    return renderizarEntidades({
+        ids,
+        posiciones,
+        cargarDatos: fetchPaisesById,
+        mapearItem: (pais) => ({
+            nombre: pais.nombre,
+            src: '#',
+            imgClass: `pais${pais.pais}`,
+            imgStyle: { display: 'none' },
+            afterRender: (th) => {
+                const span = document.createElement('span');
+                span.classList.add('fi', `fi-${pais.iso}`);
+                span.style.fontSize = 'xx-large';
+                th.appendChild(span);
+            },
+        }),
+    });
+}
+
+// -------------------- Poner Clubes --------------------
 export async function ponerClubes(ids, posiciones) {
-
     const { fetchEquiposById } = await import("/static/futfem/js/equipos.js");
-    const data = await fetchEquiposById(ids);
-    data.forEach((club, index) => {
-        const th = document.getElementById(posiciones[index]);
 
-        if (th) {
-            const p = document.getElementById('nombre');
-            if(p){
-                p.textContent = pais.nombre;
-            }
-            th.innerHTML = ''; // Limpiar el contenido previo
+    return renderizarEntidades({
+        ids,
+        posiciones,
+        cargarDatos: fetchEquiposById,
+        mapearItem: (club) => {
+            const colorPrimario = club.color || 'var(--color-primario)';
+            const colorSecundario = club.colorSecundario || 'var(--color-secundario)';
 
-            // Crear y configurar la imagen
-            const img = document.createElement('img');
-            img.alt = club.nombre;
-            img.src = club.escudo;
-            img.id='logo';
-            img.style.width = "50px";
-            img.style.height = "auto";
-            img.classList.add('club'+club.club);
-            // Aplicar degradado usando los colores de la BD
-            const colorPrimario = club.color || 'var(--color-primario)'; // fallback
-            const colorSecundario = club.colorSecundario || 'transparent'; // fallback
-            th.style.background = `
-                linear-gradient(
-                    135deg,
-                    color-mix(in srgb, black 70%, var(--color-secundario) 30%) 60%,
-                    ${colorPrimario} 100%
-                )
-            `;
-            
-            th.style.border = `2px solid color-mix(in srgb, ${colorPrimario} 50%, transparent)`;
-
-            // Añadir imagen y texto al elemento th
-            th.appendChild(img);
-            //th.appendChild(text);
-        } else {
-            console.error(`Elemento con id ${posiciones[index]} no encontrado.`);
-        }
+            return {
+                nombre: club.nombre,
+                src: club.escudo,
+                imgClass: `club${club.club}`,
+                beforeRender: (th) => {
+                    th.style.background = `
+                        linear-gradient(
+                            135deg,
+                            color-mix(in srgb, black 70%, ${colorSecundario} 30%) 60%,
+                            ${colorPrimario} 100%
+                        )
+                    `;
+                    th.style.border = `2px solid color-mix(in srgb, ${colorPrimario} 50%, transparent)`;
+                },
+            };
+        },
     });
-}//f()
-//--------------------Poner Ligas---------------------------------------------------
+}
+
+// -------------------- Poner Ligas --------------------
 export async function ponerLigas(ids, posiciones) {
-
     const { fetchLigasById } = await import("/static/futfem/js/ligas.js");
-    const data = await fetchLigasById(ids);
-    data.forEach((liga, index) => {
-        const th = document.getElementById(posiciones[index]);
 
-        if (th) {
-            const p = document.getElementById('nombre');
-            if(p){
-                p.textContent = liga.nombre;
-            }
-            th.innerHTML = ''; // Limpiar el contenido previo
-
-            // Crear y configurar la imagen
-            const img = document.createElement('img');
-            img.alt = liga.nombre;
-            img.src = liga.logo;
-            img.id='logo';
-            img.style.width = "50px";
-            img.style.height = "auto";
-            img.classList.add('liga'+liga.liga);
-            // Añadir imagen y texto al elemento th
-            th.appendChild(img);
-        } else {
-            console.error(`Elemento con id ${posiciones[index]} no encontrado.`);
-        }
+    return renderizarEntidades({
+        ids,
+        posiciones,
+        cargarDatos: fetchLigasById,
+        mapearItem: (liga) => ({
+            nombre: liga.nombre,
+            src: liga.logo,
+            imgClass: `liga${liga.liga}`,
+        }),
     });
-}//f()
-//--------------------Poner Trofeos--------------------------------------------------
+}
+
+// -------------------- Poner Trofeos --------------------
 export async function ponerTrofeos(ids, posiciones) {
-
     const { fetchTrofeosById } = await import("/static/futfem/js/trofeos.js");
-    const data = await fetchTrofeosById(ids);
-    data.forEach((trofeo, index) => {
-        const th = document.getElementById(posiciones[index]);
-        if (th) {
-            const p = document.getElementById('nombre');
-            if(p){
-                p.textContent = trofeo.nombre;
-            }
-            th.innerHTML = ''; // Limpiar el contenido previo
-            // Crear y configurar la imagen
-            const img = document.createElement('img');
-            img.alt = trofeo.nombre;
-            img.src = trofeo.icono;
-            img.id = trofeo.tipo;
-            img.style.width = "50px";
-            img.style.height = "auto";
-            img.classList.add('trofeo'+trofeo.id);
-            // Añadir imagen y texto al elemento th
-            th.appendChild(img);
-        } else {
-            console.error(`Elemento con id ${posiciones[index]} no encontrado.`);
-        }
+
+    return renderizarEntidades({
+        ids,
+        posiciones,
+        cargarDatos: fetchTrofeosById,
+        mapearItem: (trofeo) => ({
+            nombre: trofeo.nombre,
+            src: trofeo.icono,
+            imgId: trofeo.tipo,
+            imgClass: `trofeo${trofeo.id}`,
+        }),
     });
-}//f()
+}
+
 //--------------------Poner Edades--------------------------------------------------
 export function ponerEdades(ids, rutasImagenes) {
     // Obtener las celdas por sus IDs

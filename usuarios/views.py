@@ -1,6 +1,8 @@
 import json
 import uuid
-
+import smtplib
+from django.conf import settings
+from django.core.cache import cache
 from django.shortcuts import render, redirect
 from django.core.mail import send_mail
 from django.utils.translation import gettext as _
@@ -56,44 +58,58 @@ def login_view(request):
 
 def solicitar_reset_password(request):
     if request.method == 'POST':
-        email_usuario = request.POST.get('email')
+        email_usuario = (request.POST.get('email') or '').strip().lower()
+
+        # 1. Cooldown de 60 segundos por email para evitar envíos repetidos/spam
+        cache_key = f"reset_pwd_cooldown:{email_usuario}"
+        if email_usuario and cache.get(cache_key):
+            return render(request, 'reset_password.html', {
+                'error': _("Ya hemos enviado un enlace hace un momento. Espera 1 minuto antes de volver a intentarlo.")
+            })
+
         usuario = Usuario.objects.filter(email=email_usuario).first()
 
         if usuario:
-            # 1. Generar token
+            # 2. Generar token
             nuevo_token = str(uuid.uuid4())
             usuario.token = nuevo_token
-            usuario.save()
+            usuario.save(update_fields=['token'])
 
-            # 2. Definir variables para el correo
-            enlace = f"http://{request.get_host()}/accounts/restablecer-confirmar/{nuevo_token}/"
-            
-            # --- AQUÍ DEFINIMOS EL CONTEXTO ---
+            # 3. Construir enlace dinámico (respeta http/https según entorno)
+            protocolo = 'https' if request.is_secure() else 'http'
+            enlace = f"{protocolo}://{request.get_host()}/accounts/restablecer-confirmar/{nuevo_token}/"
+
             context = {
-                'usuario': usuario.username,  # Asegúrate que el campo es .usuario o .Nombre
+                'usuario': usuario.username,
                 'enlace': enlace,
             }
 
-            # 3. Renderizar el HTML y crear versión de texto plano
             html_message = render_to_string('partials/email.html', context)
             plain_message = strip_tags(html_message)
             asunto = _("Restablecer Contraseña - FutFem Games")
-            
+
             try:
                 send_mail(
                     asunto,
                     plain_message,
-                    'valenciansports@gmail.com',
+                    settings.DEFAULT_FROM_EMAIL,
                     [usuario.email],
-                    html_message=html_message,  # <--- ¡ESTO ES LO QUE ENVÍA EL DISEÑO!
+                    html_message=html_message,
                     fail_silently=False,
                 )
-                # Reutilizamos el mismo HTML que ya tienes
+                # Activar cooldown de 60s tras envío correcto
+                cache.set(cache_key, True, timeout=60)
+
                 return render(request, 'reset_password.html', {
                     'mensaje_exito': _("¡Enviado! Revisa tu bandeja de entrada (y la carpeta de spam).")
                 })
+            except smtplib.SMTPException as e:
+                print(f"Error SMTP al enviar reset password: {e}")
+                return render(request, 'reset_password.html', {
+                    'error': _("El servicio de correo está temporalmente saturado. Inténtalo de nuevo más tarde.")
+                })
             except Exception as e:
-                print(f"Error real: {e}") # Mira esto en tu terminal
+                print(f"Error real: {e}")
                 return render(request, 'reset_password.html', {
                     'error': _("Error al enviar el correo. Por favor, inténtalo más tarde.")
                 })

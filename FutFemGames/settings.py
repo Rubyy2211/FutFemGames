@@ -24,8 +24,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MEDIA_ROOT = BASE_DIR / 'futfem' / 'media'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATICFILES_DIRS = [
-    BASE_DIR / 'static',
-    BASE_DIR / 'minijuegos',  # Incluye automáticamente bingo, grid, higherlower, etc.
+    BASE_DIR / 'minijuegos' / 'guesstrayectoria',
+    BASE_DIR / 'minijuegos' / 'grid',
+    BASE_DIR / 'minijuegos' / 'bingo',
+    BASE_DIR / 'minijuegos' / 'guess',
+    BASE_DIR / 'minijuegos' / 'companyeras',
+    BASE_DIR / 'minijuegos' / 'higherlower',
 ]
 # 2. Donde Compressor guardará sus archivos generados (normalmente lo mismo que STATIC_ROOT)
 COMPRESS_ROOT = STATIC_ROOT
@@ -41,7 +45,6 @@ WHITENOISE_MAX_AGE = 31536000
 WHITENOISE_IMMUTABLE_FILE_SUPPORT = True
 WHITENOISE_USE_FINDERS = True
 WHITENOISE_MANIFEST_STRICT = False # Evita errores si falta algún archivo
-WHITENOISE_ROOT = os.path.join(BASE_DIR, 'media')
 
 CLOUDINARY_STORAGE = {
     'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME'),
@@ -56,7 +59,7 @@ STORAGES = {
         "BACKEND": "FutFemGames.custom_storage.CustomMediaCloudinaryStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
 }
 
@@ -64,7 +67,7 @@ STORAGES = {
 SECRET_KEY = 'django-insecure-tylyd1o(l$na1k@hd!vw!6e767zw$$v5b_02p$$wbuv+f9wk7p'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['*']
 INTERNAL_IPS = [
@@ -124,8 +127,8 @@ STATICFILES_FINDERS = (
 )
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
-COMPRESS_ENABLED = True
-COMPRESS_OFFLINE = False 
+COMPRESS_ENABLED = False
+COMPRESS_OFFLINE = True 
 
 ROOT_URLCONF = 'FutFemGames.urls'
 

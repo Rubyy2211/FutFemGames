@@ -11,17 +11,17 @@ from .models import Pista  # Asegúrate de tener el modelo Pista
 
 
 def index(request):
-    return render(request, 'minijuegos/index.html')
+    return render(request, 'index.html')
 
 def minijuegos(request):
-    return render(request, 'minijuegos/minijuegos.html')
+    return render(request, 'minijuegos.html')
 
 @login_required
 def loading(request):
     # Obtiene el parámetro ?url= que le pasas desde redirect.js
     url_final = request.GET.get('url', '')
     # Lo pasa al template para que el JS lo use
-    return render(request, 'minijuegos/carga.html', {'url_final': url_final})
+    return render(request, 'carga.html', {'url_final': url_final})
 
 def nosotros(request):
     # Obtiene el parámetro ?url= que le pasas desde redirect.js
@@ -31,17 +31,17 @@ def nosotros(request):
 @never_cache
 @login_required
 def futfemTrajectory(request):
-        return render(request, 'guesstrayectoria/trayectoria.html')
+        return render(request, 'minijuegos/trayectoria.html')
 
 @never_cache
 @login_required
 def futfemGrid(request):
-        return render(request, 'grid/grid.html')
+    return render(request, 'minijuegos/grid.html')
 
 @never_cache
 @login_required
 def futfemBingo(request):
-        return render(request, 'bingo/bingo.html')
+        return render(request, 'minijuegos/bingo.html')
 
 @never_cache
 @login_required
@@ -51,22 +51,22 @@ def futfemWordle(request):
 @never_cache
 @login_required
 def futfemMates(request):
-        return render(request, 'companyeras/companyeras.html')
+        return render(request, 'minijuegos/companyeras.html')
 
 @never_cache
 @login_required
 def futfemGuess(request):
-        return render(request, 'guess/adivina2.html')
+        return render(request, 'minijuegos/adivina2.html')
 
 @never_cache
 @login_required
 def futfemGuess2(request):
-        return render(request, 'guess/adivina2.html')
+        return render(request, 'minijuegos/adivina2.html')
 
 @never_cache
 @login_required
 def futfemHigherLower(request):
-        return render(request, 'higherlower/higher-lower.html')
+        return render(request, 'minijuegos/higher-lower.html')
 
 @never_cache
 @login_required

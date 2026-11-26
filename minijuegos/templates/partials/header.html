@@ -1,4 +1,5 @@
 {% load static %}
+{% load cloudinary %}
 {% load i18n %}
 <header class="navbar" role="banner">
   <div class="container">
@@ -25,7 +26,7 @@
             <a href="{% url 'perfil' %}" class="user-profile-link">
                 <span class="user-name" style="color: white;">{{ usuario_sesion.username }}</span>
                 {% if usuario_sesion.jugadora_favorita %}
-                    <img src="/{{ usuario_sesion.jugadora_favorita.imagen }}" class="avatar">
+                    {% cloudinary usuario_sesion.jugadora_favorita.imagen class="avatar" alt=usuario_sesion.username %}
                 {% endif %}
                 </a>
                 <a href="{% url 'logout' %}" class="logout-button" aria-label="Cerrar sesión">
@@ -83,14 +84,7 @@
 
                 {% with usuario_sesion.equipo_favorito.color|default:"var(--color-primario)" as color_equipo %}
                     {% if usuario_sesion.jugadora_favorita %}
-                        <img src="/{{ usuario_sesion.jugadora_favorita.imagen }}"
-                            class="avatar"
-                            style="--team-color: {{ color_equipo }};
-                            background: linear-gradient(
-                                to bottom,
-                                color-mix(in srgb, var(--team-color) 60%, transparent),
-                                color-mix(in srgb, var(--color-secundario) 30%, transparent)
-                            );">
+                        {% cloudinary usuario_sesion.jugadora_favorita.imagen class="avatar" alt=usuario_sesion.username style="--team-color: {{ color_equipo }}; background: linear-gradient(to bottom, color-mix(in srgb, var(--team-color) 60%, transparent), color-mix(in srgb, var(--color-secundario) 30%, transparent));" %}
                     {% endif %}
                 {% endwith %}
 

@@ -114,7 +114,7 @@ body {
     background-size: cover !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
-    background-image: url("../img/estadio1.webp") !important;
+    background-image: url("/static/img/estadio1.webp") !important;
     /*background: black !important;*/
     min-height: 100dvh;
     max-width: 100vw;
