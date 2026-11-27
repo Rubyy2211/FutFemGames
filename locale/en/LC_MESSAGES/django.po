@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-12 17:15+0100\n"
+"POT-Creation-Date: 2026-11-27 17:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,189 +17,249 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\FutFemWiki\templates\equipo_ficha.html:31
-msgid "Palmarés"
-msgstr "Honours"
+#: .\minijuegos\templates\index.html:86 .\minijuegos\templates\index.html:100
+msgid "Juegos"
+msgstr "Games"
 
-#: .\FutFemWiki\templates\equipo_ficha.html:32
-#: .\FutFemWiki\templates\equipo_ficha.html:51
-#: .\FutFemWiki\templates\equipo_ficha.html:60
-msgid "Ver Más"
-msgstr "See More"
-
-#: .\FutFemWiki\templates\equipo_ficha.html:50
-msgid "Plantilla"
-msgstr "Squad"
-
-#: .\FutFemWiki\templates\equipo_ficha.html:59
-msgid "All Time"
+#: .\minijuegos\templates\index.html:88
+#: .\minijuegos\templates\partials\header.html:51
+msgid "Online"
 msgstr ""
 
-#: .\FutFemWiki\templates\index.html:8
-msgid "FutfemWiki"
-msgstr ""
+#: .\minijuegos\templates\index.html:89 .\minijuegos\templates\index.html:130
+#: .\minijuegos\templates\partials\header.html:52
+msgid "Nosotros"
+msgstr "About Us"
 
-#: .\FutFemWiki\templates\index.html:43
-msgid "Seleccione un país"
-msgstr "Choose a country/region"
+#: .\minijuegos\templates\index.html:96
+msgid "¡Bienvenid@ a FutFem Games!"
+msgstr "Welcome to FutFem Games!"
 
-#: .\FutFemWiki\templates\index.html:47 .\FutFemWiki\templates\index.html:69
-msgid "Buscar por país..."
-msgstr "Search by country..."
+#: .\minijuegos\templates\index.html:101
+msgid "¡Disfruta y aprende con nuestros retos sobre fútbol femenino!"
+msgstr "Enjoy and learn with our women's football challenges!"
 
-#: .\FutFemWiki\templates\index.html:52 .\FutFemWiki\templates\index.html:82
-msgid "Confirmar"
-msgstr "Confirm"
+#: .\minijuegos\templates\index.html:102
+msgid "Ir a Juegos"
+msgstr "Go to Games"
 
-#: .\FutFemWiki\templates\index.html:61
-msgid "Equipo:"
-msgstr "Team:"
+#: .\minijuegos\templates\index.html:107
+msgid "Descubre, analiza y explora nuestra base de datos del fútbol femenino."
+msgstr "Discover, analize and explore our women's football database."
 
-#: .\FutFemWiki\templates\index.html:62 .\FutFemWiki\templates\mapa.html:26
-msgid "Buscar por equipo..."
-msgstr "Search by team..."
+#: .\minijuegos\templates\index.html:120
+msgid "Explorar FutfemWiki"
+msgstr "Explore FutFemWiki"
 
-#: .\FutFemWiki\templates\index.html:68
-msgid "Nacionalidad:"
-msgstr "Country/Region:"
+#: .\minijuegos\templates\index.html:126
+msgid "¡Mira tus rachas y compite por ver quién sabe más!"
+msgstr "See your streak and compete for the top!"
 
-#: .\FutFemWiki\templates\index.html:75
-msgid "Posicion:"
-msgstr "Position:"
+#: .\minijuegos\templates\index.html:127
+msgid "Entrar a Online"
+msgstr "Go to Online"
 
-#: .\FutFemWiki\templates\index.html:76
-msgid "Buscar por posicion..."
-msgstr "Search by position..."
+#: .\minijuegos\templates\index.html:131
+msgid "Descubre quienes somos y nuestros objetivos"
+msgstr "Discover who we are and our objectives"
 
-#: .\FutFemWiki\templates\jugadora_ficha.html:51
-msgid "Nacimiento"
-msgstr "Birthdate"
-
-#: .\FutFemWiki\templates\jugadora_ficha.html:54
-msgid "Altura"
-msgstr "Height"
-
-#: .\FutFemWiki\templates\jugadora_ficha.html:55
-msgid "Pie"
-msgstr "Foot"
-
-#: .\FutFemWiki\templates\jugadora_ficha.html:58
-msgid "Value"
-msgstr "Market value"
-
-#: .\FutFemWiki\templates\mapa.html:8
-msgid "Futfem Map"
-msgstr ""
-
-#: .\minijuegos\templates\minijuegos\adivina2.html:9
-#: .\minijuegos\templates\minijuegos\index.html:40
-#: .\minijuegos\templates\minijuegos\trayectoria.html:10
-#: .\usuarios\templates\ranking.html:31
-msgid "Futfem Guess"
-msgstr ""
-
-#: .\minijuegos\templates\minijuegos\adivina2.html:33
-#: .\minijuegos\templates\minijuegos\grid.html:60
-#: .\minijuegos\templates\minijuegos\trayectoria.html:50
-msgid "Verificar"
-msgstr "Verify"
-
-#: .\minijuegos\templates\minijuegos\bingo.html:28
-msgid "SKIP"
-msgstr ""
-
-#: .\minijuegos\templates\minijuegos\grid.html:22
-#: .\minijuegos\templates\minijuegos\index.html:28
-#: .\usuarios\templates\ranking.html:32
-msgid "Futfem Grid"
-msgstr ""
-
-#: .\minijuegos\templates\minijuegos\grid.html:55
-#: .\minijuegos\templates\minijuegos\trayectoria.html:45
-msgid "Escribe el nombre de la jugadora"
-msgstr "Enter player's name"
-
-#: .\minijuegos\templates\minijuegos\higher-lower.html:8
-msgid "Higher Or Lower"
-msgstr ""
-
-#: .\minijuegos\templates\minijuegos\index.html:27
-#: .\minijuegos\templates\minijuegos\trayectoria.html:22
+#: .\minijuegos\templates\index.html:203
+#: .\minijuegos\templates\minijuegos.html:113
+#: .\minijuegos\templates\minijuegos\trayectoria.html:38
+#: .\usuarios\templates\online.html:61 .\usuarios\templates\online.html:114
 #: .\usuarios\templates\ranking.html:29
 msgid "Futfem Career"
 msgstr ""
 
-#: .\minijuegos\templates\minijuegos\index.html:29
+#: .\minijuegos\templates\index.html:203
+msgid "Descubre una jugadora por su trayectoria"
+msgstr "Discover the player by her career"
+
+#: .\minijuegos\templates\index.html:204
+#: .\minijuegos\templates\minijuegos.html:114
+#: .\minijuegos\templates\minijuegos\grid.html:40
+#: .\usuarios\templates\online.html:64 .\usuarios\templates\online.html:117
+#: .\usuarios\templates\ranking.html:32
+msgid "Futfem Grid"
+msgstr ""
+
+#: .\minijuegos\templates\index.html:204
+msgid "Completa el grid de Futfem"
+msgstr "Complete the FutFem's Grid"
+
+#: .\minijuegos\templates\index.html:205
+#: .\minijuegos\templates\minijuegos.html:115
+#: .\minijuegos\templates\minijuegos\bingo.html:40
+#: .\usuarios\templates\online.html:66 .\usuarios\templates\online.html:119
 #: .\usuarios\templates\ranking.html:34
 msgid "Futfem Bingo"
 msgstr ""
 
-#: .\minijuegos\templates\minijuegos\index.html:39
-#: .\minijuegos\templates\minijuegos\wordle.html:10
-#: .\usuarios\templates\ranking.html:30
+#: .\minijuegos\templates\index.html:205
+msgid "Juega el bingo de Futfem"
+msgstr "Play FutFem's Bingo"
+
+#: .\minijuegos\templates\index.html:215
+#: .\minijuegos\templates\minijuegos.html:187
+#: .\minijuegos\wordle\wordle.html:11 .\usuarios\templates\online.html:62
+#: .\usuarios\templates\online.html:115 .\usuarios\templates\ranking.html:30
 msgid "Futfem Wordle"
 msgstr ""
 
-#: .\minijuegos\templates\minijuegos\index.html:41
+#: .\minijuegos\templates\index.html:215
+#: .\minijuegos\templates\minijuegos.html:187
+msgid "Adivina la palabra de Futfem"
+msgstr ""
+
+#: .\minijuegos\templates\index.html:216
+#: .\minijuegos\templates\minijuegos.html:116
+#: .\minijuegos\templates\minijuegos\adivina2.html:11
+#: .\minijuegos\templates\minijuegos\adivina2.html:43
+#: .\minijuegos\templates\minijuegos\trayectoria.html:11
+#: .\usuarios\templates\online.html:63 .\usuarios\templates\online.html:116
+#: .\usuarios\templates\ranking.html:31
+msgid "Futfem Guess"
+msgstr ""
+
+#: .\minijuegos\templates\index.html:216
+msgid "Adivina el jugador de Futfem"
+msgstr "Guess the FutFem player"
+
+#: .\minijuegos\templates\index.html:217
+#: .\minijuegos\templates\minijuegos.html:117
+#: .\minijuegos\templates\minijuegos\companyeras.html:42
+#: .\usuarios\templates\online.html:65 .\usuarios\templates\online.html:118
 #: .\usuarios\templates\ranking.html:33
 msgid "Futfem Mates"
 msgstr ""
 
-#: .\minijuegos\templates\minijuegos\index.html:45
+#: .\minijuegos\templates\index.html:217
+msgid "Descubre la jugadora por sus compañeras"
+msgstr "Discover the player by her former and actual teammates"
+
+#: .\minijuegos\templates\index.html:223
 msgid "Juegos Regulares"
 msgstr "Regular Games"
 
-#: .\minijuegos\templates\minijuegos\index.html:48
+#: .\minijuegos\templates\index.html:226
+#: .\minijuegos\templates\minijuegos.html:136
+#: .\usuarios\templates\online.html:67 .\usuarios\templates\online.html:120
 #: .\usuarios\templates\ranking.html:35
 msgid "Higher or Lower"
 msgstr ""
 
-#: .\minijuegos\templates\minijuegos\wordle.html:20
-msgid "Wordle Game"
+#: .\minijuegos\templates\index.html:226
+#: .\minijuegos\templates\minijuegos.html:136
+msgid "Descubre que jugadora vale más"
+msgstr "Discover what player has more market value"
+
+#: .\minijuegos\templates\index.html:283 .\usuarios\templates\findusers.html:31
+msgid "Buscar Usuarios"
+msgstr "Search Users"
+
+#: .\minijuegos\templates\index.html:285 .\usuarios\templates\findusers.html:33
+#: .\usuarios\templates\online.html:93 .\usuarios\templates\online.html:145
+msgid "Buscar por usuario..."
+msgstr "Search by user..."
+
+#: .\minijuegos\templates\minijuegos.html:85
+#: .\minijuegos\templates\minijuegos.html:94
+msgid "Diarios"
+msgstr "Daily"
+
+#: .\minijuegos\templates\minijuegos.html:86
+#: .\minijuegos\templates\minijuegos.html:131
+msgid "Regulares"
+msgstr "Regular"
+
+#: .\minijuegos\templates\minijuegos.html:95
+msgid "Descubre juegos diarios de Futfem"
+msgstr "Discover daily FutFem Games"
+
+#: .\minijuegos\templates\minijuegos.html:102
+msgid "Juega los diarios de hoy"
+msgstr "Play daily games today"
+
+#: .\minijuegos\templates\minijuegos.html:107
+msgid "Reinicio en"
+msgstr "Refresh in"
+
+#: .\minijuegos\templates\minijuegos.html:113
+msgid "Adivina la jugadora según los clubes en los que ha jugado"
+msgstr "Guess the player based on all clubs she has played for"
+
+#: .\minijuegos\templates\minijuegos.html:114
+msgid "Rellena cada casilla combinando equipos"
+msgstr "Fill every gap combining teams from each row and column"
+
+#: .\minijuegos\templates\minijuegos.html:115
+msgid "Marca jugadoras que cumplan las categorías del cartón"
+msgstr "Pick players that fit the card's categories."
+
+#: .\minijuegos\templates\minijuegos.html:116
+msgid ""
+"Elige una jugadora y afina con 6 pistas: equipo, país, altura, pie, edad y "
+"posición"
+msgstr ""
+"Choose a player and try to guess by 6 clues: team, country, height, foot, "
+"age y position"
+
+#: .\minijuegos\templates\minijuegos.html:117
+msgid "Adivina la jugadora a partir de quienes compartieron vestuario con ella"
+msgstr "Guess the player based on her all-time teammates"
+
+#: .\minijuegos\templates\minijuegos.html:132
+msgid "Descubre juegos regulares de Futfem"
+msgstr "Discover regular FutFem Games"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:54
+#: .\minijuegos\templates\minijuegos\grid.html:79
+#: .\minijuegos\templates\minijuegos\trayectoria.html:64
+msgid "Verificar"
+msgstr "Verify"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:90
+msgid "Diferente"
+msgstr "Different"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:91
+msgid "Cerca"
+msgstr "Close"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:92
+msgid "Igual"
+msgstr "Correct"
+
+#: .\minijuegos\templates\minijuegos\bingo.html:48
+msgid "SKIP"
 msgstr ""
 
-#: .\minijuegos\templates\partials\header.html:12
-#: .\minijuegos\templates\partials\header.html:67
-msgid "Inicio"
-msgstr "Home"
+#: .\minijuegos\templates\minijuegos\grid.html:74
+#: .\minijuegos\templates\minijuegos\trayectoria.html:59
+msgid "Escribe el nombre de la jugadora"
+msgstr "Enter player's name"
 
-#: .\minijuegos\templates\partials\header.html:15
-#: .\minijuegos\templates\partials\header.html:70
-msgid "Wiki"
+#: .\minijuegos\templates\minijuegos\higher-lower.html:10
+msgid "Higher Or Lower"
 msgstr ""
 
-#: .\minijuegos\templates\partials\header.html:20
-#: .\minijuegos\templates\partials\header.html:75
-msgid "Equipos"
-msgstr "Teams"
-
-#: .\minijuegos\templates\partials\header.html:25
-#: .\minijuegos\templates\partials\header.html:80
-msgid "Jugadoras"
-msgstr "Players"
-
-#: .\minijuegos\templates\partials\header.html:30
-#: .\minijuegos\templates\partials\header.html:85
-msgid "Mapa"
-msgstr "Map"
-
-#: .\minijuegos\templates\partials\header.html:35
-#: .\minijuegos\templates\partials\header.html:90
-msgid "Rankings"
-msgstr ""
-
-#: .\minijuegos\templates\partials\header.html:36
-#: .\minijuegos\templates\partials\header.html:91
-msgid "Nosotros"
-msgstr "Us"
-
-#: .\minijuegos\templates\partials\header.html:61
+#: .\minijuegos\templates\partials\header.html:39
+#: .\minijuegos\templates\partials\header.html:101
 msgid "Iniciar sesión"
 msgstr "Login"
 
-#: .\minijuegos\templates\partials\header.html:62
+#: .\minijuegos\templates\partials\header.html:40
+#: .\minijuegos\templates\partials\header.html:102
 msgid "Registrarse"
 msgstr "Sign Up"
+
+#: .\minijuegos\templates\partials\header.html:45
+msgid "Inicio"
+msgstr "Home"
+
+#: .\minijuegos\templates\partials\header.html:48
+msgid "Wiki"
+msgstr ""
 
 #: .\minijuegos\templates\partials\popup_gameover.html:4
 msgid "¡Fin del Juego!"
@@ -217,50 +277,96 @@ msgstr "Play"
 msgid "Salir"
 msgstr "Exit"
 
-#: .\usuarios\templates\findusers.html:21
-msgid "Buscar Usuarios"
-msgstr "Search Users"
+#: .\minijuegos\wordle\wordle.html:38
+msgid "Wordle Game"
+msgstr ""
 
-#: .\usuarios\templates\findusers.html:23
-msgid "Buscar por usuario..."
-msgstr "Search by user..."
-
-#: .\usuarios\templates\login.html:8 .\usuarios\templates\login.html:32
+#: .\usuarios\templates\login.html:9 .\usuarios\templates\login.html:41
+#: .\usuarios\templates\login.html:52
 msgid "Login"
 msgstr ""
 
-#: .\usuarios\templates\login.html:23 .\usuarios\templates\login.html:24
-#: .\usuarios\templates\ranking.html:47
+#: .\usuarios\templates\login.html:43 .\usuarios\templates\login.html:44
+#: .\usuarios\templates\online.html:79 .\usuarios\templates\online.html:132
+#: .\usuarios\templates\ranking.html:47 .\usuarios\templates\registro.html:25
+#: .\usuarios\templates\registro.html:26
 msgid "Usuario"
 msgstr "User"
 
-#: .\usuarios\templates\login.html:27 .\usuarios\templates\login.html:28
+#: .\usuarios\templates\login.html:47 .\usuarios\templates\login.html:48
+#: .\usuarios\templates\registro.html:33 .\usuarios\templates\registro.html:34
 msgid "Contraseña"
 msgstr "Password"
 
-#: .\usuarios\templates\login.html:30
+#: .\usuarios\templates\login.html:50
 msgid "¿No tienes cuenta? Regístrate aquí"
 msgstr "Don't have an account?"
 
-#: .\usuarios\templates\login.html:31
+#: .\usuarios\templates\login.html:51
 msgid "¿Olvidaste tu contraseña? Restablecela aquí"
 msgstr "Forgot your password?"
 
 #: .\usuarios\templates\nuevo_password_form.html:8
-#: .\usuarios\templates\nuevo_password_form.html:21
-#: .\usuarios\templates\nuevo_password_form.html:30
+#: .\usuarios\templates\nuevo_password_form.html:22
+#: .\usuarios\templates\nuevo_password_form.html:31
 msgid "Cambiar Contraseña"
 msgstr "Change Password"
 
-#: .\usuarios\templates\nuevo_password_form.html:23
 #: .\usuarios\templates\nuevo_password_form.html:24
+#: .\usuarios\templates\nuevo_password_form.html:25
 msgid "Nueva Contraseña"
 msgstr "New Password"
 
-#: .\usuarios\templates\nuevo_password_form.html:27
 #: .\usuarios\templates\nuevo_password_form.html:28
+#: .\usuarios\templates\nuevo_password_form.html:29
+#: .\usuarios\templates\registro.html:35 .\usuarios\templates\registro.html:36
 msgid "Repetir Contraseña"
 msgstr "Repeat Password"
+
+#: .\usuarios\templates\online.html:54 .\usuarios\templates\online.html:108
+#: .\usuarios\templates\ranking.html:23
+msgid "Clasificación Global"
+msgstr "Global Qualification"
+
+#: .\usuarios\templates\online.html:57
+msgid "FUTFEM RANKING"
+msgstr ""
+
+#: .\usuarios\templates\online.html:59
+msgid "Juego:"
+msgstr "Game:"
+
+#: .\usuarios\templates\online.html:71 .\usuarios\templates\online.html:124
+#: .\usuarios\templates\ranking.html:39
+msgid "Top 10 Jugadores"
+msgstr "Top 10 players"
+
+#: .\usuarios\templates\online.html:80 .\usuarios\templates\online.html:133
+#: .\usuarios\templates\ranking.html:48
+msgid "Juego"
+msgstr "Game"
+
+#: .\usuarios\templates\online.html:81 .\usuarios\templates\online.html:134
+#: .\usuarios\templates\ranking.html:49
+msgid "Racha"
+msgstr "Streak"
+
+#: .\usuarios\templates\online.html:112 .\usuarios\templates\ranking.html:27
+msgid "Filtrar por juego:"
+msgstr "Filter by game:"
+
+#: .\usuarios\templates\online.html:165 .\usuarios\templates\ranking.html:66
+msgid "Cargando..."
+msgstr "Loading..."
+
+#: .\usuarios\templates\online.html:171 .\usuarios\templates\ranking.html:72
+msgid "Error al cargar los datos"
+msgstr "Could not load the data"
+
+#: .\usuarios\templates\online.html:271 .\usuarios\templates\perfil.html:55
+#: .\usuarios\templates\ranking.html:111
+msgid "Miembro del equipo"
+msgstr "Member of the team"
 
 #: .\usuarios\templates\partials\email.html:25
 msgid "Restablecer Contraseña"
@@ -274,7 +380,9 @@ msgstr "Hello"
 msgid ""
 "Has solicitado restablecer tu contraseña en FutFem Games. Haz clic en el "
 "botón de abajo para continuar:"
-msgstr "You have requested to reset your password on FutFem Games. Click the button below to continue:"
+msgstr ""
+"You have requested to reset your password on FutFem Games. Click the button "
+"below to continue:"
 
 #: .\usuarios\templates\partials\email.html:38
 msgid "Cambiar mi contraseña"
@@ -284,96 +392,1387 @@ msgstr "Change mi Password"
 msgid "Si no has sido tú, puedes ignorar este correo de forma segura."
 msgstr "If it wasn't you, you can safely ignore this email."
 
-#: .\usuarios\templates\perfil.html:29 .\usuarios\templates\ranking.html:111
-msgid "Miembro del equipo"
-msgstr "Member of the team"
-
-#: .\usuarios\templates\perfil.html:32
+#: .\usuarios\templates\perfil.html:58
 msgid "Jugadora"
 msgstr "Players"
 
-#: .\usuarios\templates\perfil.html:44
+#: .\usuarios\templates\perfil.html:72
 msgid "Nombre"
 msgstr "Name"
 
-#: .\usuarios\templates\perfil.html:56
+#: .\usuarios\templates\perfil.html:85
 msgid "Apellidos"
 msgstr "Surname"
 
-#: .\usuarios\templates\perfil.html:68
-msgid "Jugadora favorita"
-msgstr "Players"
+#: .\usuarios\templates\perfil.html:100
+msgid "Equipo favorito"
+msgstr "Favourite team"
 
-#: .\usuarios\templates\perfil.html:69
+#: .\usuarios\templates\perfil.html:106
+msgid "Ninguno"
+msgstr "None"
+
+#: .\usuarios\templates\perfil.html:123
+msgid "Jugadora favorita"
+msgstr "Favourite player"
+
+#: .\usuarios\templates\perfil.html:124
 msgid "Ninguna"
 msgstr "None"
 
-#: .\usuarios\templates\perfil.html:82
+#: .\usuarios\templates\perfil.html:148
 msgid "Rachas actuales"
 msgstr "Actual streaks"
 
-#: .\usuarios\templates\ranking.html:23
-msgid "Clasificación Global"
-msgstr "Global Qualification"
-
-#: .\usuarios\templates\ranking.html:27
-msgid "Filtrar por juego:"
-msgstr "Filter by game:"
-
-#: .\usuarios\templates\ranking.html:39
-msgid "Top 10 Jugadores"
-msgstr "Top 10 players"
-
-#: .\usuarios\templates\ranking.html:48
-msgid "Juego"
-msgstr "Game"
-
-#: .\usuarios\templates\ranking.html:49
-msgid "Racha"
-msgstr "Streak"
-
-#: .\usuarios\templates\ranking.html:66
-msgid "Cargando..."
-msgstr "Loading..."
-
-#: .\usuarios\templates\ranking.html:72
-msgid "Error al cargar los datos"
-msgstr ""
-
 #: .\usuarios\templates\ranking.html:87
 msgid "No hay puntuaciones para este juego"
-msgstr ""
+msgstr "No scores for this game"
 
-#: .\usuarios\templates\reset_password.html:8
-#: .\usuarios\templates\reset_password.html:21
-msgid "Reestablecer Contraseña"
-msgstr "Reset Password"
+#: .\usuarios\templates\registro.html:8 .\usuarios\templates\registro.html:23
+msgid "Registro"
+msgstr "Sign Up"
 
-#: .\usuarios\templates\reset_password.html:23
-#: .\usuarios\templates\reset_password.html:24
+#: .\usuarios\templates\registro.html:29 .\usuarios\templates\registro.html:30
+#: .\usuarios\templates\reset_password.html:25
+#: .\usuarios\templates\reset_password.html:26
 msgid "Email"
 msgstr ""
 
-#: .\usuarios\templates\reset_password.html:26
+#: .\usuarios\templates\registro.html:39
+msgid "Registrar"
+msgstr "Sign Up"
+
+#: .\usuarios\templates\reset_password.html:8
+#: .\usuarios\templates\reset_password.html:23
+msgid "Reestablecer Contraseña"
+msgstr "Reset Password"
+
+#: .\usuarios\templates\reset_password.html:28
 msgid "Enviar correo"
 msgstr "Send E-mail"
 
-#: .\usuarios\views.py:80
+#: .\usuarios\views.py:67
+msgid ""
+"Ya hemos enviado un enlace hace un momento. Espera 1 minuto antes de volver "
+"a intentarlo."
+msgstr "We already have sended the link. Wait a minute before trying again."
+
+#: .\usuarios\views.py:89
 msgid "Restablecer Contraseña - FutFem Games"
 msgstr "Restore Password - FutFem Games"
 
-#: .\usuarios\views.py:94
-msgid "Error al enviar el correo."
-msgstr "Ytouble sending the e-mail"
+#: .\usuarios\views.py:104
+msgid "¡Enviado! Revisa tu bandeja de entrada (y la carpeta de spam)."
+msgstr "Sent! Check your mail box (maybe also the spam folder)."
 
-#: .\usuarios\views.py:96
+#: .\usuarios\views.py:109
+msgid ""
+"El servicio de correo está temporalmente saturado. Inténtalo de nuevo más "
+"tarde."
+msgstr "Trouble sending the e-mail,try again"
+
+#: .\usuarios\views.py:114
+msgid "Error al enviar el correo. Por favor, inténtalo más tarde."
+msgstr "Trouble sending the e-mail, try again later"
+
+#: .\usuarios\views.py:117
 msgid "No encontramos ese email."
 msgstr "E-mail not found"
 
-#: .\usuarios\views.py:107
+#: .\usuarios\views.py:128
 msgid "El enlace es inválido o ha expirado."
 msgstr "The link is not valid or has expirated"
 
-#: .\usuarios\views.py:116
+#: .\usuarios\views.py:137
 msgid "Las contraseñas no coinciden."
 msgstr "Passwords don't match"
+
+#: .\venv\Lib\site-packages\cloudinary\forms.py:55
+#: .\venv\Lib\site-packages\cloudinary\forms.py:124
+msgid "No file selected!"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\contrib\messages\apps.py:16
+msgid "Messages"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\contrib\sitemaps\apps.py:8
+msgid "Site Maps"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\contrib\staticfiles\apps.py:9
+msgid "Static Files"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\contrib\syndication\apps.py:7
+msgid "Syndication"
+msgstr ""
+
+#. Translators: String used to replace omitted page numbers in elided page
+#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
+#: .\venv\Lib\site-packages\django\core\paginator.py:30
+msgid "…"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:32
+msgid "That page number is not an integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:33
+msgid "That page number is less than 1"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\paginator.py:34
+msgid "That page contains no results"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:22
+msgid "Enter a valid value."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:70
+msgid "Enter a valid domain name."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:153
+#: .\venv\Lib\site-packages\django\forms\fields.py:775
+msgid "Enter a valid URL."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:200
+msgid "Enter a valid integer."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:211
+msgid "Enter a valid email address."
+msgstr ""
+
+#. Translators: "letters" means latin letters: a-z and A-Z.
+#: .\venv\Lib\site-packages\django\core\validators.py:289
+msgid ""
+"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:297
+msgid ""
+"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
+"hyphens."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:309
+#: .\venv\Lib\site-packages\django\core\validators.py:318
+#: .\venv\Lib\site-packages\django\core\validators.py:332
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2220
+#, python-format
+msgid "Enter a valid %(protocol)s address."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:311
+msgid "IPv4"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:320
+#: .\venv\Lib\site-packages\django\utils\ipv6.py:43
+msgid "IPv6"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:334
+msgid "IPv4 or IPv6"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:375
+msgid "Enter only digits separated by commas."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:381
+#, python-format
+msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:416
+#, python-format
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:425
+#, python-format
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:434
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:441
+#, python-format
+msgid ""
+"Ensure this value is a multiple of step size %(limit_value)s, starting from "
+"%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:473
+#, python-format
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:491
+#, python-format
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:514
+#: .\venv\Lib\site-packages\django\forms\fields.py:366
+#: .\venv\Lib\site-packages\django\forms\fields.py:405
+msgid "Enter a number."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:516
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:521
+#, python-format
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:526
+#, python-format
+msgid ""
+"Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural ""
+"Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:597
+#, python-format
+msgid ""
+"File extension “%(extension)s” is not allowed. Allowed extensions are: "
+"%(allowed_extensions)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\core\validators.py:659
+msgid "Null characters are not allowed."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\base.py:1600
+#: .\venv\Lib\site-packages\django\forms\models.py:908
+msgid "and"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\base.py:1602
+#, python-format
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\constraints.py:22
+#, python-format
+msgid "Constraint “%(name)s” is violated."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:134
+#, python-format
+msgid "Value %(value)r is not a valid choice."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:135
+msgid "This field cannot be null."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:136
+msgid "This field cannot be blank."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:137
+#, python-format
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr ""
+
+#. Translators: The 'lookup_type' is one of 'date', 'year' or
+#. 'month'. Eg: "Title must be unique for pub_date year"
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:141
+#, python-format
+msgid ""
+"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:180
+#, python-format
+msgid "Field of type: %(field_type)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1162
+#, python-format
+msgid "“%(value)s” value must be either True or False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1163
+#, python-format
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1165
+msgid "Boolean (Either True or False)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1215
+#, python-format
+msgid "String (up to %(max_length)s)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1217
+msgid "String (unlimited)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1326
+msgid "Comma-separated integers"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1427
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
+"format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1431
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1566
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
+"date."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1435
+msgid "Date (without time)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1562
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
+"HH:MM[:ss[.uuuuuu]][TZ] format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1570
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
+"[TZ]) but it is an invalid date/time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1575
+msgid "Date (with time)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1702
+#, python-format
+msgid "“%(value)s” value must be a decimal number."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1704
+msgid "Decimal number"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1864
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in [DD] "
+"[[HH:]MM:]ss[.uuuuuu] format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1868
+msgid "Duration"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1920
+msgid "Email address"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:1945
+msgid "File path"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2023
+#, python-format
+msgid "“%(value)s” value must be a float."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2025
+msgid "Floating point number"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2065
+#, python-format
+msgid "“%(value)s” value must be an integer."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2067
+msgid "Integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2163
+msgid "Big (8 byte) integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2180
+msgid "Small integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2188
+msgid "IPv4 address"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2219
+msgid "IP address"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2310
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2311
+#, python-format
+msgid "“%(value)s” value must be either None, True or False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2313
+msgid "Boolean (Either True, False or None)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2364
+msgid "Positive big integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2379
+msgid "Positive integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2394
+msgid "Positive small integer"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2410
+#, python-format
+msgid "Slug (up to %(max_length)s)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2446
+msgid "Text"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2526
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
+"format."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2530
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
+"invalid time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2534
+msgid "Time"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2642
+msgid "URL"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2666
+msgid "Raw binary data"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2731
+#, python-format
+msgid "“%(value)s” is not a valid UUID."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\__init__.py:2733
+msgid "Universally unique identifier"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\files.py:244
+msgid "File"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\files.py:420
+msgid "Image"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\json.py:24
+msgid "A JSON object"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\json.py:26
+msgid "Value must be valid JSON."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:979
+#, python-format
+msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:982
+msgid "Foreign Key (type determined by related field)"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1276
+msgid "One-to-one relationship"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1333
+#, python-format
+msgid "%(from)s-%(to)s relationship"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1335
+#, python-format
+msgid "%(from)s-%(to)s relationships"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\db\models\fields\related.py:1383
+msgid "Many-to-many relationship"
+msgstr ""
+
+#. Translators: If found as last label character, these punctuation
+#. characters will prevent the default label_suffix to be appended to the label
+#: .\venv\Lib\site-packages\django\forms\boundfield.py:185
+msgid ":?.!"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:95
+msgid "This field is required."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:315
+msgid "Enter a whole number."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:486
+#: .\venv\Lib\site-packages\django\forms\fields.py:1267
+msgid "Enter a valid date."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:509
+#: .\venv\Lib\site-packages\django\forms\fields.py:1268
+msgid "Enter a valid time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:536
+msgid "Enter a valid date/time."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:570
+msgid "Enter a valid duration."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:571
+#, python-brace-format
+msgid "The number of days must be between {min_days} and {max_days}."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:640
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:641
+msgid "No file was submitted."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:642
+msgid "The submitted file is empty."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:644
+#, python-format
+msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural ""
+"Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:649
+msgid "Please either submit a file or check the clear checkbox, not both."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:717
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:889
+#: .\venv\Lib\site-packages\django\forms\fields.py:975
+#: .\venv\Lib\site-packages\django\forms\models.py:1592
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:977
+#: .\venv\Lib\site-packages\django\forms\fields.py:1096
+#: .\venv\Lib\site-packages\django\forms\models.py:1590
+msgid "Enter a list of values."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:1097
+msgid "Enter a complete value."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:1339
+msgid "Enter a valid UUID."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\fields.py:1369
+msgid "Enter a valid JSON."
+msgstr ""
+
+#. Translators: This is the default suffix added to form field labels
+#: .\venv\Lib\site-packages\django\forms\forms.py:97
+msgid ":"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\forms.py:239
+#, python-format
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:61
+#, python-format
+msgid ""
+"ManagementForm data is missing or has been tampered with. Missing fields: "
+"%(field_names)s. You may need to file a bug report if the issue persists."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:65
+#, python-format
+msgid "Please submit at most %(num)d form."
+msgid_plural "Please submit at most %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:70
+#, python-format
+msgid "Please submit at least %(num)d form."
+msgid_plural "Please submit at least %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:484
+#: .\venv\Lib\site-packages\django\forms\formsets.py:491
+msgid "Order"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\formsets.py:499
+msgid "Delete"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:901
+#, python-format
+msgid "Please correct the duplicate data for %(field)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:906
+#, python-format
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:913
+#, python-format
+msgid ""
+"Please correct the duplicate data for %(field_name)s which must be unique "
+"for the %(lookup)s in %(date_field)s."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:922
+msgid "Please correct the duplicate values below."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:1359
+msgid "The inline value did not match the parent instance."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:1450
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\models.py:1594
+#, python-format
+msgid "“%(pk)s” is not a valid value."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\utils.py:229
+#, python-format
+msgid ""
+"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
+"may be ambiguous or it may not exist."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:527
+msgid "Clear"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:528
+msgid "Currently"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:529
+msgid "Change"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:866
+msgid "Unknown"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:867
+msgid "Yes"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\forms\widgets.py:868
+msgid "No"
+msgstr ""
+
+#. Translators: Please do not add spaces around commas.
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:873
+msgid "yes,no,maybe"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:903
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:920
+#, python-format
+msgid "%(size)d byte"
+msgid_plural "%(size)d bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:922
+#, python-format
+msgid "%s KB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:924
+#, python-format
+msgid "%s MB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:926
+#, python-format
+msgid "%s GB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:928
+#, python-format
+msgid "%s TB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\template\defaultfilters.py:930
+#, python-format
+msgid "%s PB"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:74
+msgid "p.m."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:75
+msgid "a.m."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:80
+msgid "PM"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:81
+msgid "AM"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:153
+msgid "midnight"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dateformat.py:155
+msgid "noon"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:7
+msgid "Monday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:8
+msgid "Tuesday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:9
+msgid "Wednesday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:10
+msgid "Thursday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:11
+msgid "Friday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:12
+msgid "Saturday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:13
+msgid "Sunday"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:16
+msgid "Mon"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:17
+msgid "Tue"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:18
+msgid "Wed"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:19
+msgid "Thu"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:20
+msgid "Fri"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:21
+msgid "Sat"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:22
+msgid "Sun"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:25
+msgid "January"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:26
+msgid "February"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:27
+msgid "March"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:28
+msgid "April"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:29
+msgid "May"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:30
+msgid "June"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:31
+msgid "July"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:32
+msgid "August"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:33
+msgid "September"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:34
+msgid "October"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:35
+msgid "November"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:36
+msgid "December"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:39
+msgid "jan"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:40
+msgid "feb"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:41
+msgid "mar"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:42
+msgid "apr"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:43
+msgid "may"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:44
+msgid "jun"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:45
+msgid "jul"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:46
+msgid "aug"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:47
+msgid "sep"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:48
+msgid "oct"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:49
+msgid "nov"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:50
+msgid "dec"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:53
+msgctxt "abbrev. month"
+msgid "Jan."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:54
+msgctxt "abbrev. month"
+msgid "Feb."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:55
+msgctxt "abbrev. month"
+msgid "March"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:56
+msgctxt "abbrev. month"
+msgid "April"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:57
+msgctxt "abbrev. month"
+msgid "May"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:58
+msgctxt "abbrev. month"
+msgid "June"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:59
+msgctxt "abbrev. month"
+msgid "July"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:60
+msgctxt "abbrev. month"
+msgid "Aug."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:61
+msgctxt "abbrev. month"
+msgid "Sept."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:62
+msgctxt "abbrev. month"
+msgid "Oct."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:63
+msgctxt "abbrev. month"
+msgid "Nov."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:64
+msgctxt "abbrev. month"
+msgid "Dec."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:67
+msgctxt "alt. month"
+msgid "January"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:68
+msgctxt "alt. month"
+msgid "February"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:69
+msgctxt "alt. month"
+msgid "March"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:70
+msgctxt "alt. month"
+msgid "April"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:71
+msgctxt "alt. month"
+msgid "May"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:72
+msgctxt "alt. month"
+msgid "June"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:73
+msgctxt "alt. month"
+msgid "July"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:74
+msgctxt "alt. month"
+msgid "August"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:75
+msgctxt "alt. month"
+msgid "September"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:76
+msgctxt "alt. month"
+msgid "October"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:77
+msgctxt "alt. month"
+msgid "November"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\dates.py:78
+msgctxt "alt. month"
+msgid "December"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\ipv6.py:20
+msgid "This is not a valid IPv6 address."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\text.py:76
+#, python-format
+msgctxt "String to return when truncating text"
+msgid "%(truncated_text)s…"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\text.py:287
+msgid "or"
+msgstr ""
+
+#. Translators: This string is used as a separator between list elements
+#: .\venv\Lib\site-packages\django\utils\text.py:306
+#: .\venv\Lib\site-packages\django\utils\timesince.py:135
+msgid ", "
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:8
+#, python-format
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:9
+#, python-format
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:10
+#, python-format
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:11
+#, python-format
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:12
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\utils\timesince.py:13
+#, python-format
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:29
+msgid "Forbidden"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:30
+msgid "CSRF verification failed. Request aborted."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:34
+msgid ""
+"You are seeing this message because this HTTPS site requires a “Referer "
+"header” to be sent by your web browser, but none was sent. This header is "
+"required for security reasons, to ensure that your browser is not being "
+"hijacked by third parties."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:40
+msgid ""
+"If you have configured your browser to disable “Referer” headers, please re-"
+"enable them, at least for this site, or for HTTPS connections, or for “same-"
+"origin” requests."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:45
+msgid ""
+"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
+"including the “Referrer-Policy: no-referrer” header, please remove them. The "
+"CSRF protection requires the “Referer” header to do strict referer checking. "
+"If you’re concerned about privacy, use alternatives like <a "
+"rel=\"noreferrer\" …> for links to third-party sites."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:54
+msgid ""
+"You are seeing this message because this site requires a CSRF cookie when "
+"submitting forms. This cookie is required for security reasons, to ensure "
+"that your browser is not being hijacked by third parties."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:60
+msgid ""
+"If you have configured your browser to disable cookies, please re-enable "
+"them, at least for this site, or for “same-origin” requests."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\csrf.py:66
+msgid "More information is available with DEBUG=True."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:44
+msgid "No year specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:64
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:115
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:214
+msgid "Date out of range"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:94
+msgid "No month specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:147
+msgid "No day specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:194
+msgid "No week specified"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:353
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:384
+#, python-format
+msgid "No %(verbose_name_plural)s available"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:680
+#, python-format
+msgid ""
+"Future %(verbose_name_plural)s not available because "
+"%(class_name)s.allow_future is False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\dates.py:720
+#, python-format
+msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\detail.py:56
+#, python-format
+msgid "No %(verbose_name)s found matching the query"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\list.py:70
+msgid "Page is not “last”, nor can it be converted to an int."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\list.py:77
+#, python-format
+msgid "Invalid page (%(page_number)s): %(message)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\generic\list.py:173
+#, python-format
+msgid "Empty list and “%(class_name)s.allow_empty” is False."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\static.py:49
+msgid "Directory indexes are not allowed here."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\static.py:51
+#, python-format
+msgid "“%(path)s” does not exist"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\static.py:68
+#: .\venv\Lib\site-packages\django\views\templates\directory_index.html:8
+#: .\venv\Lib\site-packages\django\views\templates\directory_index.html:11
+#, python-format
+msgid "Index of %(directory)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:7
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:204
+msgid "The install worked successfully! Congratulations!"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:206
+#, python-format
+msgid ""
+"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:208
+#, python-format
+msgid ""
+"You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
+"%(version)s/ref/settings/#debug\" target=\"_blank\" "
+"rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
+"configured any URLs."
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:217
+msgid "Django Documentation"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:218
+msgid "Topics, references, &amp; how-to’s"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:226
+msgid "Tutorial: A Polling App"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:227
+msgid "Get started with Django"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:235
+msgid "Django Community"
+msgstr ""
+
+#: .\venv\Lib\site-packages\django\views\templates\default_urlconf.html:236
+msgid "Connect, get help, or contribute"
+msgstr ""
+
+#: .\venv\Lib\site-packages\pycountry\tests\test_general.py:197
+msgid "Germany"
+msgstr ""
+
+#~ msgid "Adivina la jugadora de Futfem"
+#~ msgstr "Guess the FutFem's player"
+
+#~ msgid "Palmarés"
+#~ msgstr "Honours"
+
+#~ msgid "Ver Más"
+#~ msgstr "See More"
+
+#~ msgid "Plantilla"
+#~ msgstr "Squad"
+
+#~ msgid "Seleccione un país"
+#~ msgstr "Choose a country/region"
+
+#~ msgid "Buscar por país..."
+#~ msgstr "Search by country..."
+
+#~ msgid "Confirmar"
+#~ msgstr "Confirm"
+
+#~ msgid "Equipo:"
+#~ msgstr "Team:"
+
+#~ msgid "Buscar por equipo..."
+#~ msgstr "Search by team..."
+
+#~ msgid "Nacionalidad:"
+#~ msgstr "Country/Region:"
+
+#~ msgid "Posicion:"
+#~ msgstr "Position:"
+
+#~ msgid "Buscar por posicion..."
+#~ msgstr "Search by position..."
+
+#~ msgid "Nacimiento"
+#~ msgstr "Birthdate"
+
+#~ msgid "Altura"
+#~ msgstr "Height"
+
+#~ msgid "Pie"
+#~ msgstr "Foot"
+
+#~ msgid "Value"
+#~ msgstr "Market value"
+
+#~ msgid "Equipos"
+#~ msgstr "Teams"
+
+#~ msgid "Jugadoras"
+#~ msgstr "Players"
+
+#~ msgid "Mapa"
+#~ msgstr "Map"

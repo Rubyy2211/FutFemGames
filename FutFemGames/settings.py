@@ -217,8 +217,8 @@ LANGUAGES = [
     ('es', 'Español'),
     ('ca', 'Valencià'), # Usamos 'ca' o 'ca-es-valencia' según tu preferencia
     ('en', 'English'),
-    ('sv', 'Svenska'),
-    ('nl', 'Nederlands'),
+    #('sv', 'Svenska'),
+    #('nl', 'Nederlands'),
 ]
 
 TIME_ZONE = 'Europe/Madrid'
