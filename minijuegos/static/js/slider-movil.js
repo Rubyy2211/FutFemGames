@@ -179,16 +179,35 @@ function activateGameButton(card, shouldScroll = true) {
   // 1. CENTRAR AUTOMÁTICAMENTE EN MÓVIL
   // ==========================================================
 
-  if (
-    window.innerWidth < 768 &&
-    shouldScroll
-  ) {
+  // ==========================================================
+  // 1. CENTRAR AUTOMÁTICAMENTE DENTRO DE .row (SIN MOVER LA PÁGINA)
+  // ==========================================================
 
-    card.scrollIntoView({
-      behavior: 'smooth',
-      inline: 'center',
-      block: 'nearest'
-    });
+  if (window.innerWidth < 768 && shouldScroll) {
+
+    const row = card.closest('#daily-games .row, #regular-games .row');
+
+    if (row) {
+
+      const rowRect = row.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+
+      const currentCenter = cardRect.left + cardRect.width / 2;
+      const targetCenter = rowRect.left + rowRect.width / 2;
+      const delta = currentCenter - targetCenter;
+
+      const maxScroll = Math.max(0, row.scrollWidth - row.clientWidth);
+      const nextScrollLeft = Math.min(
+        maxScroll,
+        Math.max(0, row.scrollLeft + delta)
+      );
+
+      row.scrollTo({
+        left: nextScrollLeft,
+        behavior: 'smooth'
+      });
+
+    }
 
   }
 
@@ -339,6 +358,10 @@ buttons.forEach(card => {
   // PC — HOVER
   // ==========================================================
 
+  // ==========================================================
+  // PC — HOVER (ACTIVA SIN MOVER NI CENTRAR)
+  // ==========================================================
+
   card.addEventListener('mouseenter', () => {
 
     if (
@@ -391,7 +414,7 @@ rows.forEach(row => {
 
   row.addEventListener('scroll', () => {
 
-    if (window.innerWidth >= 768) {
+    if (window.innerWidth >= 768 || row.dataset.autoScrolling) {
       return;
     }
 
@@ -1207,3 +1230,104 @@ dragRows.forEach(row => {
   );
 
 });
+
+
+document.querySelectorAll('.slider-wrapper').forEach(wrapper => {
+  const row = wrapper.querySelector('.row');
+  const prevBtn = wrapper.querySelector('.slider-prev');
+  const nextBtn = wrapper.querySelector('.slider-next');
+
+  if (!row || !prevBtn || !nextBtn) return;
+
+  const getScrollStep = () => {
+    const firstCard = row.querySelector('.game-button');
+    if (firstCard) {
+      const cardWidth = firstCard.getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(row).gap) || 16;
+      return cardWidth + gap;
+    }
+    return Math.max(240, row.clientWidth * 0.5);
+  };
+
+  const scrollRow = (direction) => {
+    const step = getScrollStep();
+    row.scrollBy({
+      left: direction * step,
+      behavior: 'smooth'
+    });
+  };
+
+  prevBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    scrollRow(-1);
+  });
+
+  nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    scrollRow(1);
+  });
+});
+
+
+const updateSliderButtonsVisibility = () => {
+  document.querySelectorAll('.slider-wrapper').forEach(wrapper => {
+    const row = wrapper.querySelector('.row');
+    const buttonsBox =
+      wrapper.querySelector('.slider-buttons, #slider-buttons') ||
+      wrapper;
+    const prevBtn = wrapper.querySelector('.slider-prev');
+    const nextBtn = wrapper.querySelector('.slider-next');
+
+    if (!row || !prevBtn || !nextBtn) return;
+
+    const canScroll = row.scrollWidth > row.clientWidth + 1;
+
+    if (buttonsBox === wrapper) {
+      prevBtn.style.display = canScroll ? '' : 'none';
+      nextBtn.style.display = canScroll ? '' : 'none';
+    } else {
+      buttonsBox.style.display = canScroll ? '' : 'none';
+    }
+  });
+};
+
+document.querySelectorAll('.slider-wrapper').forEach(wrapper => {
+  const row = wrapper.querySelector('.row');
+  const prevBtn = wrapper.querySelector('.slider-prev');
+  const nextBtn = wrapper.querySelector('.slider-next');
+
+  if (!row || !prevBtn || !nextBtn) return;
+
+  const getScrollStep = () => {
+    const firstCard = row.querySelector('.game-button');
+    if (firstCard) {
+      const cardWidth = firstCard.getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(row).gap) || 16;
+      return cardWidth + gap;
+    }
+    return Math.max(240, row.clientWidth * 0.5);
+  };
+
+  const scrollRow = (direction) => {
+    if (row.scrollWidth <= row.clientWidth + 1) return;
+    const step = getScrollStep();
+    row.scrollBy({
+      left: direction * step,
+      behavior: 'smooth'
+    });
+  };
+
+  prevBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    scrollRow(-1);
+  });
+
+  nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    scrollRow(1);
+  });
+});
+
+window.addEventListener('load', updateSliderButtonsVisibility);
+window.addEventListener('resize', updateSliderButtonsVisibility);
+setTimeout(updateSliderButtonsVisibility, 150);

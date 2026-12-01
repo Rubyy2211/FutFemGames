@@ -109,19 +109,32 @@
                         </div>
                     </div>
 
-                    <div class="row sibling-fade d-flex justify-content-center">
-                        {% include 'partials/game_card.html' with racha_id="racha-1" destino_js="/minigames/career" imagen="img/career-logo.webp" titulo=_("Futfem Career") descripcion=_("Adivina la jugadora según los clubes en los que ha jugado") %}
-                        {% include 'partials/game_card.html' with racha_id="racha-4" destino_js="/minigames/grid" imagen="img/grid-logo.webp" imagen_hover="img/grid1.webp" titulo=_("Futfem Grid") descripcion=_("Rellena cada casilla combinando equipos") %}
-                        {% include 'partials/game_card.html' with racha_id="racha-6" destino_js="/minigames/bingo" imagen="img/bingo-logo.webp" imagen_hover="img/Bingo.webp" titulo=_("Futfem Bingo") descripcion=_("Marca jugadoras que cumplan las categorías del cartón") %}
-                        {% include 'partials/game_card.html' with racha_id="racha-3" destino_js="/minigames/guess" imagen="img/guess-logo.webp" titulo=_("Futfem Guess") descripcion=_("Elige una jugadora y afina con 6 pistas: equipo, país, altura, pie, edad y posición") %}
-                        {% include 'partials/game_card.html' with racha_id="racha-5" destino_js="/minigames/mates" imagen="img/bingo-logo.webp" titulo=_("Futfem Mates") descripcion=_("Adivina la jugadora a partir de quienes compartieron vestuario con ella") %}        
-                        <div class="col-md-4" style="display: none;">
-                            <div class="game-button glow" onclick="redireccionarA('XI_Clubs')">
-                                <img src="{% static 'img/ComingSoon.png' %}" alt="Game 3">
-                                <h4>Futfem Clubs</h4>
-                                <button class="btn btn-primary btn-block" onclick="window.location.href='XI_Clubs.php'">PLAY</button>
+                    <div class="slider-wrapper position-relative w-100">
+
+                        
+
+                        <div class="row sibling-fade d-flex justify-content-center">
+                            {% include 'partials/game_card.html' with racha_id="racha-1" destino_js="/minigames/career" imagen="img/career-logo.webp" titulo=_("Futfem Career") descripcion=_("Adivina la jugadora según los clubes en los que ha jugado") %}
+                            {% include 'partials/game_card.html' with racha_id="racha-4" destino_js="/minigames/grid" imagen="img/grid-logo.webp" imagen_hover="img/grid1.webp" titulo=_("Futfem Grid") descripcion=_("Rellena cada casilla combinando equipos") %}
+                            {% include 'partials/game_card.html' with racha_id="racha-6" destino_js="/minigames/bingo" imagen="img/bingo-logo.webp" imagen_hover="img/Bingo.webp" titulo=_("Futfem Bingo") descripcion=_("Marca jugadoras que cumplan las categorías del cartón") %}
+                            {% include 'partials/game_card.html' with racha_id="racha-3" destino_js="/minigames/guess" imagen="img/guess-logo.webp" titulo=_("Futfem Guess") descripcion=_("Elige una jugadora y afina con 6 pistas: equipo, país, altura, pie, edad y posición") %}
+                            {% include 'partials/game_card.html' with racha_id="racha-5" destino_js="/minigames/mates" imagen="img/bingo-logo.webp" titulo=_("Futfem Mates") descripcion=_("Adivina la jugadora a partir de quienes compartieron vestuario con ella") %}        
+                            <div class="col-md-4" style="display: none;">
+                                <div class="game-button glow" onclick="redireccionarA('XI_Clubs')">
+                                    <img src="{% static 'img/ComingSoon.png' %}" alt="Game 3">
+                                    <h4>Futfem Clubs</h4>
+                                    <button class="btn btn-primary btn-block" onclick="window.location.href='XI_Clubs.php'">PLAY</button>
+                                </div>
                             </div>
                         </div>
+
+                        <div id="slider-buttons" class="d-flex justify-content-center mt-3">
+                            <button type="button" class="slider-arrow slider-prev" aria-label="{% trans 'Juego anterior' %}">&#10094;</button>
+                            <button type="button" class="slider-arrow slider-next" aria-label="{% trans 'Siguiente juego' %}">&#10095;</button>
+                        </div>
+
+                        
+
                     </div>
                 </div>
             </div>
