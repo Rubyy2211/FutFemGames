@@ -4,6 +4,7 @@ from PIL import Image as PILImage
 from django.contrib import admin
 from django.utils.html import format_html
 import cloudinary.uploader
+from cloudinary.utils import cloudinary_url
 from django import forms
 from django.conf import settings
 from django.contrib import messages
@@ -15,6 +16,26 @@ from .models import (
 )
 
 from minijuegos.models import Pista 
+
+def url_cloudinary(ruta):
+    if not ruta:
+        return None
+    ruta_str = str(ruta).strip()
+    # Si ya es una URL completa, devolverla tal cual
+    if ruta_str.startswith(("http://", "https://")):
+        return ruta_str
+
+    ruta_limpia = ruta_str.lstrip("/")
+    # En tu subida usaste folder="media/..." y public_id=filename_sin_extension
+    # Si la ruta incluye extensión (ej. .webp, .png, .avif), cloudinary_url puede manejarla
+    # o podemos pasar la ruta sin extensión si subiste con public_id sin extensión:
+    sin_ext, ext = os.path.splitext(ruta_limpia)
+    url, _ = cloudinary_url(
+        sin_ext,
+        format=ext.lstrip(".").lower() if ext else None,
+        secure=True
+    )
+    return url
 
 # ==========================================
 # 📋 FORMULARIOS PERSONALIZADOS (CAMPOS VIRTUALES)
@@ -246,16 +267,15 @@ class TrofeoAdmin(admin.ModelAdmin):
 
     # --- VISTAS Y PREVISUALIZACIONES ---
     def ver_icono(self, obj):
-        if obj.icono:
-            path = obj.icono if str(obj.icono).startswith('http') else f"/{str(obj.icono).lstrip('/')}"
-        else:
+        path = url_cloudinary(obj.icono) if obj.icono else None
+        if not path:
             path = "/static/img/predeterm.png"
 
         return format_html(
             '<img src="{}" style="width: 45px; height: 45px; object-fit: contain; background: #fdfdfd; padding: 4px; border-radius: 8px; border: 1px solid #ddd;" />',
-            path
+            path,
         )
-    ver_icono.short_description = 'Icono'
+    ver_icono.short_description = "Icono"
 
     def ver_pais_competicion(self, obj):
         if obj.competicion and obj.competicion.pais:
@@ -431,16 +451,15 @@ class JugadoraAdmin(admin.ModelAdmin):
     foto_perfil_bloque.short_description = 'Fotografía'
 
     def ver_foto(self, obj):
-        if obj.imagen:
-            path = obj.imagen if obj.imagen.startswith('http') else f"/{obj.imagen.lstrip('/')}"
-        else:
+        path = url_cloudinary(obj.imagen) if obj.imagen else None
+        if not path:
             path = "/static/img/predeterm.png"
-            
+
         return format_html(
-            '<img src="{}" style="width: 50px; height: 50px; border-radius: 12px; object-fit: cover; box-shadow: 0 2px 5px rgba(0,0,0,0.15);" />', 
-            path
+            '<img src="{}" style="width: 50px; height: 50px; border-radius: 12px; object-fit: cover; box-shadow: 0 2px 5px rgba(0,0,0,0.15);" />',
+            path,
         )
-    ver_foto.short_description = 'Perfil'
+    ver_foto.short_description = "Perfil"
 
     def ver_nacionalidades(self, obj):
         nacionalidades = JugadoraPais.objects.filter(jugadora=obj).select_related('pais')
@@ -576,30 +595,35 @@ class EquipoAdmin(admin.ModelAdmin):
         super().save_model(request, obj, form, change)
 
     def ver_escudo(self, obj):
-        if obj.escudo:
-            ruta_url = f"/{obj.escudo.lstrip('/')}"
-            return format_html('<img src="{}" width="40" height="40" style="object-fit: contain; background: #fafafa; padding: 2px; border-radius: 6px; border: 1px solid #eee;" />', ruta_url)
+        ruta_url = url_cloudinary(obj.escudo)
+        if ruta_url:
+            return format_html(
+                '<img src="{}" width="40" height="40" style="object-fit: contain; background: #fafafa; padding: 2px; border-radius: 6px; border: 1px solid #eee;" />',
+                ruta_url,
+            )
         return "❌ Sin Escudo"
-    ver_escudo.short_description = 'Escudo'
+    ver_escudo.short_description = "Escudo"
 
     # 🟢 Muestra el logo de la competición marcada como principal (o la primera asignada)
     def ver_logo_liga(self, obj):
-        relacion = obj.equipocompeticion_set.filter(es_principal=True).first() or obj.equipocompeticion_set.first()
-        
+        relacion = (
+            obj.equipocompeticion_set.filter(es_principal=True).first()
+            or obj.equipocompeticion_set.first()
+        )
         if relacion and relacion.competicion:
             comp = relacion.competicion
-            logo_url = comp.logo.url if hasattr(comp.logo, 'url') else f"/{comp.logo}" if comp.logo else None
-            
+            logo_url = url_cloudinary(comp.logo)
             if logo_url:
                 return format_html(
                     '<div style="display:flex; align-items:center; gap:8px;">'
                     '<img src="{}" width="28" height="28" style="object-fit:contain;">'
-                    '<span style="font-weight: 500;">{}</span></div>', 
-                    logo_url, comp.nombre
+                    '<span style="font-weight: 500;">{}</span></div>',
+                    logo_url,
+                    comp.nombre,
                 )
             return comp.nombre
         return "—"
-    ver_logo_liga.short_description = 'Competición Principal'
+    ver_logo_liga.short_description = "Competición Principal"
 
     def ver_color(self, obj):
         if obj.color:
@@ -684,15 +708,14 @@ class LigaAdmin(admin.ModelAdmin):
 
     # --- VISTAS Y PREVISUALIZACIONES ---
     def ver_logo(self, obj):
-        if obj.logo:
-            # Aseguramos que empiece por '/' para que la URL sea relativa y funcione con tu redirector
-            path = obj.logo if str(obj.logo).startswith('http') else f"/{str(obj.logo).lstrip('/')}"
+        path = url_cloudinary(obj.logo) if obj.logo else None
+        if path:
             return format_html(
-                '<img src="{}" width="45" height="45" style="object-fit: contain; background: #fafafa; padding: 3px; border-radius: 8px; border: 1px solid #eee;" />', 
-                path
+                '<img src="{}" width="45" height="45" style="object-fit: contain; background: #fafafa; padding: 3px; border-radius: 8px; border: 1px solid #eee;" />',
+                path,
             )
         return "❌ Sin Logo"
-    ver_logo.short_description = 'Logo'
+    ver_logo.short_description = "Logo"
 
     def ver_pais(self, obj):
         if obj.pais:
