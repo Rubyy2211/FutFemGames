@@ -20,14 +20,14 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css" media="print" onload="this.media='all'">
 
     <link rel="preload" href="/api/juegoxid?id_juego=5" as="fetch" crossorigin="anonymous">
-    <link rel="modulepreload" href="/static/companyeras/companyeras.js">
+    <link rel="modulepreload" href="/static/companyeras.js">
     <link rel="modulepreload" href="/static/js/games/funciones-comunes.js">
     <link rel="modulepreload" href="/static/futfem/js/jugadora.js">
 
     {% compress css inline %}
     <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
     <link rel="stylesheet" href="{% static 'companyeras.css' %}">
-    <link rel="stylesheet" href="{% static 'css/trayectoria.css' %}">
+    <link rel="stylesheet" href="{% static 'trayectoria.css' %}">
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}?v={% now 'U' %}">
     <link rel="stylesheet" href="{% static 'css/combo.css' %}">
     {% endcompress %}
@@ -63,12 +63,13 @@
         </div>
 
         <div id="respuesta" class="cont">
-            <label for="jugadoraInput">
+            <label for="jugadoraInput"></label>
+            <div>
                 <input type="search" id="jugadoraInput" placeholder="Escribe el nombre de la jugadora" autocorrect="off" autocomplete="off">
                 <div id="sugerencias-container">
                     <ul id="sugerencias"></ul>
                 </div>
-            </label>
+            </div>
             <button id="botonVerificar">Verificar</button>
         </div>
     </div>

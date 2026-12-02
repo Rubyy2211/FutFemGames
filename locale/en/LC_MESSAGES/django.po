@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 17:14+0100\n"
+"POT-Creation-Date: 2026-12-02 11:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -64,9 +64,9 @@ msgid "Descubre quienes somos y nuestros objetivos"
 msgstr "Discover who we are and our objectives"
 
 #: .\minijuegos\templates\index.html:203
-#: .\minijuegos\templates\minijuegos.html:113
+#: .\minijuegos\templates\minijuegos.html:117
 #: .\minijuegos\templates\minijuegos\trayectoria.html:38
-#: .\usuarios\templates\online.html:61 .\usuarios\templates\online.html:114
+#: .\usuarios\templates\online.html:61 .\usuarios\templates\online.html:123
 #: .\usuarios\templates\ranking.html:29
 msgid "Futfem Career"
 msgstr ""
@@ -76,9 +76,9 @@ msgid "Descubre una jugadora por su trayectoria"
 msgstr "Discover the player by her career"
 
 #: .\minijuegos\templates\index.html:204
-#: .\minijuegos\templates\minijuegos.html:114
+#: .\minijuegos\templates\minijuegos.html:118
 #: .\minijuegos\templates\minijuegos\grid.html:40
-#: .\usuarios\templates\online.html:64 .\usuarios\templates\online.html:117
+#: .\usuarios\templates\online.html:64 .\usuarios\templates\online.html:126
 #: .\usuarios\templates\ranking.html:32
 msgid "Futfem Grid"
 msgstr ""
@@ -88,9 +88,9 @@ msgid "Completa el grid de Futfem"
 msgstr "Complete the FutFem's Grid"
 
 #: .\minijuegos\templates\index.html:205
-#: .\minijuegos\templates\minijuegos.html:115
+#: .\minijuegos\templates\minijuegos.html:119
 #: .\minijuegos\templates\minijuegos\bingo.html:40
-#: .\usuarios\templates\online.html:66 .\usuarios\templates\online.html:119
+#: .\usuarios\templates\online.html:66 .\usuarios\templates\online.html:128
 #: .\usuarios\templates\ranking.html:34
 msgid "Futfem Bingo"
 msgstr ""
@@ -100,23 +100,23 @@ msgid "Juega el bingo de Futfem"
 msgstr "Play FutFem's Bingo"
 
 #: .\minijuegos\templates\index.html:215
-#: .\minijuegos\templates\minijuegos.html:187
+#: .\minijuegos\templates\minijuegos.html:199
 #: .\minijuegos\wordle\wordle.html:11 .\usuarios\templates\online.html:62
-#: .\usuarios\templates\online.html:115 .\usuarios\templates\ranking.html:30
+#: .\usuarios\templates\online.html:124 .\usuarios\templates\ranking.html:30
 msgid "Futfem Wordle"
 msgstr ""
 
 #: .\minijuegos\templates\index.html:215
-#: .\minijuegos\templates\minijuegos.html:187
+#: .\minijuegos\templates\minijuegos.html:199
 msgid "Adivina la palabra de Futfem"
 msgstr ""
 
 #: .\minijuegos\templates\index.html:216
-#: .\minijuegos\templates\minijuegos.html:116
+#: .\minijuegos\templates\minijuegos.html:120
 #: .\minijuegos\templates\minijuegos\adivina2.html:11
 #: .\minijuegos\templates\minijuegos\adivina2.html:43
 #: .\minijuegos\templates\minijuegos\trayectoria.html:11
-#: .\usuarios\templates\online.html:63 .\usuarios\templates\online.html:116
+#: .\usuarios\templates\online.html:63 .\usuarios\templates\online.html:125
 #: .\usuarios\templates\ranking.html:31
 msgid "Futfem Guess"
 msgstr ""
@@ -126,9 +126,9 @@ msgid "Adivina el jugador de Futfem"
 msgstr "Guess the FutFem player"
 
 #: .\minijuegos\templates\index.html:217
-#: .\minijuegos\templates\minijuegos.html:117
+#: .\minijuegos\templates\minijuegos.html:121
 #: .\minijuegos\templates\minijuegos\companyeras.html:42
-#: .\usuarios\templates\online.html:65 .\usuarios\templates\online.html:118
+#: .\usuarios\templates\online.html:65 .\usuarios\templates\online.html:127
 #: .\usuarios\templates\ranking.html:33
 msgid "Futfem Mates"
 msgstr ""
@@ -142,14 +142,14 @@ msgid "Juegos Regulares"
 msgstr "Regular Games"
 
 #: .\minijuegos\templates\index.html:226
-#: .\minijuegos\templates\minijuegos.html:136
-#: .\usuarios\templates\online.html:67 .\usuarios\templates\online.html:120
+#: .\minijuegos\templates\minijuegos.html:149
+#: .\usuarios\templates\online.html:67 .\usuarios\templates\online.html:129
 #: .\usuarios\templates\ranking.html:35
 msgid "Higher or Lower"
 msgstr ""
 
 #: .\minijuegos\templates\index.html:226
-#: .\minijuegos\templates\minijuegos.html:136
+#: .\minijuegos\templates\minijuegos.html:149
 msgid "Descubre que jugadora vale más"
 msgstr "Discover what player has more market value"
 
@@ -158,7 +158,7 @@ msgid "Buscar Usuarios"
 msgstr "Search Users"
 
 #: .\minijuegos\templates\index.html:285 .\usuarios\templates\findusers.html:33
-#: .\usuarios\templates\online.html:93 .\usuarios\templates\online.html:145
+#: .\usuarios\templates\online.html:102 .\usuarios\templates\online.html:154
 msgid "Buscar por usuario..."
 msgstr "Search by user..."
 
@@ -168,7 +168,7 @@ msgid "Diarios"
 msgstr "Daily"
 
 #: .\minijuegos\templates\minijuegos.html:86
-#: .\minijuegos\templates\minijuegos.html:131
+#: .\minijuegos\templates\minijuegos.html:144
 msgid "Regulares"
 msgstr "Regular"
 
@@ -184,19 +184,19 @@ msgstr "Play daily games today"
 msgid "Reinicio en"
 msgstr "Refresh in"
 
-#: .\minijuegos\templates\minijuegos.html:113
+#: .\minijuegos\templates\minijuegos.html:117
 msgid "Adivina la jugadora según los clubes en los que ha jugado"
 msgstr "Guess the player based on all clubs she has played for"
 
-#: .\minijuegos\templates\minijuegos.html:114
+#: .\minijuegos\templates\minijuegos.html:118
 msgid "Rellena cada casilla combinando equipos"
 msgstr "Fill every gap combining teams from each row and column"
 
-#: .\minijuegos\templates\minijuegos.html:115
+#: .\minijuegos\templates\minijuegos.html:119
 msgid "Marca jugadoras que cumplan las categorías del cartón"
 msgstr "Pick players that fit the card's categories."
 
-#: .\minijuegos\templates\minijuegos.html:116
+#: .\minijuegos\templates\minijuegos.html:120
 msgid ""
 "Elige una jugadora y afina con 6 pistas: equipo, país, altura, pie, edad y "
 "posición"
@@ -204,11 +204,19 @@ msgstr ""
 "Choose a player and try to guess by 6 clues: team, country, height, foot, "
 "age y position"
 
-#: .\minijuegos\templates\minijuegos.html:117
+#: .\minijuegos\templates\minijuegos.html:121
 msgid "Adivina la jugadora a partir de quienes compartieron vestuario con ella"
 msgstr "Guess the player based on her all-time teammates"
 
 #: .\minijuegos\templates\minijuegos.html:132
+msgid "Juego anterior"
+msgstr "Previous Game"
+
+#: .\minijuegos\templates\minijuegos.html:133
+msgid "Siguiente juego"
+msgstr "Next Game"
+
+#: .\minijuegos\templates\minijuegos.html:145
 msgid "Descubre juegos regulares de Futfem"
 msgstr "Discover regular FutFem Games"
 
@@ -229,6 +237,44 @@ msgstr "Close"
 #: .\minijuegos\templates\minijuegos\adivina2.html:92
 msgid "Igual"
 msgstr "Correct"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:98
+#: .\minijuegos\templates\minijuegos\adivina2.html:103
+msgid "Lo que sabes"
+msgstr "What you know"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:104
+msgid "Cerrar"
+msgstr "Close"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:109
+#: .\minijuegos\templates\minijuegos\adivina2.html:110
+msgid "Jugadora misteriosa"
+msgstr "Misterious player"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:114
+msgid "Pie"
+msgstr "Foot"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:118
+msgid "Equipo"
+msgstr "Team"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:125
+msgid "Altura"
+msgstr "Height"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:129
+msgid "Edad"
+msgstr "Age"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:133
+msgid "País"
+msgstr "Country"
+
+#: .\minijuegos\templates\minijuegos\adivina2.html:140
+msgid "Posición"
+msgstr "Position"
 
 #: .\minijuegos\templates\minijuegos\bingo.html:48
 msgid "SKIP"
@@ -287,7 +333,7 @@ msgid "Login"
 msgstr ""
 
 #: .\usuarios\templates\login.html:43 .\usuarios\templates\login.html:44
-#: .\usuarios\templates\online.html:79 .\usuarios\templates\online.html:132
+#: .\usuarios\templates\online.html:80 .\usuarios\templates\online.html:141
 #: .\usuarios\templates\ranking.html:47 .\usuarios\templates\registro.html:25
 #: .\usuarios\templates\registro.html:26
 msgid "Usuario"
@@ -323,7 +369,7 @@ msgstr "New Password"
 msgid "Repetir Contraseña"
 msgstr "Repeat Password"
 
-#: .\usuarios\templates\online.html:54 .\usuarios\templates\online.html:108
+#: .\usuarios\templates\online.html:54 .\usuarios\templates\online.html:117
 #: .\usuarios\templates\ranking.html:23
 msgid "Clasificación Global"
 msgstr "Global Qualification"
@@ -336,35 +382,35 @@ msgstr ""
 msgid "Juego:"
 msgstr "Game:"
 
-#: .\usuarios\templates\online.html:71 .\usuarios\templates\online.html:124
+#: .\usuarios\templates\online.html:71 .\usuarios\templates\online.html:133
 #: .\usuarios\templates\ranking.html:39
 msgid "Top 10 Jugadores"
 msgstr "Top 10 players"
 
-#: .\usuarios\templates\online.html:80 .\usuarios\templates\online.html:133
+#: .\usuarios\templates\online.html:81 .\usuarios\templates\online.html:142
 #: .\usuarios\templates\ranking.html:48
 msgid "Juego"
 msgstr "Game"
 
-#: .\usuarios\templates\online.html:81 .\usuarios\templates\online.html:134
+#: .\usuarios\templates\online.html:82 .\usuarios\templates\online.html:143
 #: .\usuarios\templates\ranking.html:49
 msgid "Racha"
 msgstr "Streak"
 
-#: .\usuarios\templates\online.html:112 .\usuarios\templates\ranking.html:27
+#: .\usuarios\templates\online.html:121 .\usuarios\templates\ranking.html:27
 msgid "Filtrar por juego:"
 msgstr "Filter by game:"
 
-#: .\usuarios\templates\online.html:165 .\usuarios\templates\ranking.html:66
+#: .\usuarios\templates\online.html:174 .\usuarios\templates\ranking.html:70
 msgid "Cargando..."
 msgstr "Loading..."
 
-#: .\usuarios\templates\online.html:171 .\usuarios\templates\ranking.html:72
+#: .\usuarios\templates\online.html:180 .\usuarios\templates\ranking.html:76
 msgid "Error al cargar los datos"
 msgstr "Could not load the data"
 
-#: .\usuarios\templates\online.html:271 .\usuarios\templates\perfil.html:55
-#: .\usuarios\templates\ranking.html:111
+#: .\usuarios\templates\online.html:281 .\usuarios\templates\online.html:354
+#: .\usuarios\templates\perfil.html:55 .\usuarios\templates\ranking.html:123
 msgid "Miembro del equipo"
 msgstr "Member of the team"
 
@@ -424,9 +470,17 @@ msgstr "None"
 msgid "Rachas actuales"
 msgstr "Actual streaks"
 
-#: .\usuarios\templates\ranking.html:87
+#: .\usuarios\templates\ranking.html:100
 msgid "No hay puntuaciones para este juego"
 msgstr "No scores for this game"
+
+#: .\usuarios\templates\ranking.html:142
+msgid "Tu posición"
+msgstr ""
+
+#: .\usuarios\templates\ranking.html:151
+msgid "Tú"
+msgstr ""
 
 #: .\usuarios\templates\registro.html:8 .\usuarios\templates\registro.html:23
 msgid "Registro"
@@ -1741,29 +1795,17 @@ msgstr ""
 #~ msgid "Confirmar"
 #~ msgstr "Confirm"
 
-#~ msgid "Equipo:"
-#~ msgstr "Team:"
-
 #~ msgid "Buscar por equipo..."
 #~ msgstr "Search by team..."
 
 #~ msgid "Nacionalidad:"
 #~ msgstr "Country/Region:"
 
-#~ msgid "Posicion:"
-#~ msgstr "Position:"
-
 #~ msgid "Buscar por posicion..."
 #~ msgstr "Search by position..."
 
 #~ msgid "Nacimiento"
 #~ msgstr "Birthdate"
-
-#~ msgid "Altura"
-#~ msgstr "Height"
-
-#~ msgid "Pie"
-#~ msgstr "Foot"
 
 #~ msgid "Value"
 #~ msgstr "Market value"

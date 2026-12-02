@@ -118,9 +118,13 @@ class TrayectoriaInline(admin.TabularInline):
     autocomplete_fields = ['equipo']  # Buscador predictivo en vez de un desplegable infinito
 
     def ver_escudo(self, obj):
-        if obj.equipo and obj.equipo.escudo:
-            return format_html('<img src="/{}" style="height: 35px; width: 35px; object-fit: contain;" />', obj.equipo.escudo)
-        return "⚠️ Sin escudo"
+        path = url_cloudinary(obj.equipo.escudo) if obj.equipo and obj.equipo.escudo else None
+        if not path:
+            return "⚠️ Sin escudo"
+        return format_html(
+            '<img src="{}" style="width: 50px; height: 50px; border-radius: 12px; object-fit: cover; box-shadow: 0 2px 5px rgba(0,0,0,0.15);" />',
+            path,
+        )
     ver_escudo.short_description = "Escudo"
 
 

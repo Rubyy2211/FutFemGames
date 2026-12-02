@@ -354,3 +354,11 @@ export function crearPopupInicialJuego(titulo, explicacion, imagen, tipo, inicia
     // Añadir el popup al cuerpo del documento o a un contenedor específico
     document.body.appendChild(popup);
 }
+
+export function resolverUrlMedia(ruta) {
+    if (!ruta) return '';
+    if (ruta.startsWith('http://') || ruta.startsWith('https://') || ruta.startsWith('/')) {
+        return ruta;
+    }
+    return `/media/${ruta.replace(/^\/+/, '')}`;
+}

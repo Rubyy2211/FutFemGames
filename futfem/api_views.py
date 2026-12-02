@@ -279,6 +279,7 @@ def jugadora_companeras(request):
         
         # Manejo de imagen predeterminada si no hay en trayectoria ni en jugadora
         r['imagen'] = construir_url_imagen(r['foto_jugadora']) or '/img/predeterm.jpg'
+        r['escudo'] = construir_url_imagen(r['escudo']) or '/img/predeterm.jpg'
 
     return JsonResponse(results, safe=False)
 
