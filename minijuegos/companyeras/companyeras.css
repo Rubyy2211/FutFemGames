@@ -1,19 +1,20 @@
-body{
+body {
     height: 100vh;
     overflow: hidden !important;
 }
-h1{
+
+h1 {
     margin-bottom: 30px;
 }
 
-.mystery{
+.mystery {
     width: 100px !important;
     height: 100px !important;
     z-index: 1;
     background: color-mix(in srgb, black 70%, var(--color-secundario) 30%) !important;
 }
 
-.mates-container{
+.mates-container {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -22,129 +23,251 @@ h1{
     justify-content: center;
     align-items: center;
     gap: 5px;
-    overflow: hidden;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
 }
 
-input{
+input {
     width: 90% !important;
 }
 
-#reloj{
+#reloj {
     font-family: 'Oswald', sans-serif;
 }
 
-.mates-container>.flip-container{
+.mates-container > .flip-container {
     width: 100px;
     height: 100px;
     max-width: 100px;
     max-height: 100px;
     min-width: 100px;
     min-height: 100px;
+    position: relative;
+    overflow: visible;
 }
 
-.mates-container>.flip-container img{
+.mates-container > .flip-container img {
     max-width: 100%;
     max-height: 100%;
 }
 
-.mates-container #reloj{
+.mates-container #reloj {
     width: max-content;
 }
 
-.juego{
+.juego {
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
-.compañeras{
+
+/* ---------- Compañeras ---------- */
+
+.compañeras {
     width: 100%;
-    max-height: 50%;
+    max-width: 750px;
     height: fit-content;
+    max-height: none;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     gap: 2vw;
-    margin-bottom: 15px;
-    max-width: 750px;
+    margin-bottom: 30px;                 /* hueco para el escudo que sobresale */
 }
-.compañeras div{
-    max-height: 115px;
+
+.compañeras div {
     max-width: 115px;
     width: 100%;
     height: 100%;
     border-radius: 10px;
-    
-
 }
 
-.compañeras div.flip-container{
-    width: 20% !important;
-    height: auto !important;
-    aspect-ratio: 1 / 1;
-}
-
-.compañeras div .flipper{
-    background: linear-gradient(to bottom, 
-    color-mix(in srgb, var(--color-primario) 40%, transparent), 
-    color-mix(in srgb, var(--color-secundario) 60%, transparent)) !important;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-}
-.compañeras div img{
-    max-height: 100%;
-    border-radius: 10px;
+.front img {
     width: 100%;
 }
-.back{
-    width: 100% !important;
-    max-height: 100% !important;
+
+/* Contenedor 1/1: el ancho manda, la altura sale del aspect-ratio */
+.compañeras .flip-container {
+    position: relative;
+    overflow: visible;
+    width: min(20%, 115px) !important;
+    height: auto !important;
+    max-width: none;
+    max-height: none !important;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
 }
-#sugerencias{
+
+.compañeras .flip-container .flipper,
+.compañeras .flip-container .front,
+.compañeras .flip-container .back {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none !important;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.compañeras div .flipper {
+    background: linear-gradient(to bottom,
+        color-mix(in srgb, var(--color-primario) 40%, transparent),
+        color-mix(in srgb, var(--color-secundario) 60%, transparent)) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    max-height: 20dvh !important;
+}
+
+.flip-container .compi-foto {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    flex: 1 1 auto;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.compañeras .flip-container .back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    box-sizing: border-box;
+    text-align: center;
+    border: 2px solid var(--compi-color, var(--color-primario, var(--color-secundario)));
+    padding: 0;
+}
+
+/* ---------- Escudo del equipo (overlay en el borde inferior) ---------- */
+
+.compañeras .flip-container .compi-badge {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%) scale(0.6);   /* mitad dentro, mitad fuera */
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    max-width: none;              /* anulan los límites de ".compañeras div" */
+    max-height: none;
+    padding: 6px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: none;
+    /*border: 2px solid var(--compi-color, var(--color-primario));
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);*/
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease 0.25s, transform 0.3s ease 0.25s;  /* aparece cuando la carta ya ha girado */
+}
+
+.compañeras .flip-container .compi-badge .compi-escudo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Visible solo cuando la carta está volteada */
+.compañeras .flip-container > .flipper.flipping + .compi-badge {
+    opacity: 1;
+    transform: translate(-50%, 50%) scale(1);
+}
+
+/* ---------- Tooltip de la compañera (solo si la carta está revelada) ---------- */
+
+.compañeras .flip-container::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    width: max-content;
+    max-width: 180px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(10, 5, 14, 0.95);
+    border: 1px solid var(--compi-color, var(--color-primario));
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 20;
+}
+
+.compañeras .flip-container.revelada:hover,
+.compañeras .flip-container.revelada:focus-within {
+    z-index: 30;   /* por encima de las cartas vecinas */
+}
+
+.compañeras .flip-container.revelada:hover::after,
+.compañeras .flip-container.revelada:focus-within::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------- Sugerencias ---------- */
+
+#sugerencias {
     max-height: 125px;
     overflow-y: scroll;
 }
-#sugerencias::-webkit-scrollbar{
+
+#sugerencias::-webkit-scrollbar {
     color: var(--color-primario);
 }
 
+/* ---------- Responsive ---------- */
+
 @media (max-width: 680px) {
-    .compañeras div{
+    .compañeras div {
         max-height: 90px;
-        max-width: 90px ;
+        max-width: 90px;
     }
 
-    .mates-container{
+    .mates-container {
         gap: 0;
     }
 }
 
 @media (max-width: 500px) {
-    .compañeras{
+    .compañeras {
         gap: 1vw;
     }
-     .compañeras div{
+
+    .compañeras div {
         max-height: 80px;
         max-width: 80px;
     }
 
-    .compañeras div.flip-container{
+    .compañeras div.flip-container {
         min-height: unset;
         max-width: 80px;
+    }
+
+    .compañeras .flip-container > .compi-badge {
+        width: 34px;
+        height: 34px;
+        padding: 4px;
     }
 }
 
 @media (max-width: 425px) {
-     .compañeras div{
+    .compañeras div {
         max-height: 70px;
         max-width: 70px;
     }
 
-    .compañeras div.flip-container{
+    .compañeras div.flip-container {
         min-height: unset;
         max-width: 70px;
     }

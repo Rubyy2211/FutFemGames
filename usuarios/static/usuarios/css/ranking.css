@@ -44,6 +44,14 @@ color-mix(in srgb,
 color-mix(in srgb, var(--color-primario) 10%, black) 50%, transparent) !important;
 }
 
+#tabla-ranking-scroll{
+    height: 90%;
+}
+
+.ranking-propio{
+    background: var(--color-secundario) !important;
+}
+
 #tabla-ranking-container::-webkit-scrollbar {
     width: 6px;
     background: color-mix(in srgb, color-mix(in srgb, var(--color-primario) 10%, black) 50%, transparent) !important

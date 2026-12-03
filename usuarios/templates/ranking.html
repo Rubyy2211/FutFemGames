@@ -50,8 +50,12 @@
                         </tr>
                     </thead>
                     <tbody id="ranking-body">
-                        </tbody>
+                    </tbody>
                 </table>
+
+                {% if usuario_sesion %}
+                <div id="mi-posicion-container" class="mt-3"></div>
+                {% endif %}
             </div>
         </div>
     </div>
@@ -79,9 +83,18 @@
         });
 
         // 3. Función para pintar (limpia de lógica de carga)
-        function displayRanking(datos) {
+        const currentUsername = "{{ usuario_sesion.username|default:''|escapejs }}";
+        const currentUserAvatar = "{{ usuario_sesion.foto_perfil|default:'/static/img/predeterm.png'|escapejs }}";
+
+        function displayRanking(respuesta) {
             const tbody = document.getElementById('ranking-body');
-            tbody.innerHTML = ''; 
+            const miPosContainer = document.getElementById('mi-posicion-container');
+            tbody.innerHTML = '';
+            if (miPosContainer) miPosContainer.innerHTML = '';
+
+            // Soporta tanto si la API devuelve un array directo como { top: [...], mi_ranking: {...} }
+            const datos = Array.isArray(respuesta) ? respuesta : (respuesta.top || []);
+            const miDato = !Array.isArray(respuesta) ? respuesta.mi_ranking : null;
 
             if (datos.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="4" class="text-center">{% trans "No hay puntuaciones para este juego" %}</td></tr>';
@@ -92,21 +105,20 @@
                 const tr = document.createElement('tr');
                 const medalClass = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : index + 1;
                 let iconosrc = '';
-                if (fila.es_jugadora) {
-                    iconosrc = '/static/img/verified.png';
+                if (fila.es_jugadora) iconosrc = '/static/img/verified.png';
+                if (fila.miembro) iconosrc = '/static/img/logo.png';
+
+                // Si el usuario está en el Top 10, lo resaltamos ligeramente
+                if (currentUsername && fila.username === currentUsername) {
+                    tr.style.border = '1px solid #00f2fe';
                 }
-                if (fila.miembro) {
-                    iconosrc = '/static/img/logo.png';
-                }
-                
+
                 tr.innerHTML = `
                     <td class="text-center fw-bold align-middle">${medalClass}</td>
                     <td class="align-middle">
                         <div class="d-flex align-items-center">
                             <a href="/accounts/perfil/${fila.username}/" class="text-decoration-none text-info fw-bold" id="usuario-${fila.username}">
-                                <img src="${fila.foto_perfil}" 
-                                class="avatar" 
-                                style="width: 60px; height: 60px; object-fit: cover;">
+                                <img src="${fila.foto_perfil}" class="avatar" style="width: 60px; height: 60px; object-fit: cover;">
                                 ${fila.username}
                                 ${iconosrc ? `<img src="${iconosrc}" class="ms-2" style="width: 20px; height: 20px;" title="{% trans 'Miembro del equipo' %}">` : ''}
                             </a>
@@ -118,6 +130,35 @@
                 tr.classList.add('glass');
                 tbody.appendChild(tr);
             });
+
+            // Pintar el registro del propio usuario al final del panel
+            if (miPosContainer && currentUsername) {
+                const juegoNombre = document.getElementById('filtro-juego').selectedOptions[0].text;
+                const pos = miDato?.posicion ?? '-';
+                const racha = miDato?.mejor_racha ?? 0;
+                const avatar = miDato?.foto_perfil || currentUserAvatar;
+
+                miPosContainer.innerHTML = `
+                    <div class="text-muted small mb-1">{% trans "Tu posición" %}</div>
+                    <table class="table custom-table-glass mb-0" style="border: 1px solid rgba(0, 242, 254, 0.5); border-radius: 10px; overflow: hidden;">
+                        <tbody>
+                            <tr class="glass">
+                                <td class="text-center fw-bold align-middle" style="width: 60px;">${pos}</td>
+                                <td class="align-middle">
+                                    <div class="d-flex align-items-center">
+                                        <a href="/accounts/perfil/${currentUsername}/" class="text-decoration-none text-info fw-bold">
+                                            <img src="${avatar}" class="avatar" style="width: 50px; height: 50px; object-fit: cover;">
+                                            ${currentUsername} <span class="badge bg-info text-dark ms-1">{% trans "Tú" %}</span>
+                                        </a>
+                                    </div>
+                                </td>
+                                <td class="align-middle">${miDato?.nombre_juego || juegoNombre}</td>
+                                <td class="text-center racha-num align-middle">${racha}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+            }
         }
 
         // 4. Carga inicial (Top-level await permitido en type="module")

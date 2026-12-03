@@ -35,7 +35,7 @@ async function renderPlayer(container, data, hideValue) {
     let colors = []
     const img = container.querySelector('img');
     container.querySelector('h3').textContent = data.nombre;
-    img.src = data.imagen;
+    img.src = data.imagen || '/static/img/predeterm.jpg';
     img.alt = data.nombre;
 
     const p = container.querySelector('p');
@@ -47,7 +47,7 @@ async function renderPlayer(container, data, hideValue) {
     container.style.backgroundRepeat = 'no-repeat'
     container.style.backgroundSize = 'cover';*/
 
-    container.style.setProperty('--bg-image', `url("${data.imagen}")`);
+    container.style.setProperty('--bg-image', `url("${data.imagen || '/static/img/predeterm.png'}")`);
 }
 
 async function verificar(event){

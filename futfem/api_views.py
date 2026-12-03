@@ -36,6 +36,13 @@ def parse_temporada(temporada_str):
 
     return inicio, fin
 
+def restar_anios(fecha, anios):
+    """Resta años a una fecha, tolerando el 29 de febrero."""
+    try:
+        return fecha.replace(year=fecha.year - anios)
+    except ValueError:
+        return fecha.replace(year=fecha.year - anios, day=28)
+
 def formatear_nombre_corto(nombre_str, apellidos_str):
     # 1. Procesar Nombre (siempre la primera palabra)
     nombre = nombre_str.split()[0] if nombre_str else ""
@@ -220,18 +227,15 @@ def jugadoraxid(request):
 
     return JsonResponse(data)
 
-def jugadora_companeras(request):
-    id_jugadora = request.GET.get('id_jugadora')
-    limite = int(request.GET.get('limite', 100))
-    try:
-        id_jugadora = int(id_jugadora)
-    except (TypeError, ValueError):
-        return JsonResponse({"error": "ID inválido"}, status=400)
+import random
 
-    # La lógica de solapamiento de fechas es:
-    # InicioA <= FinB AND FinA >= InicioB
-    # (Tratando NULL en fecha_fin como la fecha de hoy)
-    
+def jugadora_companeras(request):
+    try:
+        id_jugadora = int(request.GET.get('id_jugadora'))
+        limite = int(request.GET.get('limite', 100))
+    except (TypeError, ValueError):
+        return JsonResponse({"error": "Parámetros inválidos"}, status=400)
+
     query = """
     WITH companeras_data AS (
         SELECT 
@@ -245,8 +249,6 @@ def jugadora_companeras(request):
             j_info.Nombre,
             j_info.Apellidos,
             j_info.imagen as foto_jugadora,
-            -- Particionamos por equipo Y jugadora para que si coinciden en 
-            -- equipos diferentes, cada uno tenga su propio número de fila
             ROW_NUMBER() OVER (
                 PARTITION BY j2.equipo, j2.jugadora 
                 ORDER BY j2.fecha_inicio DESC
@@ -256,32 +258,57 @@ def jugadora_companeras(request):
         INNER JOIN jugadoras j_info ON j2.jugadora = j_info.id_jugadora
         INNER JOIN equipos e ON j2.equipo = e.id_equipo
         WHERE j1.jugadora = %s
-          -- Lógica de solapamiento de fechas
           AND j1.fecha_inicio <= COALESCE(j2.fecha_fin, CURDATE())
           AND COALESCE(j1.fecha_fin, CURDATE()) >= j2.fecha_inicio
     )
     SELECT * FROM companeras_data
-    ORDER BY equipo ASC, Nombre ASC
-    LIMIT %s
+    ORDER BY equipo ASC, id_jug_comp ASC, coincidence_id ASC
     """
 
     with connection.cursor() as cursor:
-        cursor.execute(query, [id_jugadora, limite])
+        cursor.execute(query, [id_jugadora])
         columnas = [col[0] for col in cursor.description]
-        results = [dict(zip(columnas, row)) for row in cursor.fetchall()]
+        filas = [dict(zip(columnas, row)) for row in cursor.fetchall()]
 
-    # Procesamos los nombres cortos para el juego
+    results = repartir_por_equipos(filas, limite, semilla=id_jugadora)
+
     for r in results:
-        n = r.get('Nombre', '')
-        a = r.get('Apellidos', '')
-        # Usamos tu lógica de primera palabra
-        r['Nombre_Completo'] = formatear_nombre_corto(n, a)
-        
-        # Manejo de imagen predeterminada si no hay en trayectoria ni en jugadora
+        r['Nombre_Completo'] = formatear_nombre_corto(r.get('Nombre', ''), r.get('Apellidos', ''))
         r['imagen'] = construir_url_imagen(r['foto_jugadora']) or '/img/predeterm.jpg'
         r['escudo'] = construir_url_imagen(r['escudo']) or '/img/predeterm.jpg'
 
     return JsonResponse(results, safe=False)
+
+
+def repartir_por_equipos(filas, limite, semilla=None):
+    """
+    Devuelve hasta `limite` compañeras sacando por turnos una de cada equipo
+    (equipos distintos primero) y sin repetir jugadora.
+    """
+    rng = random.Random(semilla)  # misma jugadora -> mismo resultado
+
+    por_equipo = {}
+    vistas = set()
+    for f in filas:
+        if f['id_jug_comp'] in vistas:      # una misma compañera solo una vez
+            continue
+        vistas.add(f['id_jug_comp'])
+        por_equipo.setdefault(f['equipo'], []).append(f)
+
+    colas = list(por_equipo.values())
+    for cola in colas:
+        rng.shuffle(cola)
+    rng.shuffle(colas)
+
+    resultado = []
+    while colas and len(resultado) < limite:
+        for cola in colas:
+            if len(resultado) >= limite:
+                break
+            resultado.append(cola.pop())
+        colas = [c for c in colas if c]
+
+    return resultado
 
 def jugadora_datos(request):
     id_jugadora = request.GET.get('id')
@@ -647,6 +674,7 @@ def jugadoras_poll(request):
         "nacionalidades": sorted(nacionalidades),
         "equipos": sorted(equipos),
         "ligas": sorted(ligas),
+        "version": 2,
     }
 
     pool_guardado = request.session.get("bingo_jugadoras_pool")
@@ -745,6 +773,35 @@ def jugadoras_poll(request):
             .order_by()
             .values_list("id_jugadora", flat=True)
         )
+
+    # ---------------------------------------------------------
+    # 6b. Garantizar cobertura de edad: <20 años y 25 años
+    # ---------------------------------------------------------
+
+    hoy = date.today()
+
+    filtros_edad = [
+        # Menor de 20: nació después de hace 20 años
+        Q(Nacimiento__gt=restar_anios(hoy, 20)),
+        # 25 años cumplidos: entre hace 26 años (excluido) y hace 25 (incluido)
+        Q(
+            Nacimiento__gt=restar_anios(hoy, 26),
+            Nacimiento__lte=restar_anios(hoy, 25),
+        ),
+    ]
+
+    for filtro_edad in filtros_edad:
+        ids_edad = set(obtener_ids(filtro_edad))
+
+        # Si ya hay una seleccionada que cumple, no hace falta añadir otra
+        if ids_seleccionados & ids_edad:
+            continue
+
+        # Preferimos una que ya encaje con los criterios elegidos;
+        # si no existe, cualquiera de la base de datos
+        preferidas = list(ids_edad & ids_candidatos) or list(ids_edad)
+        if preferidas:
+            ids_seleccionados.add(random.choice(preferidas))
 
     # ---------------------------------------------------------
     # 7. Completar el pool hasta 30

@@ -1,427 +1,399 @@
+/**
+ * ============================================================================
+ *  FUTFEM BINGO
+ * ----------------------------------------------------------------------------
+ *  Se muestra una jugadora al azar y hay que colocarla en una casilla del
+ *  tablero (país, club, liga o edad) que encaje con su perfil. El juego se gana
+ *  al completar las 12 casillas.
+ *
+ *  Estructura del archivo:
+ *    1. Imports y constantes
+ *    2. Estado del módulo
+ *    3. Ciclo de vida del juego (play / iniciar)
+ *    4. Pool de jugadoras y skip
+ *    5. Mostrar la jugadora actual
+ *    6. Tablero: clics y validación
+ *    7. Tablero: aspecto de las celdas
+ *    8. Persistencia (localStorage)
+ *    9. Fin de la partida
+ *
+ *  Globales externas que se asumen disponibles: fetchData, gettext, gsap,
+ *  iniciarHoverFondos.
+ * ============================================================================
+ */
+
+// ============================================================================
+// 1. IMPORTS Y CONSTANTES
+// ============================================================================
+
 import { victory, wrong, correct } from "/static/js/sounds.js";
 import { Ganaste, calcularEdad } from "/static/js/games/funciones-comunes.js";
+import { cargarEstadoJuego, ejecutarFlujoContador } from "/static/js/games/ciclo-juego.js";
 
-let idres, currentPlayerData, paises, clubes, ligas, lastPlayer, jugadora, ultimaRespuesta;
+/** Claves de localStorage usadas por el juego. */
+const KEY_ULTIMA_JUGADORA = 'last-player-bingo'; // última jugadora mostrada
+const KEY_PARTIDA = 'Attr6';                      // celdas ya rellenadas
+const KEY_RESPUESTA = 'res6';                     // id del reto de hoy
 
-let jugadorasCache = [];
-let indexJugadora = 0;
+/** Tiempo límite "infinito" para la dificultad normal (sin cuenta atrás). */
+const TIEMPO_SIN_LIMITE = 180000000000000000000000000000000000000000000000000000000000;
 
-let jugadorasColocadas = new Set();
-let jugadoraAnterior = null;
+/** Tiempos (en segundos) por dificultad: [normal, difícil, extremo]. */
+const TIEMPOS_BINGO = [TIEMPO_SIN_LIMITE, 120, 60];
+
+/** Número de celdas del tablero. */
+const TOTAL_CELDAS = 12;
+
 const skipButton = document.querySelector('.skip-button');
 
-async function iniciar(dificultad) {
-    const popup = document.getElementById('popup-ex'); // Selecciona el primer elemento con la clase 'popup-ex'
+// ============================================================================
+// 2. ESTADO DEL MÓDULO
+// ============================================================================
+
+// --- Reto del día ---
+let idres;                 // id del reto (países + clubes + ligas concatenados)
+let paises, clubes, ligas; // criterios del tablero de hoy
+let estadoPartida;         // estado devuelto por cargarEstadoJuego
+let ultimaRespuesta;
+
+// --- Jugadora en pantalla ---
+let currentPlayerData;     // datos de la jugadora actual (para validar clics)
+let jugadoraAnterior = null; // id de la jugadora mostrada, para no repetirla
+
+// --- Pool de jugadoras ---
+let jugadorasCache = [];   // jugadoras que aún se pueden mostrar
+let indexJugadora = 0;     // puntero circular dentro del pool
+let poolCargado = false;   // true cuando ya se ha pedido el pool al servidor
+const jugadorasColocadas = new Set(); // ids de jugadoras ya puestas en el tablero
+
+// --- Control de skip (evita llamadas solapadas) ---
+let skipEnCurso = false;
+let skipPendiente = false;
+
+// ============================================================================
+// 3. CICLO DE VIDA DEL JUEGO
+// ============================================================================
+
+/**
+ * Prepara el reto del día y decide si mostrar el popup inicial o entrar
+ * directamente a la partida (si ya estaba empezada o terminada).
+ */
+async function play() {
+    const datosReto = await fetchData(6);
+    paises = datosReto.paises.slice(0, 3);
+    clubes = datosReto.equipos.slice(0, 3);
+    ligas = datosReto.ligas.slice(0, 3);
+    idres = [...paises, ...clubes, ...ligas].map(String).join('');
+
+    estadoPartida = await cargarEstadoJuego({
+        juegoId: 6,
+        idObjetivo: idres,
+        formatoRespuesta: 'json-array',
+        valorResetRacha: '',
+        // Reto nuevo: la última jugadora guardada es de otro día
+        onNuevoReto: () => localStorage.removeItem(KEY_ULTIMA_JUGADORA),
+    });
+
+    ultimaRespuesta = estadoPartida.ultimaRespuesta;
+
+    // Partida ya ganada: se muestra el tablero sin botón de skip
+    if (estadoPartida.ganoPorRespuesta) {
+        if (skipButton) skipButton.style.display = 'none';
+        await iniciar('');
+        return;
+    }
+
+    // Partida de hoy ya empezada: se retoma sin popup
+    if (!estadoPartida.esRetoNuevo) {
+        await iniciar('');
+        return;
+    }
+
+    // Reto nuevo: popup de bienvenida y, al aceptarlo, se inicia
+    const { crearPopupInicialJuego } = await import('/static/js/games/funciones-comunes.js');
+    const texto = gettext('Recibe futbolistas al azar y colócalas en las casillas de equipo, país o liga que encajen con su trayectoria. ¡Llena el tablero y canta bingo!');
+    const imagen = '/static/img/Bingo.webp';
+
+    crearPopupInicialJuego(gettext('Futfem Bingo'), texto, imagen, '', iniciar);
+}
+
+/**
+ * Arranca la partida: pinta el tablero, muestra la primera jugadora,
+ * restaura las celdas guardadas y lanza el contador.
+ * @param {string} dificultad - Dificultad elegida en el popup.
+ */
+async function iniciar(dificultad = '') {
+    const popup = document.getElementById('popup-ex');
     const btn = document.getElementsByClassName('skip-button')[0];
-    const {ponerBanderas, ponerLigas, ponerClubes, ponerTrofeos, ponerEdades} = await import('/static/js/games/funciones-comunes.js');
-    lastPlayer = localStorage.getItem('last-player-bingo');
+    const { ponerBanderas, ponerLigas, ponerClubes, ponerEdades } =
+        await import('/static/js/games/funciones-comunes.js');
+    const { updateRacha } = await import('/static/usuarios/js/rachas.js');
+    const { stopCounter } = await import('/static/js/utils/counter.js');
 
-    if (btn) {
-        btn.addEventListener('click', () => skipPlayer(paises, clubes, ligas)); // Habilitar el botón al iniciar el juego
-    }
-    if (popup) {
-        popup.style.display = 'none'; // Cambia el estilo para ocultarlo
-    }
+    // Se exponen en window para usarlas desde los manejadores de clic
+    window.updateRacha = updateRacha;
+    window.stopCounter = stopCounter;
 
-    const {updateRacha} = await import('/static/usuarios/js/rachas.js');
-    window.updateRacha = updateRacha; // Hacer updateRacha global para poder usarlo en Ganaste()
-    let ultimaArray = JSON.parse(ultimaRespuesta.ultima_respuesta || '[]');
-    let usuarioAnswer = null;   // ← AQUÍ sí
-    if(Array.isArray(ultimaArray)){usuarioAnswer = ultimaArray[ultimaArray.length - 1].answer || null;}
+    // Jugadoras ya colocadas en partidas anteriores del mismo día
+    cargarColocadas();
 
-    if(usuarioAnswer === idres){
-        console.log('Se ha guardado la respuesta'); 
-        localStorage.setItem('Attr6', ultimaRespuesta.ultima_respuesta);
+    // Botón de skip (se enlaza una sola vez)
+    if (btn && !btn.dataset.boundSkip) {
+        btn.addEventListener('click', () => skipPlayer(paises, clubes, ligas));
+        btn.dataset.boundSkip = '1';
     }
-    
-    if(usuarioAnswer === 'loss'+idres){
-        console.log('Se ha guardado la perdida'); 
-        localStorage.setItem('Attr6', ultimaRespuesta.ultima_respuesta);
-    }
+    if (popup) popup.style.display = 'none';
 
-    if (lastPlayer) {
-        mostrarJugadora(JSON.parse(lastPlayer), paises, clubes, ligas);
-    }else{
+    // Jugadora inicial: se retoma la última si no está ya colocada
+    const guardada = localStorage.getItem(KEY_ULTIMA_JUGADORA);
+    const ultima = guardada ? JSON.parse(guardada) : null;
+
+    if (ultima && !jugadorasColocadas.has(Number(ultima.id))) {
+        // Se marca como anterior para que el primer skip no la repita
+        jugadoraAnterior = ultima.id;
+        mostrarJugadora(ultima);
+    } else {
         skipPlayer(paises, clubes, ligas);
     }
-    // Definir los segundos según la dificultad
-    const { inicializarCounter, startCounter, stopCounter } = await import('/static/js/utils/counter.js'); 
-    window.stopCounter = stopCounter; // Hacer stopCounter global para poder usarlo en Ganaste()
 
-    let segundos = inicializarCounter(180000000000000000000000000000000000000000000000000000000000, 120 , 60, 'bingo', dificultad);
-
-    // Se ejecutan todas a la vez. El tiempo total es lo que tarde la más lenta.
+    // Cabeceras del tablero: banderas, ligas, clubes y edades
     await Promise.all([
         ponerBanderas(paises, ["c21", "c32", "c33"]),
         ponerLigas(ligas, ["c13", "c34", "c23"]),
         ponerClubes(clubes, ["c12", "c14", "c31"]),
-        // ponerTrofeos(trofeos, ["c11"])
     ]);
-    ponerEdades(["c24", "c22", "c11"], ['/static/img/edades/mayor30.png', '/static/img/edades/igual25.png', '/static/img/edades/menor20.png']); // Asigna imágenes basadas en las edades.
-    localStorage.setItem('res6', idres);
-             
-    let userAnswer = JSON.parse(localStorage.getItem('Attr6')) || [];
-    let userRes = null;
-    if(userAnswer.length > 0){
-        userRes = userAnswer[userAnswer.length - 1].answer || null;
-    }
-    const isAnswerTrue = (idres === userRes);
+    ponerEdades(
+        ["c24", "c22", "c11"],
+        ['/static/img/edades/mayor30.png', '/static/img/edades/igual25.png', '/static/img/edades/menor20.png']
+    );
 
+    localStorage.setItem(KEY_RESPUESTA, idres);
+
+    // Pequeño retardo para que el tablero esté pintado antes de restaurarlo
     setTimeout(async () => {
-        //await pintarCeldas();
         await Promise.all([
-            colocarAciertos(),   // Recupera el progreso guardado
-            iniciarHoverFondos() // Activa los efectos visuales
+            colocarAciertos(),
+            iniciarHoverFondos(),
         ]);
-        //Asegurar que los <td> ya existen y están pintados 
-        const celdas = comprobarFotosEnCeldas();
-        console.log(celdas, userRes);
-        if (/*isAnswerTrue &&*/ celdas) {
-            console.log("Deteniendo contador..."); // Verificar si llega aquí
-            stopCounter("bingo");  // ⬅️ Detenemos el temporizador si el usuario gana
-            Ganaste('bingo');
-        }
-        else{
-            initBingoEvents(paises, clubes, ligas);
-            if (!userRes || userRes.trim() === '') {
-                startCounter(segundos, "bingo", async () => {
-                    console.log("El contador llegó a 0. Ejecutando acción...");
-                    await bingoPerder();
-                });
-            } else if (userRes === 'loss'+idres) {
-                    await bingoPerder();
-            } else {
-                startCounter(segundos, "bingo", async () => {
-                    console.log("El contador llegó a 0. Ejecutando acción...");
-                    await bingoPerder();
-                });
-            }
-        }
-    }, 500); // espera 500m
+
+        const tableroCompleto = comprobarFotosEnCeldas();
+
+        await ejecutarFlujoContador({
+            juegoId: 'bingo',
+            dificultad,
+            tiempos: TIEMPOS_BINGO,
+            estado: {
+                ...estadoPartida,
+                // En Bingo la victoria depende de tener todas las celdas completas
+                ganoPorRespuesta: Boolean(tableroCompleto),
+            },
+            victoriaExtra: true,
+            onDerrota: bingoPerder,
+            onPrepararEnCurso: async () => initBingoEvents(paises, clubes, ligas),
+            onEnCurso: async (segundos, startCounter) => {
+                startCounter(segundos, "bingo", bingoPerder);
+            },
+        });
+    }, 500);
 }
 
-play().then(r => r)
-async function play() {
-    const {obtenerUltimaRespuesta} = await import('/static/usuarios/js/rachas.js');
-    const {comprobarRacha} = await import('/static/usuarios/js/rachas.js');
-    ultimaRespuesta = await obtenerUltimaRespuesta(6);
-    let ultimaArray = JSON.parse(ultimaRespuesta.ultima_respuesta || '[]');
+// ============================================================================
+// 4. POOL DE JUGADORAS Y SKIP
+// ============================================================================
 
-    let comprobarRachaResult = comprobarRacha(ultimaRespuesta);
-    if (comprobarRachaResult.result === false) {
-        console.log('Racha rota, actualizando...');
-        const {updateRacha} = await import("/static/usuarios/js/rachas.js");
-        await updateRacha(6, 0, '');
-    }
+/**
+ * Pide al servidor el pool cerrado de jugadoras para los criterios de hoy y lo
+ * guarda en `jugadorasCache`, descartando las que ya están colocadas.
+ * @returns {Promise<boolean>} true si el pool quedó cargado.
+ */
+async function cargarPool(paises, clubes, ligas) {
+    const url = new URL('../api/jugadoras_poll', window.location.origin);
+    paises.forEach(p => url.searchParams.append('nacionalidades[]', p));
+    clubes.forEach(c => url.searchParams.append('equipos[]', c));
+    ligas.forEach(l => url.searchParams.append('ligas[]', l));
 
-    jugadora = await fetchData(6);
-    paises = [jugadora.paises[0], jugadora.paises[1], jugadora.paises[2]];
-    clubes = [jugadora.equipos[0], jugadora.equipos[1], jugadora.equipos[2]];
-    ligas = [jugadora.ligas[0], jugadora.ligas[1], jugadora.ligas[2]];
-    idres = paises.map(String).concat(clubes.map(String), ligas.map(String)).join('');
-    const res = localStorage.getItem('res6');
-    const texto = gettext('Recibe futbolistas al azar y colócalas en las casillas de equipo, país o liga que encajen con su trayectoria. ¡Llena el tablero y canta bingo!');
-    const imagen = '/static/img/Bingo.webp';
-    const {crearPopupInicialJuego} = await import('/static/js/games/funciones-comunes.js');
-    if(ultimaArray && ultimaArray[ultimaArray.length - 1].answer === idres){
-        skipButton.style.display = 'none';
-        await iniciar('');
-    } else if(res !== idres || !res){
-        localStorage.removeItem('Attr6');
-        localStorage.removeItem('last-player-bingo');
-        crearPopupInicialJuego(gettext('Futfem Bingo'), texto, imagen, '', iniciar);
-    } else {
-        await iniciar('');
-    }
-}
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Error en la respuesta del servidor');
 
-function handleCellClick(cell, jugador) {
-    const cellId = cell.id;
-        const img = cell.querySelector('img');
-    
-        if (!img) {
-        console.log("No hay imagen en esta celda.");
+        const data = await response.json();
+        if (!Array.isArray(data) || data.length === 0) {
+            console.warn('No se encontraron jugadoras para el Bingo.');
+            return false;
+        }
+
+        jugadorasCache = data.filter(j => !jugadorasColocadas.has(Number(j.id)));
+        indexJugadora = 0;
+        poolCargado = true;
+
+        console.log(`Pool del Bingo creado: ${jugadorasCache.length} jugadoras`);
+        return true;
+    } catch (error) {
+        console.error('Error obteniendo el pool del Bingo:', error);
         return false;
     }
-
-    const imgClass = img.className;
-    const lowerClass = imgClass.toLowerCase();
-    let hasMatch = false;
-
-    // 1. VERIFICACIÓN DE PAÍS
-    if (lowerClass.includes("pais") && jugador.pais) {
-        if (imgClass === `pais${jugador.pais.Pais}`) {
-            hasMatch = true;
-        }
-    }
-
-    // 2. VERIFICACIÓN DE LIGA
-    if (lowerClass.includes("liga") && Array.isArray(jugador.liga)) {
-        hasMatch = jugador.liga.some(liga => `liga${liga}` === imgClass);
-    }
-
-    // 3. VERIFICACIÓN DE CLUB (Trayectoria)
-    if (lowerClass.includes("club") && Array.isArray(jugador.trayectoria)) {
-        hasMatch = jugador.trayectoria.some(club => `club${club}` === imgClass);
-    }
-
-    // 4. VERIFICACIÓN DE TROFEOS (Corregido)
-    /*if (lowerClass.includes("trofeo") && jugador.trofeos) {
-        let trofeoMatch = false;
-        console.log('es trofeo', jugador.trofeos);
-        
-        if (img.id === 'jugadora' && Array.isArray(jugador.trofeos.individual)) {
-            // Trofeos Individuales (Balón de Oro, MVP, etc.)
-            trofeoMatch = jugador.trofeos.individual.some(t => `trofeo${t.id}` === imgClass);
-        } else if (img.id === 'clubes' && Array.isArray(jugador.trofeos.equipo)) {
-            // Trofeos de Equipo (Champions, Liga, etc.)
-            // Aplanamos los arrays de 'success' para buscar el ID
-            // 1. Entramos a cada sub-array (cada club)
-            // 2. Extraemos los IDs de sus trofeos internos
-            // 3. flatMap los une todos en una sola lista plana de números
-            const idsEquipo = jugador.trofeos.equipo.flatMap(subArray => 
-                subArray.map(trofeo => trofeo?.id).filter(id => id !== undefined)
-            );
-            trofeoMatch = idsEquipo.some(idTrofeo => `trofeo${idTrofeo}` === imgClass);
-            console.log('idsEquipo:', idsEquipo, 'imgClass:', imgClass, 'trofeoMatch:', trofeoMatch);
-        }
-        
-        if (trofeoMatch) hasMatch = true;
-    }*/
-
-    // 5. VERIFICACIÓN DE EDAD (Más limpio)
-    if (lowerClass.includes("edad")) {
-        const edad = jugador.edad;
-        // Buscamos la clase específica que define la regla
-        const claseRegla = Array.from(img.classList).find(cls => 
-            cls.startsWith('EdadMenor') || cls.startsWith('EdadMayor') || cls.startsWith('EdadIgual')
-        );
-
-        if (claseRegla) {
-            const valorRegla = parseInt(claseRegla.replace(/\D/g, ''), 10); // Extrae solo los números
-            if (claseRegla.startsWith('EdadMenor')) hasMatch = (edad < valorRegla);
-            else if (claseRegla.startsWith('EdadMayor')) hasMatch = (edad > valorRegla);
-            else if (claseRegla.startsWith('EdadIgual')) hasMatch = (edad === valorRegla);
-        }
-    }
-    // --- LÓGICA DE ACIERTO ---
-    if (hasMatch) {
-        bloquearCeldaEstilo(cell, jugador.foto);
-        gestionarAciertos(cellId, jugador.foto);
-
-        console.log(jugador)
-        eliminarJugadoraDelPool(jugador.id);
-        if (typeof correct !== 'undefined') correct.play();
-        
-        // Verificar si se ha completado el tablero
-        if (comprobarFotosEnCeldas()) {
-            window.stopCounter('bingo');
-            if (typeof victory !== 'undefined') victory.play();
-            window.updateRacha(6, 1, localStorage.getItem('Attr6'));
-            Ganaste('bingo');
-        }
-    } else {
-        if (typeof wrong !== 'undefined') wrong.play();
-    }
-
-    return hasMatch;
 }
 
-export async function skipPlayer(paises, clubes, ligas, trofeos) {
+/**
+ * Pasa a la siguiente jugadora del pool.
+ *
+ * Las llamadas se serializan: si se invoca mientras otra está en curso (por
+ * ejemplo, skip justo después de acertar), no se pierde, sino que se ejecuta
+ * una vez cuando termine la actual.
+ */
+export async function skipPlayer(paises, clubes, ligas) {
+    if (skipEnCurso) {
+        skipPendiente = true;
+        return;
+    }
 
-    requestAnimationFrame(() => {
-        iniciarHoverFondos();
-    });
+    skipEnCurso = true;
+    try {
+        do {
+            skipPendiente = false;
+            await mostrarSiguienteJugadora(paises, clubes, ligas);
+        } while (skipPendiente);
+    } finally {
+        skipEnCurso = false;
+    }
+}
 
-    // ---------------------------------------------------------
-    // 1. Si no tenemos pool, lo pedimos al servidor
-    // ---------------------------------------------------------
+/**
+ * Busca la siguiente jugadora válida y la muestra.
+ * Recorre el pool de forma circular desde `indexJugadora` y salta:
+ *   - las jugadoras ya colocadas,
+ *   - la que está en pantalla,
+ *   - las que no se pueden mostrar (sin trayectoria, error de red...).
+ */
+async function mostrarSiguienteJugadora(paises, clubes, ligas) {
+    requestAnimationFrame(() => iniciarHoverFondos());
+
+    // Primera vez: se pide el pool al servidor
+    if (!poolCargado && !(await cargarPool(paises, clubes, ligas))) return;
 
     if (jugadorasCache.length === 0) {
-
-        const url = new URL(
-            '../api/jugadoras_poll',
-            window.location.origin
-        );
-
-        if (paises.length > 0) {
-            paises.forEach(pais => {
-                url.searchParams.append(
-                    'nacionalidades[]',
-                    pais
-                );
-            });
-        }
-
-        if (clubes.length > 0) {
-            clubes.forEach(club => {
-                url.searchParams.append(
-                    'equipos[]',
-                    club
-                );
-            });
-        }
-
-        if (ligas.length > 0) {
-            ligas.forEach(liga => {
-                url.searchParams.append(
-                    'ligas[]',
-                    liga
-                );
-            });
-        }
-
-        try {
-
-            const response = await fetch(url);
-
-            if (!response.ok) {
-                throw new Error(
-                    'Error en la respuesta del servidor'
-                );
-            }
-
-            const data = await response.json();
-
-            if (
-                !Array.isArray(data) ||
-                data.length === 0
-            ) {
-                console.warn(
-                    'No se encontraron jugadoras para el Bingo.'
-                );
-                return;
-            }
-
-            // Pool cerrado
-            jugadorasCache = data;
-
-            // Empezamos desde el principio
-            indexJugadora = 0;
-
-            console.log(
-                `Pool del Bingo creado: ${jugadorasCache.length} jugadoras`
-            );
-
-        } catch (error) {
-
-            console.error(
-                'Error obteniendo el pool del Bingo:',
-                error
-            );
-
-            return;
-        }
-    }
-
-    // ---------------------------------------------------------
-    // 2. Buscar la siguiente jugadora disponible
-    // ---------------------------------------------------------
-
-    const totalJugadoras = jugadorasCache.length;
-
-    // Como podemos dar una vuelta completa al pool,
-    // guardamos el índice desde el que empezamos.
-    const indiceInicial = indexJugadora;
-
-    do {
-
-        // Si llegamos al final, volvemos al principio
-        if (indexJugadora >= totalJugadoras) {
-            indexJugadora = 0;
-        }
-
-        const siguienteJugadora =
-            jugadorasCache[indexJugadora];
-
-        indexJugadora++;
-
-        // -----------------------------------------------------
-        // Saltar jugadoras que ya están colocadas
-        // -----------------------------------------------------
-
-        if (
-            jugadorasColocadas.has(
-                siguienteJugadora.id
-            )
-        ) {
-            continue;
-        }
-
-        // -----------------------------------------------------
-        // Evitar repetir inmediatamente la anterior
-        // -----------------------------------------------------
-
-        if (
-            siguienteJugadora.id === jugadoraAnterior &&
-            totalJugadoras > 1
-        ) {
-            continue;
-        }
-
-        // -----------------------------------------------------
-        // Mostrar jugadora
-        // -----------------------------------------------------
-
-        jugadoraAnterior = siguienteJugadora.id;
-
-        await mostrarJugadora(
-            siguienteJugadora,
-            paises,
-            clubes,
-            ligas
-        );
-
+        console.log('Todas las jugadoras del pool están colocadas.');
         return;
-
-    } while (indexJugadora !== indiceInicial);
-
-    // ---------------------------------------------------------
-    // 3. No queda ninguna jugadora disponible
-    // ---------------------------------------------------------
-
-    console.log(
-        'Todas las jugadoras del pool están colocadas.'
-    );
-}
-
-function eliminarJugadoraDelPool(idJugadora) {
-    // Eliminar del pool
-    jugadorasCache = jugadorasCache.filter(
-        jugadora => String(jugadora.id) !== String(idJugadora)
-    );
-
-    // Evitar problemas con el índice después de eliminar
-    if (indexJugadora >= jugadorasCache.length) {
-        indexJugadora = 0;
     }
 
-    // Marcarla como colocada para evitar duplicados
-    jugadorasColocadas.add(Number(idJugadora));
+    // Copia del pool en orden circular, empezando por el puntero. Se trabaja
+    // sobre una copia porque el pool puede cambiar mientras se espera a la red.
+    const orden = [
+        ...jugadorasCache.slice(indexJugadora),
+        ...jugadorasCache.slice(0, indexJugadora),
+    ];
+    const hayVarias = orden.length > 1;
 
-    console.log(
-        `Jugadora ${idJugadora} eliminada del pool. Quedan ${jugadorasCache.length}.`
-    );
+    for (const candidata of orden) {
+        if (jugadorasColocadas.has(Number(candidata.id))) continue;
+        if (hayVarias && candidata.id === jugadoraAnterior) continue;
+
+        // Si no se puede mostrar (p. ej. sin trayectoria), se prueba la siguiente
+        const mostrada = await mostrarJugadora(candidata);
+        if (!mostrada) continue;
+
+        jugadoraAnterior = candidata.id;
+
+        // El puntero apunta a la jugadora siguiente a la mostrada
+        const pos = jugadorasCache.findIndex(j => j.id === candidata.id);
+        if (pos !== -1) indexJugadora = (pos + 1) % jugadorasCache.length;
+        return;
+    }
+
+    console.log('No hay ninguna jugadora disponible para mostrar.');
 }
 
-// 2. Configura el evento de clic UNA SOLA VEZ al cargar el Bingo
-function initBingoEvents(paises, clubes, ligas, trofeos) {
-    const table = document.querySelector('table'); 
-    
-    table.addEventListener('click', function(event) {
-        // Buscamos la celda TD más cercana al clic (por si pulsas el texto de dentro)
+/**
+ * Quita una jugadora del pool y la marca como colocada para que no vuelva a
+ * salir, ni siquiera tras recargar la página.
+ * @param {number|string} idJugadora
+ */
+function eliminarJugadoraDelPool(idJugadora) {
+    const pos = jugadorasCache.findIndex(j => String(j.id) === String(idJugadora));
+
+    if (pos !== -1) {
+        jugadorasCache.splice(pos, 1);
+        // Si la eliminada estaba antes del puntero, todo se desplaza una posición
+        if (pos < indexJugadora) indexJugadora--;
+    }
+    if (indexJugadora >= jugadorasCache.length) indexJugadora = 0;
+
+    jugadorasColocadas.add(Number(idJugadora));
+}
+
+// ============================================================================
+// 5. MOSTRAR LA JUGADORA ACTUAL
+// ============================================================================
+
+/**
+ * Carga los datos de una jugadora y la muestra en pantalla.
+ * Rellena `currentPlayerData`, que es lo que se usa para validar los clics.
+ *
+ * @param {Object} jugadora - Elemento del pool (id, nombre, imagen, Nacimiento).
+ * @returns {Promise<boolean>} true si se mostró; false si faltan datos o hubo error.
+ */
+async function mostrarJugadora(jugadora) {
+    try {
+        const edad = calcularEdad(jugadora.Nacimiento);
+        const { fetchJugadoraNacionalidadById, fetchJugadoraTrayectoriaById } =
+            await import("/static/futfem/js/jugadora.js");
+
+        const [pais, equipos] = await Promise.all([
+            fetchJugadoraNacionalidadById(jugadora.id),
+            fetchJugadoraTrayectoriaById(jugadora.id),
+        ]);
+
+        if (!equipos || equipos.length === 0) {
+            console.error('No se encontraron equipos para la jugadora:', jugadora.nombre);
+            return false;
+        }
+
+        currentPlayerData = {
+            id: jugadora.id,
+            nombre: jugadora.nombre,
+            pais,
+            edad,
+            trayectoria: equipos.map(e => e.equipo),
+            liga: equipos.map(e => e.liga),
+            foto: jugadora.imagen,
+        };
+
+        const tieneImagenValida =
+            jugadora.imagen && jugadora.imagen !== 'null' && jugadora.imagen !== '';
+
+        document.getElementById("player-name").textContent = jugadora.nombre;
+        const img = document.getElementById("player-image");
+        img.src = tieneImagenValida ? jugadora.imagen : "/static/img/predeterm.jpg";
+        img.className = jugadora.id;
+
+        localStorage.setItem(KEY_ULTIMA_JUGADORA, JSON.stringify(jugadora));
+        return true;
+    } catch (error) {
+        console.error('Error mostrando la jugadora:', jugadora?.nombre, error);
+        return false;
+    }
+}
+
+// ============================================================================
+// 6. TABLERO: CLICS Y VALIDACIÓN
+// ============================================================================
+
+/**
+ * Registra el manejador de clics del tablero. Se llama una sola vez.
+ */
+function initBingoEvents(paises, clubes, ligas) {
+    const table = document.querySelector('table');
+
+    table.addEventListener('click', (event) => {
+        // Celda más cercana al clic (por si se pulsa un elemento interior)
         const cell = event.target.closest('td');
 
-        // Si el clic no fue en una celda, o no hay jugadora, o ya está marcada: ignorar
+        // Se ignora si no es una celda, no hay jugadora o la celda ya está rellena
         if (!cell || !currentPlayerData || cell.classList.contains('correcto')) return;
 
-        // PASO CLAVE: Pasamos la 'cell' directamente, no el evento genérico
-        let esAcierto = handleCellClick(cell, currentPlayerData);
-        
-        if (esAcierto) {
+        if (handleCellClick(cell, currentPlayerData)) {
             cell.classList.add('correcto');
-            // Sonido de acierto si tienes uno
-            skipPlayer(paises, clubes, ligas); /*trofeos)*/;
+            skipPlayer(paises, clubes, ligas); // siguiente jugadora
         } else {
             cell.classList.add('tremble');
             wrong.currentTime = 0;
@@ -431,184 +403,237 @@ function initBingoEvents(paises, clubes, ligas, trofeos) {
     });
 }
 
-
-async function mostrarJugadora(jugadora, paises, clubes, ligas, trofeos) {
-
-
-    const edad = calcularEdad(jugadora.Nacimiento);
-    const { fetchJugadoraNacionalidadById, fetchJugadoraTrayectoriaById, fetchJugadoraPalmaresById } = await import("/static/futfem/js/jugadora.js");
-
-    // En lugar de 3 awaits secuenciales, haz esto:
-    const [pais, equipos] = await Promise.all([
-        fetchJugadoraNacionalidadById(jugadora.id),
-        fetchJugadoraTrayectoriaById(jugadora.id),
-    ]);
-
-    // const palmares = await fetchJugadoraPalmaresById(jugadora.id, equipos);
-
-    if (equipos && equipos.length > 0) {
-        const nombresEquipos = equipos.map(e => e.equipo);
-        const ligasEquipos = equipos.map(e => e.liga);
-        currentPlayerData = {
-            "id": jugadora.id,
-            'nombre': jugadora.nombre,
-            'pais': pais,
-            'edad': edad,
-            'trayectoria': nombresEquipos,
-            'foto': jugadora.imagen,
-            'liga': ligasEquipos,
-            //'trofeos': palmares
-        };
-        document.getElementById("player-name").textContent = jugadora.nombre;
-        const img = document.getElementById("player-image");
-        localStorage.setItem('last-player-bingo', JSON.stringify(jugadora));
-        const tieneImagenValida = jugadora.imagen && jugadora.imagen !== 'null' && jugadora.imagen !== '';
-
-        img.src = tieneImagenValida ? jugadora.imagen : "/static/img/predeterm.jpg";
-        img.className = jugadora.id;
-    } else {
-        console.error('No se encontraron equipos para la jugadora:', jugadora.nombre);
+/**
+ * Comprueba si la jugadora encaja en la celda y, si es así, la coloca.
+ *
+ * @param {HTMLTableCellElement} cell
+ * @param {Object} jugador - `currentPlayerData`.
+ * @returns {boolean} true si la jugadora encaja.
+ */
+function handleCellClick(cell, jugador) {
+    const img = cell.querySelector('img');
+    if (!img) {
+        console.log("No hay imagen en esta celda.");
+        return false;
     }
+
+    if (!jugadoraEncajaEnCelda(img, jugador)) {
+        if (typeof wrong !== 'undefined') wrong.play();
+        return false;
+    }
+
+    // Acierto: se pinta, se guarda y se retira del pool
+    bloquearCeldaEstilo(cell, jugador.foto);
+    gestionarAciertos(cell.id, jugador.foto, jugador.id);
+    eliminarJugadoraDelPool(jugador.id);
+    if (typeof correct !== 'undefined') correct.play();
+
+    // ¿Tablero completo? -> victoria
+    if (comprobarFotosEnCeldas()) {
+        window.stopCounter('bingo');
+        if (typeof victory !== 'undefined') victory.play();
+        window.updateRacha(6, 1, localStorage.getItem(KEY_PARTIDA));
+        Ganaste('bingo');
+    }
+
+    return true;
 }
 
+/**
+ * Regla de validación de una celda. El tipo de criterio se deduce de la clase
+ * de la imagen de cabecera de la celda:
+ *   - "pais<id>"            -> nacionalidad primaria de la jugadora
+ *   - "liga<id>"            -> alguna liga de su trayectoria
+ *   - "club<id>"            -> algún club de su trayectoria
+ *   - "EdadMenor/Mayor/Igual<N>" -> comparación con su edad
+ *
+ * @param {HTMLImageElement} img
+ * @param {Object} jugador
+ * @returns {boolean}
+ */
+function jugadoraEncajaEnCelda(img, jugador) {
+    const clase = img.className;
+    const claseMin = clase.toLowerCase();
 
+    if (claseMin.includes('pais')) {
+        return Boolean(jugador.pais) && clase === `pais${jugador.pais.Pais}`;
+    }
+
+    if (claseMin.includes('liga')) {
+        return Array.isArray(jugador.liga)
+            && jugador.liga.some(liga => `liga${liga}` === clase);
+    }
+
+    if (claseMin.includes('club')) {
+        return Array.isArray(jugador.trayectoria)
+            && jugador.trayectoria.some(club => `club${club}` === clase);
+    }
+
+    if (claseMin.includes('edad')) {
+        const claseRegla = Array.from(img.classList).find(cls =>
+            cls.startsWith('EdadMenor') || cls.startsWith('EdadMayor') || cls.startsWith('EdadIgual')
+        );
+        if (!claseRegla) return false;
+
+        const valor = parseInt(claseRegla.replace(/\D/g, ''), 10); // solo los números
+        if (claseRegla.startsWith('EdadMenor')) return jugador.edad < valor;
+        if (claseRegla.startsWith('EdadMayor')) return jugador.edad > valor;
+        return jugador.edad === valor; // EdadIgual
+    }
+
+    return false;
+}
+
+// ============================================================================
+// 7. TABLERO: ASPECTO DE LAS CELDAS
+// ============================================================================
+
+/**
+ * Marca una celda como rellena: atenúa su fondo y superpone la foto de la
+ * jugadora con una pequeña animación.
+ *
+ * @param {HTMLTableCellElement} celda
+ * @param {string} jugadoraImagen - URL de la foto de la jugadora.
+ */
 function bloquearCeldaEstilo(celda, jugadoraImagen) {
     if (!celda) {
         console.error("Celda no válida.");
         return;
     }
 
-    // Añadir clase bloqueada y asegurar posición relativa
     celda.classList.add('blocked');
     celda.style.position = 'relative';
 
-    // Buscar imagen de fondo (la que ya estaba antes)
-    const backgroundImg = celda.querySelector('img:not(.player-imagen)');
-    if (backgroundImg) {
-        backgroundImg.classList.add('background-img');
-    } else {
-        console.warn('No se encontró una imagen de fondo en la celda. Se continuará de todas formas.');
-    }
+    // Imagen de cabecera de la celda (escudo, bandera...): se atenúa
+    const imgFondo = celda.querySelector('img:not(.player-imagen)');
+    if (imgFondo) imgFondo.classList.add('background-img');
 
-    // Buscar imagen de fondo (la que ya estaba antes)
+    // Texto de la celda (si lo hay): también se atenúa
     const span = celda.querySelector('span');
-    if (span) {
-        span.classList.add('background-img');
-    } else {
-        console.warn('No se encontró una imagen de fondo en la celda. Se continuará de todas formas.');
-    }
+    if (span) span.classList.add('background-img');
 
-    // Verificar si ya existe una imagen de jugador para evitar duplicados
-    const yaTieneJugador = celda.querySelector('img.player-imagen');
-    if (yaTieneJugador) {
-        console.log('La celda ya tiene una imagen de jugador. No se añade otra.');
-        return;
-    }
+    // Evita duplicar la foto si la celda ya se había rellenado
+    if (celda.querySelector('img.player-imagen')) return;
 
-    // Crear y añadir la imagen del jugador
     const playerImg = document.createElement('img');
-    playerImg.src = jugadoraImagen;
+    playerImg.src = jugadoraImagen || '/static/img/predeterm.png';
     playerImg.alt = 'Jugador';
     playerImg.classList.add('player-imagen');
     playerImg.style.zIndex = 3;
     playerImg.style.position = 'absolute';
     playerImg.style.opacity = 1;
-
     celda.appendChild(playerImg);
 
-    gsap.to(playerImg, { 
-        opacity: 1, 
-        scale: 1, 
-        duration: 0.4, 
-        ease: "back.out(1.7)" 
+    gsap.to(playerImg, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.4,
+        ease: "back.out(1.7)",
     });
 }
-// Función para verificar si todas las celdas están bloqueadas
 
+/**
+ * Indica si el tablero está completo: todas las celdas "cXX" tienen
+ * exactamente 2 imágenes (la de cabecera y la de la jugadora colocada).
+ * @returns {boolean}
+ */
 function comprobarFotosEnCeldas() {
-    // Selecciona todas las celdas cuyo id empieza con 'c'
     const celdas = document.querySelectorAll('td[id^="c"]');
-
-    let todasConDosFotos = true;
-
-    celdas.forEach(celda => {
-        // Obtiene todas las imágenes dentro de la celda
-        const imagenes = celda.querySelectorAll('img');
-
-        // Si la cantidad de imágenes no es exactamente 2, cambia la variable a false
-        if (imagenes.length !== 2) {
-            todasConDosFotos = false;
-        }
-    });
-
-    return todasConDosFotos;
+    return Array.from(celdas).every(celda => celda.querySelectorAll('img').length === 2);
 }
 
+// ============================================================================
+// 8. PERSISTENCIA (localStorage)
+// ============================================================================
 
-
-function gestionarAciertos(celda, foto) {
-    let grid = localStorage.getItem('Attr6');
-
-    // Asegurarse de que retrievedGrid es un array
-    let retrievedGrid = grid ? JSON.parse(grid) : [];
-
-    let item = { celda, foto };
-    if( retrievedGrid.length == 11){
-        item.answer = idres
+/**
+ * Lee la partida guardada. Siempre devuelve un array, aunque el contenido
+ * esté ausente o corrupto.
+ * @returns {Array<{celda: string, foto: string, jugadoraId?: number, answer?: string}>}
+ */
+function leerPartida() {
+    try {
+        const grid = JSON.parse(localStorage.getItem(KEY_PARTIDA) || '[]');
+        return Array.isArray(grid) ? grid : [];
+    } catch {
+        return [];
     }
-    
-    retrievedGrid.push(item); // Agregar el nuevo objeto
-
-    // Guardar de nuevo en localStorage
-    localStorage.setItem('Attr6', JSON.stringify(retrievedGrid));
 }
 
+/**
+ * Guarda un acierto: celda, foto y jugadora colocada. En la última celda añade
+ * `answer` para dejar constancia de la victoria.
+ */
+function gestionarAciertos(celda, foto, jugadoraId) {
+    const grid = leerPartida();
 
+    const item = { celda, foto, jugadoraId };
+    if (grid.length === TOTAL_CELDAS - 1) item.answer = idres;
 
+    grid.push(item);
+    localStorage.setItem(KEY_PARTIDA, JSON.stringify(grid));
+}
+
+/**
+ * Recupera las jugadoras ya colocadas para no volver a mostrarlas tras recargar.
+ * (Las entradas antiguas sin `jugadoraId` se ignoran.)
+ */
+function cargarColocadas() {
+    leerPartida().forEach(item => {
+        if (item.jugadoraId != null) jugadorasColocadas.add(Number(item.jugadoraId));
+    });
+}
+
+/**
+ * Restaura en el tablero las celdas guardadas y detecta si la partida ya
+ * estaba completa.
+ */
 async function colocarAciertos() {
-    let grid = localStorage.getItem('Attr6');
-    const {stopCounter} = await import('/static/js/utils/counter.js');
+    const { stopCounter } = await import('/static/js/utils/counter.js');
 
-    // Asegurarse de que retrievedGrid es un array
-    let retrievedGrid = grid ? JSON.parse(grid) : [];
-    const celdas = comprobarFotosEnCeldas();
-    if(celdas){
+    if (comprobarFotosEnCeldas()) {
         stopCounter('bingo');
         Ganaste('bingo');
     }
 
-    // Verificar si retrievedGrid es un array (puede haber errores en la conversión)
-    if (!Array.isArray(retrievedGrid)) {
-        retrievedGrid = []; // Reiniciar como array vacío si no es un array válido
-        localStorage.setItem('Attr6', JSON.stringify(retrievedGrid));
-    } else {
-        for (let i = 0; i < retrievedGrid.length; i++) {
-            let celda = retrievedGrid[i].celda;
-            let celdaObj = document.getElementById(celda);
-            console.log(celdaObj)
-            await bloquearCeldaEstilo(celdaObj, retrievedGrid[i].foto);
-        }
+    leerPartida().forEach(({ celda, foto }) => {
+        bloquearCeldaEstilo(document.getElementById(celda), foto);
+    });
+}
+
+// ============================================================================
+// 9. FIN DE LA PARTIDA
+// ============================================================================
+
+/**
+ * Derrota (se acabó el tiempo): bloquea el tablero y el skip, y registra la
+ * racha perdida.
+ */
+async function bingoPerder() {
+    const boton = document.querySelector('.skip-button');
+    const resultDiv = document.getElementById('resultado');
+
+    // Las celdas dejan de responder a clics
+    document.querySelectorAll('td').forEach(celda => {
+        celda.style.pointerEvents = 'none';
+    });
+    if (boton) boton.disabled = true;
+    resultDiv.textContent = gettext('Has perdido');
+
+    // Se marca la derrota en la última entrada guardada (si hay alguna)
+    const grid = leerPartida();
+    if (grid.length > 0) {
+        grid[grid.length - 1].answer = 'loss' + idres;
+        localStorage.setItem(KEY_PARTIDA, JSON.stringify(grid));
+    }
+
+    if (localStorage.length > 0) {
+        await window.updateRacha(6, 0, localStorage.getItem(KEY_PARTIDA));
     }
 }
 
-async function bingoPerder() {
-    // Bloquear el botón y el input
-    const boton = document.querySelector('.skip-button');
-    const resultDiv = document.getElementById('resultado');
-    const celdas = document.querySelectorAll('td');
-    celdas.forEach(celda => {
-        celda.removeEventListener('click', handleCellClick);
-        celda.style.pointerEvents = 'none'; // Deshabilitar clics en las celdas
-        celda.disabled = true; // Deshabilitar la celda
-    });
-    boton.disabled = true;
-    resultDiv.textContent = gettext('Has perdido');
-    let grid = localStorage.getItem('Attr6');
-    let retrievedGrid = grid ? JSON.parse(grid) : [];
-    retrievedGrid[retrievedGrid.length - 1].answer = 'loss'+idres;
-    // Guardar de nuevo 
-    localStorage.setItem('Attr6', JSON.stringify(retrievedGrid));
-    if(localStorage.length>0){
-        await window.updateRacha(6, 0, localStorage.getItem('Attr6'));
-    }
-}
+// ============================================================================
+// ARRANQUE
+// ============================================================================
+
+play();

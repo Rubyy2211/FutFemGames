@@ -72,19 +72,28 @@
                     </div>
 
                     <div id="tabla-ranking-container">
-                        <table class="table-hover custom-table-glass" style="border-collapse: collapse;">
-                            <thead>
-                                <tr>
-                                    <th class="text-center">#</th>
-                                    <th>{% trans "Usuario" %}</th>
-                                    <th>{% trans "Juego" %}</th>
-                                    <th class="text-center">{% trans "Racha" %}</th>
-                                </tr>
-                            </thead>
-                            <tbody id="ranking-body">
-                                </tbody>
-                        </table>
-                    </div>
+    <div id="tabla-ranking-scroll">
+        <table class="table-hover custom-table-glass" style="border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th class="text-center">#</th>
+                    <th>{% trans "Usuario" %}</th>
+                    <th>{% trans "Juego" %}</th>
+                    <th class="text-center">{% trans "Racha" %}</th>
+                </tr>
+            </thead>
+            <tbody id="ranking-body">
+            </tbody>
+        </table>
+    </div>
+
+    <div id="tabla-usuario-fijo">
+        <table class="table-hover custom-table-glass" style="border-collapse: collapse;">
+            <tbody id="ranking-usuario-actual">
+            </tbody>
+        </table>
+    </div>
+</div>
                 </div>
             </div>
         
@@ -183,19 +192,22 @@
             const tbody = document.getElementById('ranking-body');
             tbody.innerHTML = '';
 
+            // Soporta tanto si datos es un array como si devuelve { ranking: [...], usuario_actual: {...} }
+            const listaRanking = Array.isArray(datos) ? datos : (datos.ranking || []);
+            const usuarioApi = !Array.isArray(datos) ? datos.usuario_actual : null;
+
             // Siempre crear como mínimo 10 posiciones
-            for (let index = 0; index < Math.max(10, datos.length); index++) {
+            for (let index = 0; index < Math.max(10, listaRanking.length); index++) {
 
                 const tr = document.createElement('tr');
                 tr.classList.add('glass');
 
                 // Registro existente
-                const fila = datos[index];
+                const fila = listaRanking[index];
 
                 // Si no existe registro para esta posición
-                if (!datos[index]) {
-                    const medalClass =
-                        index + 1;
+                if (!fila) {
+                    const medalClass = index + 1;
 
                     tr.innerHTML = `
                         <td class="text-center fw-bold align-middle">
@@ -218,7 +230,7 @@
                         </td>
 
                         <td class="align-middle">
-                            ${datos[0].nombre_juego}
+                            ${listaRanking[0]?.nombre_juego || ''}
                         </td>
 
                         <td class="text-center racha-num align-middle">
@@ -233,9 +245,7 @@
                     continue;
                 }
 
-                const medalClass =
-                    index + 1;
-
+                const medalClass = index + 1;
                 let iconosrc = '';
 
                 if (fila.es_jugadora) {
@@ -284,8 +294,85 @@
                     </td>
                 `;
 
-                tr.style.setProperty('--equipo-color', fila['equipo-color'] || 'transparent');    
+                tr.style.setProperty('--equipo-color', fila['equipo-color'] || 'transparent');
                 tbody.appendChild(tr);
+            }
+
+            // --- FILA FINAL CON LA RACHA DEL PROPIO USUARIO ---
+            // --- FILA FIJA CON EL RÉCORD PERSONAL DEL PROPIO USUARIO ---
+            const usuarioActualBody = document.getElementById('ranking-usuario-actual');
+            usuarioActualBody.innerHTML = '';
+
+            const currentUsername = "{{ usuario_sesion.username|default:request.user.username|escapejs }}";
+
+            if (currentUsername) {
+                const indexEnRanking = listaRanking.findIndex(item => item.username === currentUsername);
+                const filaUsuario = usuarioApi || (indexEnRanking !== -1 ? listaRanking[indexEnRanking] : null);
+
+                const posicion = usuarioApi?.posicion
+                    ?? (indexEnRanking !== -1 ? indexEnRanking + 1 : '—');
+
+                const fotoPerfil = filaUsuario?.foto_perfil
+                    || "{{ usuario_sesion.foto_perfil|default:'/static/img/equipo-predeterm.svg'|escapejs }}";
+
+                const nombreJuego = filaUsuario?.nombre_juego
+                    || listaRanking[0]?.nombre_juego
+                    || document.querySelector('#filtro-juego option:checked')?.textContent.trim()
+                    || '';
+
+                const mejorRacha = filaUsuario?.mejor_racha ?? 0;
+
+                let iconosrc = '';
+                if (filaUsuario?.es_jugadora) iconosrc = '/static/img/verified.png';
+                if (filaUsuario?.miembro) iconosrc = '/static/img/logo.png';
+
+                const trPropio = document.createElement('tr');
+                trPropio.classList.add('glass', 'ranking-propio');
+
+                trPropio.innerHTML = `
+                    <td class="text-center fw-bold align-middle">
+                        ${posicion}
+                    </td>
+
+                    <td class="align-middle">
+                        <div class="d-flex align-items-center">
+                            <a href="/accounts/perfil/${currentUsername}/"
+                            class="text-decoration-none fw-bold"
+                            id="usuario-propio-${currentUsername}">
+
+                                <img src="${fotoPerfil}"
+                                    class="avatar"
+                                    style="width: 60px; height: 60px; object-fit: cover;">
+
+                                ${currentUsername}
+
+                                ${
+                                    iconosrc
+                                    ? `<img src="${iconosrc}"
+                                            class="ms-2"
+                                            style="width: 20px; height: 20px;"
+                                            title="{% trans 'Miembro del equipo' %}">`
+                                    : ''
+                                }
+                            </a>
+                        </div>
+                    </td>
+
+                    <td class="align-middle">
+                        ${nombreJuego}
+                    </td>
+
+                    <td class="text-center racha-num align-middle">
+                        ${mejorRacha}
+                    </td>
+                `;
+
+                const colorEquipo = filaUsuario?.['equipo-color']
+                    || "{{ usuario_sesion.equipo_favorito.color|default:'transparent'|escapejs }}";
+                trPropio.style.setProperty('--equipo-color', colorEquipo);
+
+                usuarioActualBody.appendChild(trPropio);
+            
             }
         }
 

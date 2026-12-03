@@ -1,142 +1,239 @@
 import { fetchJugadoraCompanyerasById, handleAutocompletePlayer, fetchJugadoraById } from "/static/futfem/js/jugadora.js";
 import { updateRacha, obtenerUltimaRespuesta } from "/static/usuarios/js/rachas.js";
-import { inicializarCounter, startCounter, stopCounter } from '/static/js/utils/counter.js'; 
-import { Ganaste, crearPopupInicialJuego } from "/static/js/games/funciones-comunes.js";
+import { inicializarCounter, startCounter, stopCounter } from '/static/js/utils/counter.js';
+import { Ganaste, crearPopupInicialJuego, resolverUrlMedia } from "/static/js/games/funciones-comunes.js";
 import { cambiarImagenConFlip } from "/static/js/animations/generales.js";
-
+import { cargarEstadoJuego, ejecutarFlujoContador } from "/static/js/games/ciclo-juego.js";
 
 let jugadoraId, jugadoraObj, ultimaRespuesta;
+let estadoPartida;
 let currentRonda = 1;
-// Añadir el evento de input al campo de texto
-const textoInput = document.getElementById("jugadoraInput");
+
+let textoInput;
 const imgJugadora = document.querySelector("#foto-jug .back img");
-textoInput.addEventListener('input', debounce(handleAutocompletePlayer, 200)); // Debounce de 300ms
 
-// Función principal que controla el flujo de carga
-async function iniciar(dificultad) {
-    const popup = document.getElementById('popup-ex'); // Selecciona el primer elemento con la clase 'popup-ex'
-    //const name = await sacarJugadora(jugadoraId);
-    const ultimaObj = JSON.parse(ultimaRespuesta.ultima_respuesta || '[]'); 
+const STARTED_KEY = 'futfem_started_5';
+const datosCartas = new WeakMap();
 
+async function iniciar(dificultad = '') {
+    const popup = document.getElementById('popup-ex');
     if (popup) {
-        popup.style.display = 'none'; // Cambia el estilo para ocultarlo
+        popup.style.display = 'none';
     }
+
     const btn = document.getElementById('botonVerificar');
-    
-    if (btn) {
-        btn.addEventListener('click', checkJugadora); // Habilitar el botón al iniciar el juego
+    if (btn && !btn.dataset.boundVerify) {
+        btn.addEventListener('click', checkJugadora);
+        btn.dataset.boundVerify = '1';
     }
 
-    let jugadora = await fetchData(5);
-    jugadoraId = jugadora.idJugadora;
+    const jugadora = await fetchData(5);
+    jugadoraId = String(jugadora.idJugadora);
     jugadoraObj = await fetchJugadoraById(jugadoraId);
+
+    const esMismoReto = localStorage.getItem(STARTED_KEY) === jugadoraId;
+    if (!esMismoReto) {
+        localStorage.removeItem('Attr8');
+        currentRonda = 1;
+    }
+
     localStorage.setItem('res8', jugadoraId);
+    localStorage.setItem(STARTED_KEY, jugadoraId);
 
-    if(ultimaObj.answer === jugadoraId){
-        console.log('Se ha guardado la respuesta'); 
-        localStorage.setItem('Attr8', ultimaRespuesta.ultima_respuesta);
+    // Recuperar ronda guardada si existe en Attr8
+    try {
+        const attrGuardado = JSON.parse(localStorage.getItem('Attr8') || 'null');
+        if (attrGuardado && typeof attrGuardado === 'object' && !Array.isArray(attrGuardado)) {
+            currentRonda = attrGuardado.ronda || 1;
+        }
+    } catch {
+        currentRonda = 1;
     }
-
-    if(ultimaObj.answer === 'loss'+jugadoraId){
-        console.log('Se ha guardado la perdida'); 
-        localStorage.setItem('Attr8', ultimaRespuesta.ultima_respuesta);
-    }
-
-    let userAnswer = JSON.parse(localStorage.getItem('Attr8')) || [];
-    let userRes = null;
-    
-    if(userAnswer){
-        userRes = userAnswer.answer || null;
-        currentRonda = userAnswer.ronda || 1;
-    }
-
-    // Definir los segundos según la dificultad
-    let segundos = inicializarCounter(1000000000000000000000, 60, 30, 'Futfem Relations', dificultad);
 
     const div = document.getElementById('compañeras');
-    div.classList.add(`id-${jugadoraId}`);
-    div.setAttribute('Attr8', jugadoraId);
-
-    // Convertir el valor a booleano, ya que localStorage almacena todo como cadenas
-    const isAnswerTrue = (userRes === jugadoraId);
-    console.log('Has won:', isAnswerTrue);
-    if (isAnswerTrue) {
-        await loadCompanyerasJugadoraById(jugadoraId);
-        console.log("Deteniendo contador..."); // Verificar si llega aquí
-        currentRonda = 5;
-        imgJugadora.src = jugadoraObj.Imagen;
-        stopCounter("Futfem Relations");  // ⬅️ Detenemos el temporizador si el usuario gana
-        Ganaste('compañeras');
-    } else {
-        await loadCompanyerasJugadoraById(jugadoraId);
-        gestionarRespuesta();
-        if (!userRes || userRes.trim() === '') {
-            startCounter(segundos, "Futfem Relations", async () => {
-                console.log("El contador llegó a 0. Ejecutando acción...");
-                await companyerasPerder();
-            });
-        } else if (userRes === 'loss') {
-            await companyerasPerder();
-        } else {
-            startCounter(segundos, "Futfem Relations", async () => {
-                console.log("El contador llegó a 0. Ejecutando acción...");
-                await companyerasPerder();
-            });
-        }
+    if (div) {
+        div.classList.add(`id-${jugadoraId}`);
+        div.setAttribute('Attr8', jugadoraId);
     }
+
+    await ejecutarFlujoContador({
+        juegoId: 'Futfem Relations',
+        dificultad,
+        tiempos: [1000000000000000000000, 60, 30],
+        estado: {
+            ...estadoPartida,
+            resKey: 'res8',
+            attrKey: 'Attr8',
+        },
+        onVictoria: async () => {
+            await loadCompanyerasJugadoraById(jugadoraId);
+            currentRonda = 5;
+            revelarMisteriosa({ revelarTodas: true });
+            stopCounter("Futfem Relations");
+            Ganaste('compañeras');
+        },
+        onDerrota: companyerasPerder,
+        onPrepararEnCurso: async () => {
+            await loadCompanyerasJugadoraById(jugadoraId);
+            gestionarRespuesta();
+        },
+        onEnCurso: async (segundos, startCounterFn) => {
+            startCounterFn(segundos, "Futfem Relations", async () => {
+                console.log("El contador llegó a 0. Ejecutando acción...");
+                await companyerasPerder();
+            });
+        },
+    });
 }
 
-async function loadCompanyerasJugadoraById(id) {
+const texto = gettext(
+  'Adivina la futbolista misteriosa a partir de las compañeras con las que compartió vestuario. ¡Resuélvelo lo más rápido posible y mantén tu racha!'
+);
+const imagen = '/static/img/ComingSoon.webp';
 
-    const companyeras = await fetchJugadoraCompanyerasById(id, 5);
+async function play() {
+    const jugadora = await fetchData(5);
+    jugadoraId = String(jugadora.idJugadora);
+
+    textoInput = document.getElementById('jugadoraInput');
+    if (textoInput && !textoInput.dataset.boundAutocomplete) {
+        textoInput.addEventListener('input', debounce(handleAutocompletePlayer, 300));
+        textoInput.dataset.boundAutocomplete = '1';
+    }
+
+    estadoPartida = await cargarEstadoJuego({
+        juegoId: 5,
+        idObjetivo: jugadoraId,
+        formatoRespuesta: 'json-object',
+        valorResetRacha: '',
+    });
+
+    ultimaRespuesta = estadoPartida.ultimaRespuesta;
+
+    const attrKey = estadoPartida.attrKey || 'Attr8';
+    const resKey = estadoPartida.resKey || 'res8';
+
+    const yaIniciadoEnObjetivo =
+        localStorage.getItem(STARTED_KEY) === jugadoraId ||
+        localStorage.getItem('res8') === jugadoraId ||
+        localStorage.getItem(resKey) === jugadoraId;
+
+    const tieneAttrGuardado = Boolean(localStorage.getItem(attrKey) || localStorage.getItem('Attr8'));
+
+    if (estadoPartida.ganoPorRespuesta || !estadoPartida.esRetoNuevo || yaIniciadoEnObjetivo) {
+        await iniciar('');
+        return;
+    }
+
+    crearPopupInicialJuego('Futfem Relations', texto, imagen, '', iniciar);
+}
+
+play().then(r => r);
+
+async function loadCompanyerasJugadoraById(id) {
+    const candidatas = await fetchJugadoraCompanyerasById(id, 30);   // más candidatas
+    const companyeras = priorizarEquiposDistintos(candidatas).slice(0, 5);
     console.log(companyeras);
     if (companyeras.length > 0) {
-        displayCompanyeras(companyeras);
+        displayCompanyeras(priorizarEquiposDistintos(companyeras));
     } else {
         console.warn('No se encontraron datos de compañeras para la jugadora con ID:', id);
     }
-
 }
-
 
 function displayCompanyeras(data) {
     const compisDiv = document.getElementById('compañeras');
-    compisDiv.innerHTML = ''; // Limpiar contenido previo
-    data.forEach((item, index) => {
-        // Crear el contenedor del flip
+    if (!compisDiv) return;
+    compisDiv.innerHTML = '';
+
+    data.forEach((item) => {
+        const nombre = item.Nombre_Completo
+            || [item.Nombre, item.Apellidos].filter(Boolean).join(' ')
+            || gettext('Jugadora');
+        const hayFoto = item.imagen && item.imagen !== '/img/predeterm.jpg';
+
         const flipContainer = document.createElement('div');
         flipContainer.classList.add('flip-container');
+        if (item.color) flipContainer.style.setProperty('--compi-color', item.color);
 
         const flipper = document.createElement('div');
         flipper.classList.add('flipper');
 
-        // Crear y añadir el lado frontal
         const front = document.createElement('div');
         front.classList.add('front');
+        const mystery = document.createElement('img');
+        mystery.src = '/static/img/predeterm.png';
+        mystery.alt = gettext('Compañera misteriosa');
+        front.appendChild(mystery);
 
-        // Crear y añadir el lado trasero
+        // Dorso sin src ni alt: se rellenan al revelar
         const back = document.createElement('div');
         back.classList.add('back');
-        const jugadoraImg = document.createElement('img');
-        const jugadoraMystery = document.createElement('img');
-        jugadoraMystery.src = '/static/img/predeterm.png';
-        if (item.imagen && item.imagen!='/img/predeterm.jpg') {
-            jugadoraImg.src = item.imagen;            
-            jugadoraImg.alt = 'Imagen de la Jugadora';
-                
-        }else{
-           jugadoraImg.src = '/static/img/predeterm.png';
-        }
-        back.appendChild(jugadoraImg);
-        front.appendChild(jugadoraMystery);
-        flipper.appendChild(front);
-        flipper.appendChild(back);
+        const foto = document.createElement('img');
+        foto.classList.add('compi-foto');
+        foto.alt = '';
+        back.appendChild(foto);
+
+        flipper.append(front, back);
         flipContainer.appendChild(flipper);
 
-        // Añadir el flipContainer al div hijo correspondiente
-        compisDiv.appendChild(flipContainer);
+        const escudoUrl = resolverUrlMedia(item.escudo);
+        if (escudoUrl) {
+            const badge = document.createElement('div');
+            badge.classList.add('compi-badge');
+            const escudo = document.createElement('img');
+            escudo.classList.add('compi-escudo');
+            escudo.alt = '';
+            escudo.onerror = () => badge.remove();
+            badge.appendChild(escudo);
+            flipContainer.appendChild(badge);
+        }
 
+        const fotoUrl = hayFoto ? item.imagen : '/static/img/predeterm.png';
+        datosCartas.set(flipContainer, {
+            nombre,
+            equipo: item.nombre_equipo || '',
+            foto: fotoUrl,
+            escudo: escudoUrl || '',
+        });
+
+        // Precarga en memoria (no en el DOM) para que no haya parpadeo al voltear
+        new Image().src = fotoUrl;
+        if (escudoUrl) new Image().src = escudoUrl;
+
+        compisDiv.appendChild(flipContainer);
     });
+}
+
+// Vuelca los datos al DOM y voltea la carta
+function revelarCarta(container) {
+    const d = datosCartas.get(container);
+    if (!d) return;
+
+    const foto = container.querySelector('.compi-foto');
+    foto.src = d.foto;
+    foto.alt = d.nombre;
+
+    const escudo = container.querySelector('.compi-escudo');
+    if (escudo) {
+        escudo.src = d.escudo;
+        escudo.alt = d.equipo;
+    }
+
+    container.dataset.tooltip = d.equipo ? `${d.nombre} · ${d.equipo}` : d.nombre;
+    container.classList.add('revelada');
+    container.querySelector('.flipper').classList.add('flipping');
+}
+
+// Pone la foto de la jugadora misteriosa y, opcionalmente, revela todas las compañeras
+function revelarMisteriosa({ revelarTodas = false } = {}) {
+    if (imgJugadora && jugadoraObj?.Imagen) {
+        imgJugadora.src = jugadoraObj.Imagen;
+    }
+    if (revelarTodas) {
+        document.querySelectorAll('#compañeras .flip-container:not(.revelada)')
+            .forEach(revelarCarta);
+    }
 }
 
 async function checkJugadora() {
@@ -150,7 +247,7 @@ async function checkJugadora() {
     if (found) {
         gestionarAciertos(idJugadora);
         resultDiv.textContent = `${texto}`;
-        //cambiarImagenConFlip();
+        revelarMisteriosa({ revelarTodas: true });
         await updateRacha(5, 1, localStorage.getItem('Attr8'));
         Ganaste('compañeras');
         stopCounter("Futfem Relations");
@@ -179,7 +276,7 @@ function cambiarImagenFlipRonda(div) {
     const imagenFrontal = container.querySelector('.front img');
 
     // Añadir la clase para empezar el volteo
-    container.querySelector('.flipper').classList.add('flipping');
+    revelarCarta(container);
 
 
     // Opcional: Si deseas cambiar la imagen frontal a la misma que la trasera después del volteo
@@ -221,10 +318,7 @@ function gestionarRespuesta() {
     
     // Recorremos desde la 0 hasta la ronda donde se quedó el usuario
     for (let i = 0; i < currentRonda; i++) {
-        if (flipContainers[i]) {
-            const flipper = flipContainers[i].querySelector('.flipper');
-            flipper.classList.add('flipping'); // Las dejamos ya volteadas
-        }
+        if (flipContainers[i]) revelarCarta(flipContainers[i]);
     }
 }
 
@@ -246,36 +340,25 @@ async function companyerasPerder() {
     }, 1000);
 }
 
-const texto = gettext(
-  'Adivina la futbolista misteriosa a partir de las compañeras con las que compartió vestuario. ¡Resuélvelo lo más rápido posible y mantén tu racha!'
-);
-const imagen = '/static/img/ComingSoon.webp';
-play().then(r => r);
-async function play() {
-    const {comprobarRacha} = await import('/static/usuarios/js/rachas.js');
-    ultimaRespuesta = await obtenerUltimaRespuesta(5);
-    const ultimaArray = JSON.parse(ultimaRespuesta.ultima_respuesta || '[]');
+// Ordena para que las primeras compañeras sean de equipos distintos.
+// Reparte por equipo y las va sacando por turnos (una de cada equipo, luego otra de cada...).
+function priorizarEquiposDistintos(data) {
+    const porEquipo = new Map();
 
-    let comprobarRachaResult = comprobarRacha(ultimaRespuesta);
-    if (comprobarRachaResult.result === false) {
-        console.log('Racha rota, actualizando...');
-        const {updateRacha} = await import("/static/usuarios/js/rachas.js");
-        await updateRacha(5, 0, '');
+    data.forEach((item) => {
+        const clave = item.equipo ?? item.nombre_equipo ?? 'sin-equipo';
+        if (!porEquipo.has(clave)) porEquipo.set(clave, []);
+        porEquipo.get(clave).push(item);
+    });
+
+    const colas = [...porEquipo.values()];
+    const resultado = [];
+
+    while (resultado.length < data.length) {
+        colas.forEach((cola) => {
+            if (cola.length) resultado.push(cola.shift());
+        });
     }
 
-    const lastAnswer= localStorage.getItem('Attr8');
-    let jugadora = await fetchData(5);
-    jugadoraId = jugadora.idJugadora.toString(); // Convertir a string para comparación segura
-    const res = localStorage.getItem('res8');
-    if(ultimaArray && ultimaArray.answer === jugadoraId){
-        await iniciar();
-    } else if(res !== jugadoraId || !res){
-        /*if(lastAnswer !== res || !lastAnswer){
-            await updateRacha(5, 0);
-        }*/
-        localStorage.removeItem('Attr8');
-        crearPopupInicialJuego('Futfem Relations', texto, imagen, '', iniciar);
-    } else {
-        await iniciar('');
-    }
+    return resultado;
 }

@@ -1,163 +1,104 @@
 import { wrong, correct } from "/static/js/sounds.js";
+import { cargarEstadoJuego, ejecutarFlujoContador } from "/static/js/games/ciclo-juego.js";
 
-// ----------------------------------------------------- 
+// -----------------------------------------------------
 // Declaracion de variables
 // -----------------------------------------------------
 let idres, columnas, filas;
 let ultimaJugadoraId = null; // Aquí guardamos la ID de la última jugadora verificada
 let jugadorasProhibidas = [];
 let boton, input, resultDiv, ultimaRespuesta;
-// --------------------------------------------------------- 
-// INICIAR JUEGO (modo grid) 
-// dificultad = "facil" | "medio" | "dificil" 
+let estadoPartida;
+
 // ---------------------------------------------------------
-async function iniciar(dificultad) {
-    // ----------------------------------------------------- 
-    // 1. Preparar popup y botón de verificar 
-    // -----------------------------------------------------
-    const popup = document.getElementById('popup-ex'); // Selecciona el primer elemento con la clase 'popup-ex'
-    
-    if (boton) {
-        boton.addEventListener('click', Verificar); // Habilitar el botón al iniciar el juego
+// INICIAR JUEGO (modo grid)
+// dificultad = "facil" | "medio" | "dificil"
+// ---------------------------------------------------------
+async function iniciar(dificultad = '') {
+    // 1. Preparar popup y botón de verificar
+    const popup = document.getElementById('popup-ex');
+
+    if (boton && !boton.dataset.boundVerify) {
+        boton.addEventListener('click', Verificar);
+        boton.dataset.boundVerify = '1';
     }
     if (popup) {
-        popup.remove(); // Cambia el estilo para ocultarlo
+        popup.remove();
     }
 
-    // ----------------------------------------------------- 
-    // 2. Obtener datos de API (paises y clubes) 
-    // -----------------------------------------------------
-    // ----------------------------------------------------- 
-    // 3. Comprobar si el usuario ya jugó antes 
-    // -----------------------------------------------------
-    let ultimaArray = JSON.parse(ultimaRespuesta.ultima_respuesta || '[]');
-    let usuarioAnswer = null;   // ← AQUÍ sí
-    
-    if(Array.isArray(ultimaArray)){
-        usuarioAnswer = ultimaArray[ultimaArray.length - 1].answer || null;
-    }
+    // 2. Colocar clubes y recuperar aciertos previos antes de resolver estado
+    const { ponerClubes } = await import("/static/js/games/funciones-comunes.js");
+    await Promise.all([
+        ponerClubes(columnas, ["Equipo4", "Equipo5", "Equipo6"]),
+        ponerClubes(filas, ["Equipo1", "Equipo2", "Equipo3"]),
+    ]);
 
-    // Guardar si coincide con la respuesta correcta
-    if(usuarioAnswer === idres){
-        console.log('Se ha guardado la respuesta'); 
-        localStorage.setItem('Attr4', ultimaRespuesta.ultima_respuesta);
-    }
-    
-    // Guardar si coincide con la respuesta incorrecta
-    if(usuarioAnswer === 'loss'+idres){
-        console.log('Se ha guardado la perdida'); 
-        localStorage.setItem('Attr4', ultimaRespuesta.ultima_respuesta);
-    }
-
-    // ----------------------------------------------------- 
-    // 4. Configurar tiempo según dificultad 
-    // -----------------------------------------------------
-    const { inicializarCounter, startCounter, stopCounter } = await import('/static/js/utils/counter.js');
-    let segundos = inicializarCounter(18000000000000000000000000000000000000000, 120, 60, 'grid', dificultad);
-
-    // ----------------------------------------------------- 
-    // 5. Colocar clubes y países en la tabla 
-    // -----------------------------------------------------
-    const {ponerClubes} = await import("/static/js/games/funciones-comunes.js");
-    await Promise.all([ponerClubes(columnas, ["Equipo4", "Equipo5", "Equipo6"]), ponerClubes(filas, ["Equipo1", "Equipo2", "Equipo3"])]);
-
-    // ----------------------------------------------------- 
-    // 6. Cargar respuestas previas del usuario 
-    // -----------------------------------------------------
-    let userAnswer = JSON.parse(localStorage.getItem('Attr4')) || [];
-    let userRes = null;
-    
-    if(userAnswer.length > 0){
-        userRes = userAnswer[userAnswer.length - 1].answer || null;
-    }
-
-    // Guardar respuesta correcta en localStorage
     localStorage.setItem('res4', idres);
-
-    // ----------------------------------------------------- 
-    // 7. Colocar aciertos previos en la tabla 
-    // -----------------------------------------------------
     await colocarAciertos();
-    const isAnswerTrue = (idres === userRes);
 
-    // ----------------------------------------------------- 
-    // 8. Comprobar si ya están todas las fotos colocadas 
-    // -----------------------------------------------------
-    const celdas = comprobarFotosEnCeldas();
-
-    // ----------------------------------------------------- 
-    // 9. Lógica de victoria / derrota 
-    // -----------------------------------------------------
-    if (isAnswerTrue && celdas) {
-        console.log("Deteniendo contador..."); // Verificar si llega aquí
-        stopCounter("grid");  // ⬅️ Detenemos el temporizador si el usuario gana
-        const {Ganaste} = await import("/static/js/games/funciones-comunes.js");
-        Ganaste('grid');
-    } else {
-        if (!userRes || userRes.trim() === '') {
-            startCounter(segundos, "grid", async () => {
-                console.log("El contador llegó a 0. Ejecutando acción...");
-                await gridPerder();
-            });
-        } else if (userRes === 'loss'+idres) {
-            await gridPerder();
-        } else {
-            /*startCounter(segundos, "grid", async () => {
-                console.log("El contador llegó a 0. Ejecutando acción...");
-                await gridPerder();
-            });*/
-        }
-    }
+    // 3. Resolver victoria / derrota / contador con ciclo-juego.js
+    await ejecutarFlujoContador({
+        juegoId: 'grid',
+        dificultad,
+        tiempos: [18000000000000000000000000000000000000000, 120, 60],
+        estado: estadoPartida,
+        victoriaExtra: () => comprobarFotosEnCeldas(),
+        onDerrota: gridPerder,
+    });
 }
 
-// --------------------------------------------------------- 
-// Play (modo grid) 
-// Inicia el juego 
+// ---------------------------------------------------------
+// Play (modo grid)
+// Inicia el juego
 // ---------------------------------------------------------
 export async function play() {
-    const {obtenerUltimaRespuesta} = await import('/static/usuarios/js/rachas.js');
-    const {comprobarRacha} = await import('/static/usuarios/js/rachas.js');
-    ultimaRespuesta = await obtenerUltimaRespuesta(4);
-    let ultimaArray = JSON.parse(ultimaRespuesta.ultima_respuesta || '[]');
-    console.log('Ultima respuesta obtenida:', ultimaRespuesta, 'Array:', ultimaArray);
+    const jugadora = await fetchData(4);
+    const { handleAutocompletePlayer } = await import("/static/futfem/js/jugadora.js");
+    const { crearPopupInicialJuego } = await import("/static/js/games/funciones-comunes.js");
 
-    let comprobarRachaResult = comprobarRacha(ultimaRespuesta);
-    if (comprobarRachaResult.result === false) {
-        console.log('Racha rota, actualizando...');
-        const {updateRacha} = await import("/static/usuarios/js/rachas.js");
-        await updateRacha(4, 0, ultimaRespuesta.ultima_respuesta);
-    }
-
-    let jugadora = await fetchData(4);
-    const {handleAutocompletePlayer} = await import("/static/futfem/js/jugadora.js");
-    const {crearPopupInicialJuego} = await import("/static/js/games/funciones-comunes.js");
     input = document.getElementById('jugadoraInput');
     boton = document.getElementById('botonVerificar');
     resultDiv = document.getElementById('resultado');
-    input.addEventListener('input', debounce(handleAutocompletePlayer, 300)); // Debounce de 300ms
+
+    if (input && !input.dataset.boundAutocomplete) {
+        input.addEventListener('input', debounce(handleAutocompletePlayer, 300));
+        input.dataset.boundAutocomplete = '1';
+    }
+
     columnas = [jugadora.club4, jugadora.club5, jugadora.club6];
     filas = [jugadora.club1, jugadora.club2, jugadora.club3];
     idres = columnas.map(String).concat(filas.map(String)).join('');
-    const res = localStorage.getItem('res4');
+
+    estadoPartida = await cargarEstadoJuego({
+        juegoId: 4,
+        idObjetivo: idres,
+        formatoRespuesta: 'json-array',
+        valorResetRacha: (ur) => ur?.ultima_respuesta || '[]',
+        onNuevoReto: () => {
+            jugadorasProhibidas.pop();
+        },
+    });
+
+    ultimaRespuesta = estadoPartida.ultimaRespuesta;
+    console.log('Ultima respuesta obtenida:', ultimaRespuesta);
+
+    if (estadoPartida.ganoPorRespuesta || !estadoPartida.esRetoNuevo) {
+        await iniciar('');
+        return;
+    }
+
     const texto = gettext('Cruza los equipos de cada fila y columna y completa el tablero con las jugadoras exactas. ¡Demuestra tu dominio del fútbol femenino y mantén tu racha!');
     const imagen = '/static/img/grid.webp';
     const titulo = gettext('Futfem Grid');
-    if(ultimaArray && ultimaArray[ultimaArray.length - 1].answer === idres){
-        await iniciar();
-    }else if(res !== idres || !res){
-        localStorage.removeItem('Attr4');
-        jugadorasProhibidas.pop()
-        crearPopupInicialJuego(titulo, texto, imagen, '', iniciar);
-    } else {
-        await iniciar('');
-    }
+
+    crearPopupInicialJuego(titulo, texto, imagen, '', iniciar);
 }
 
 // --------------------------------------------------------- 
 // VERIFICAR 
 // Al pulsar el botón, esta función verifica todos los casos
 // ---------------------------------------------------------
-async function Verificar() {
+async function Verificar() { 
 
     // 1. Validar entrada
     const nombreJugadora = validarEntrada();

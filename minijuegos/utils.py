@@ -268,10 +268,14 @@ def generar_grid():
 def elegir_bingo_diario():
     # 1. Seleccionar 3 países distintos con jugadoras de nacionalidad primaria
     paises_ids = list(
-        JugadoraPais.objects
-        .filter(es_primaria=True)
-        .order_by('pais')
-        .values_list('pais', flat=True)
+        Jugadora.objects
+        .filter(
+            jugadorapais__es_primaria=True,
+            jugadorapais__pais__isnull=False,
+        )
+        .values_list("jugadorapais__pais_id", flat=True)
+        .annotate(total=Count("id_jugadora", distinct=True))
+        .filter(total__gte=2)
         .distinct()
     )
 
@@ -285,9 +289,15 @@ def elegir_bingo_diario():
 
     equipos_ids = list(
         Trayectoria.objects
-        .exclude(equipo__isnull=True)
-        .values_list('equipo', flat=True)
-        .distinct()
+        .filter(
+            equipo__isnull=False,
+            equipo__equipocompeticion__competicion_id__in=ligas_permitidas,
+        )
+        .values("equipo_id")
+        .annotate(total=Count("jugadora_id", distinct=True))
+        .filter(total__gte=2)
+        .order_by()
+        .values_list("equipo_id", flat=True)
     )
     
     if len(equipos_ids) >= 3:

@@ -1,7 +1,6 @@
 import { obtenerFechaFormato } from "/static/js/utils/counter.js";
 
 let usuario = await getSesion();
-console.log(usuario)
 usuario = usuario.id;
 
 
@@ -75,8 +74,6 @@ async function obtenerRachaUser(user, juego) {
         let url = `/accounts/racha?usuario=${user}`;
         if (juego) url += `&juego=${juego}`;
 
-        console.log("URL generada:", url);
-
         const response = await fetch(url);
 
         if (!response.ok) {
@@ -84,7 +81,7 @@ async function obtenerRachaUser(user, juego) {
         }
 
         let data = await response.json();
-        console.log('Datos recibidos:', data);
+        // console.log('Datos recibidos:', data);
 
         if (!Array.isArray(data)) {
             data = [data];  // forzamos que siempre sea array
@@ -132,7 +129,7 @@ async function updateRachaUser(juego, condicion, ultima_respuesta) {
             rachaActual = (data?.[0]?.racha_actual || 0) + (condicion === 1 ? 1 : 0);
         }
 
-        console.log(game)
+        // console.log(game)
 
         // Crear FormData
         const formData = new FormData();
