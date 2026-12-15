@@ -17,6 +17,17 @@ mimetypes.add_type("application/javascript", ".js", True)
 
 load_dotenv()
 
+
+def env_bool(name, default=False):
+    """Lee una variable de entorno booleana ('1', 'true', 'yes', 'on')."""
+    return os.getenv(name, str(default)).strip().lower() in ('1', 'true', 'yes', 'on')
+
+
+def env_list(name, default=''):
+    """Lee una variable de entorno con valores separados por comas."""
+    return [item.strip() for item in os.getenv(name, default).split(',') if item.strip()]
+
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -63,13 +74,22 @@ STORAGES = {
     },
 }
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-tylyd1o(l$na1k@hd!vw!6e767zw$$v5b_02p$$wbuv+f9wk7p'
-
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = env_bool('DEBUG', False)
 
-ALLOWED_HOSTS = ['*']
+# SECURITY WARNING: keep the secret key used in production secret!
+# Se lee del entorno. Solo en desarrollo (DEBUG=True) se permite una clave temporal.
+SECRET_KEY = os.getenv('SECRET_KEY')
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = 'dev-only-insecure-key-change-me'
+    else:
+        raise RuntimeError('Falta la variable de entorno SECRET_KEY (ver .env.example).')
+
+ALLOWED_HOSTS = env_list(
+    'ALLOWED_HOSTS',
+    'localhost,127.0.0.1,.up.railway.app,futfemgames.gti-ia.upv.es',
+)
 INTERNAL_IPS = [
     "127.0.0.1",
     "localhost",
@@ -125,7 +145,6 @@ STATICFILES_FINDERS = (
     'django.contrib.staticfiles.finders.AppDirectoriesFinder',
     'compressor.finders.CompressorFinder', # <--- Obligatorio
 )
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 COMPRESS_ENABLED = False
 COMPRESS_OFFLINE = True 
@@ -152,15 +171,15 @@ TEMPLATES = [
     },
 ]
 
-CSRF_TRUSTED_ORIGINS = [
-    'https://futfemgames.gti-ia.upv.es',
-    'https://*.trycloudflare.com',
-    'http://*.trycloudflare.com',
-    'https://127.0.0.1:8000',
+CSRF_TRUSTED_ORIGINS = env_list(
+    'CSRF_TRUSTED_ORIGINS',
+    'https://futfemgames.gti-ia.upv.es,'
+    'https://*.trycloudflare.com,'
     'https://futfemgames-production.up.railway.app',
-]
+)
 
-CORS_ALLOW_ALL_ORIGINS = True
+# Orígenes permitidos para CORS (por defecto, ninguno: solo mismo origen).
+CORS_ALLOWED_ORIGINS = env_list('CORS_ALLOWED_ORIGINS')
 
 WSGI_APPLICATION = 'FutFemGames.wsgi.application'
 
@@ -224,7 +243,6 @@ LANGUAGES = [
 TIME_ZONE = 'Europe/Madrid'
 
 USE_I18N = True
-USE_L10N = True
 
 USE_TZ = True
 
@@ -232,16 +250,15 @@ LOCALE_PATHS = [BASE_DIR / 'locale']
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
-
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'  # O smtp.gmail.com
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'valenciansports@gmail.com'
-EMAIL_HOST_PASSWORD = 'wgobxjonfilvupwp'
+EMAIL_HOST = os.getenv('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))
+EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', True)
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)

@@ -1,10 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
 
-futfem/__pycache__/
-
-futfem/management/commands/__pycache__/
-
-futfem/media/
-
+# Django
+*.sqlite3
 staticfiles/
+futfem/media/
+media/
 
-*.pyc
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Editores y sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
