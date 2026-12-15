@@ -88,7 +88,7 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env_list(
     'ALLOWED_HOSTS',
-    'localhost,127.0.0.1,.up.railway.app,futfemgames.gti-ia.upv.es',
+    'localhost,127.0.0.1, futfemgames.onrender.com, fut-fem-wiki.vercel.app',
 )
 INTERNAL_IPS = [
     "127.0.0.1",
@@ -173,9 +173,8 @@ TEMPLATES = [
 
 CSRF_TRUSTED_ORIGINS = env_list(
     'CSRF_TRUSTED_ORIGINS',
-    'https://futfemgames.gti-ia.upv.es,'
-    'https://*.trycloudflare.com,'
-    'https://futfemgames-production.up.railway.app',
+    'futfemgames.onrender.com',
+    'fut-fem-wiki.vercel.app'
 )
 
 # Orígenes permitidos para CORS (por defecto, ninguno: solo mismo origen).
@@ -192,13 +191,13 @@ AUTH_USER_MODEL = 'usuarios.Usuario'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.getenv('MYSQLDATABASE', 'futfemgames'), # Railway usa MYSQLDATABASE
-        'USER': os.getenv('MYSQLUSER', 'root'),           # Railway usa MYSQLUSER
-        'PASSWORD': os.getenv('MYSQLPASSWORD', ''),       # Railway usa MYSQLPASSWORD
-        'HOST': os.getenv('MYSQLHOST', '127.0.0.1'),       # Railway usa MYSQLHOST
-        'PORT': os.getenv('MYSQLPORT', '3306'),           # Railway usa MYSQLPORT
-        # 1. Mantiene la conexión abierta 10 minutos (600 segundos) para saltarse el lag de Railway
-        'CONN_MAX_AGE': 600, 
+        'NAME': os.getenv('MYSQLDATABASE', 'futfemgames'), # Render usa MYSQLDATABASE
+        'USER': os.getenv('MYSQLUSER', 'root'),           # Render usa MYSQLUSER
+        'PASSWORD': os.getenv('MYSQLPASSWORD', ''),       # Render usa MYSQLPASSWORD
+        'HOST': os.getenv('MYSQLHOST', '127.0.0.1'),       # Render usa MYSQLHOST
+        'PORT': os.getenv('MYSQLPORT', '3306'),           # Render usa MYSQLPORT
+        # 1. Mantiene la conexión abierta 1 minuto (60 segundos) para saltarse el lag de Render
+        'CONN_MAX_AGE': 60, 
         # 2. Django comprueba si la conexión sigue viva antes de lanzar una query (Evita caídas por inactividad)
         'CONN_HEALTH_CHECKS': True,
         'OPTIONS': {
@@ -262,3 +261,31 @@ EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', True)
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)
+
+# =====================================
+# SEGURIDAD DE PRODUCCIÓN - RENDER
+# =====================================
+
+if not DEBUG:
+
+    # Render termina HTTPS en su proxy
+    SECURE_PROXY_SSL_HEADER = (
+        'HTTP_X_FORWARDED_PROTO',
+        'https'
+    )
+
+    # Redirigir HTTP a HTTPS
+    SECURE_SSL_REDIRECT = True
+
+    # Proteger cookies
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+    # Protección HSTS inicial
+    SECURE_HSTS_SECONDS = 3600
+
+    # Evitar que el navegador interprete incorrectamente el contenido
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+
+    # Evitar que la web se incruste en otros sitios
+    X_FRAME_OPTIONS = 'DENY'
