@@ -88,7 +88,7 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env_list(
     'ALLOWED_HOSTS',
-    'localhost,127.0.0.1, futfemgames.onrender.com, fut-fem-wiki.vercel.app',
+    'localhost,127.0.0.1, https://futfemgames.onrender.com, https://fut-fem-wiki.vercel.app',
 )
 INTERNAL_IPS = [
     "127.0.0.1",
@@ -173,8 +173,8 @@ TEMPLATES = [
 
 CSRF_TRUSTED_ORIGINS = env_list(
     'CSRF_TRUSTED_ORIGINS',
-    'futfemgames.onrender.com',
-    'fut-fem-wiki.vercel.app'
+    'https://futfemgames.onrender.com',
+    'https://fut-fem-wiki.vercel.app'
 )
 
 # Orígenes permitidos para CORS (por defecto, ninguno: solo mismo origen).
