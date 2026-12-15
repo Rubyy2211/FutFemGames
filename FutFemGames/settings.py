@@ -126,6 +126,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'django.middleware.common.CommonMiddleware',
     'django.middleware.gzip.GZipMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'FutFemGames.middleware.CustomWhiteNoiseMiddleware',
@@ -177,7 +178,7 @@ CSRF_TRUSTED_ORIGINS = env_list(
 )
 
 # Orígenes permitidos para CORS (por defecto, ninguno: solo mismo origen).
-CORS_ALLOWED_ORIGINS = env_list('CORS_ALLOWED_ORIGINS')
+CORS_ALLOWED_ORIGINS = env_list('CORS_ALLOWED_ORIGINS', ['https://futfemgames.onrender.com', 'https://fut-fem-wiki.vercel.app'])
 
 WSGI_APPLICATION = 'FutFemGames.wsgi.application'
 
