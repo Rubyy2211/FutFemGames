@@ -1,248 +1,261 @@
 import { obtenerFechaFormato } from "/static/js/utils/counter.js";
 
-let usuario = await getSesion();
-usuario = usuario.id;
+let sesionCache = null;
 
+function getCookie(name) {
+    const match = document.cookie.match(new RegExp(`(^|;\\s*)${name}=([^;]*)`));
+    return match ? decodeURIComponent(match[2]) : null;
+}
 
-export async function getSesion() {
+export async function getSesion(forzarRefresco = false) {
+    if (sesionCache && !forzarRefresco) {
+        return sesionCache;
+    }
+
     try {
-        const respuesta = await fetch('/accounts/sesion/');
-        if (!respuesta.ok) throw new Error('No se pudo obtener la sesión');
-
+        const respuesta = await fetch("/accounts/sesion/");
+        if (!respuesta.ok) {
+            throw new Error(`No se pudo obtener la sesión (${respuesta.status})`);
+        }
         const data = await respuesta.json();
-        return data ?? null;
-    } catch (error) {
-        //console.error("Error al obtener la sesión:", error);
-        return null;
+        sesionCache = data ?? { autenticado: false, id: null };
+        return sesionCache;
+    } catch {
+        return { autenticado: false, id: null };
     }
 }
 
-export async function obtenerRacha(juego){
-    let rachaJuego = null;
-
-    if (!usuario) {
-        rachaJuego = obtenerRachaCookies(juego);
-        displayRacha(rachaJuego, juego);
-        return rachaJuego;
-    }else{
-        rachaJuego = await obtenerRachaUser(usuario, juego);
-       // displayRacha(rachaJuego.juego.racha_actual, juego);
-        return rachaJuego;
-    }
-
-    
+async function getUsuarioId() {
+    const sesion = await getSesion();
+    return sesion?.autenticado && sesion?.id ? sesion.id : null;
 }
 
-export async function obtenerRachaPerfil(user){
-    let rachaJuego = null;
-    rachaJuego = await obtenerRachaUser(user, null);
-    // displayRacha(rachaJuego.juego.racha_actual, juego);
-    return rachaJuego;
-}
-
-export async function updateRachaJuegoLineal(juego, racha){
-
-    if (!usuario) {
-        updateRachaCookiesLineal(juego, racha);
-    }else{
-        await updateRachaUserLineal(juego, racha);
+function leerRachasLocal() {
+    try {
+        const raw = localStorage.getItem("rachas");
+        if (!raw) {
+            const inicial = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+            localStorage.setItem("rachas", JSON.stringify(inicial));
+            return inicial;
+        }
+        const parsed = JSON.parse(raw);
+        return typeof parsed === "object" && parsed !== null ? parsed : {};
+    } catch {
+        return {};
     }
 }
 
-export async function updateRacha(juego, condicion, ultima_respuesta){
-
-    if (!usuario) {
-        updateRachaCookies(juego, condicion);
-    }else{
-        await updateRachaUser(juego, condicion, ultima_respuesta);
-    }
+function obtenerRachaCookies(juego) {
+    const rachas = leerRachasLocal();
+    return Number(rachas[juego] ?? 0);
 }
 
-function obtenerRachaCookies(juego){
-    const rachaArray = localStorage.getItem('rachas');
-
-    if (!rachaArray) {
-        localStorage.setItem('rachas', JSON.stringify({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}));
+function updateRachaCookies(juego, condicion) {
+    const rachas = leerRachasLocal();
+    if (condicion === 0) {
+        rachas[juego] = 0;
+    } else {
+        const actual = Number(rachas[juego] ?? 0);
+        rachas[juego] = actual + (condicion === 1 ? 1 : 0);
     }
+    localStorage.setItem("rachas", JSON.stringify(rachas));
+}
 
-    return rachaArray ? JSON.parse(rachaArray)[juego] : 0;
+function updateRachaCookiesLineal(juego, racha) {
+    const rachas = leerRachasLocal();
+    rachas[juego] = Number(racha) || 0;
+    localStorage.setItem("rachas", JSON.stringify(rachas));
 }
 
 async function obtenerRachaUser(user, juego) {
     try {
-
-        let url = `/accounts/racha?usuario=${user}`;
-        if (juego) url += `&juego=${juego}`;
+        let url = `/accounts/racha?usuario=${encodeURIComponent(user)}`;
+        if (juego) {
+            url += `&juego=${encodeURIComponent(juego)}`;
+        }
 
         const response = await fetch(url);
-
         if (!response.ok) {
             throw new Error(`Error en la solicitud: ${response.statusText}`);
         }
 
-        let data = await response.json();
-        // console.log('Datos recibidos:', data);
-
-        if (!Array.isArray(data)) {
-            data = [data];  // forzamos que siempre sea array
-        }
-
-        data.forEach(r => {
-            const rachaNum = Number(r.racha_actual) || 0;
-            const juegoId = Number(r.juego_id);
-            //data = rachaNum;
-        });
-
-
-        return data ?? null;
+        const data = await response.json();
+        if (!data) return [];
+        return Array.isArray(data) ? data : [data];
     } catch (error) {
         console.error("Error al obtener los datos:", error);
-        return null;
+        return [];
     }
 }
 
-function updateRachaCookies(juego, condicion) {
-    const rachaArray = localStorage.getItem('rachas');
+export async function obtenerRacha(juego) {
+    const usuarioId = await getUsuarioId();
 
-    if (condicion === 0) {
-        const nuevasRachas = { ...JSON.parse(rachaArray), [juego]: 0 };
-        localStorage.setItem('rachas', JSON.stringify(nuevasRachas));
-    } else {
-        const rachaActual = rachaArray ? JSON.parse(rachaArray)[juego] : 0;
-        const nuevasRachas = { ...JSON.parse(rachaArray), [juego]: rachaActual + 1 };
-        localStorage.setItem('rachas', JSON.stringify(nuevasRachas));
+    if (!usuarioId) {
+        const rachaJuego = obtenerRachaCookies(juego);
+        displayRacha(rachaJuego, juego);
+        return rachaJuego;
     }
+
+    return obtenerRachaUser(usuarioId, juego);
+}
+
+export async function obtenerRachaPerfil(user) {
+    if (!user) return [];
+    return obtenerRachaUser(user, null);
+}
+
+async function enviarRachaBackend({ racha, juego, mejorRacha, ultimaRespuesta }) {
+    const formData = new FormData();
+    formData.append("racha", String(racha));
+    formData.append("juego", String(juego));
+    if (mejorRacha !== undefined && mejorRacha !== null) {
+        formData.append("mejor_racha", String(mejorRacha));
+    }
+    if (ultimaRespuesta !== undefined && ultimaRespuesta !== null) {
+        formData.append("last_answer", String(ultimaRespuesta));
+    }
+
+    const headers = {};
+    const csrfToken = getCookie("csrftoken");
+    if (csrfToken) {
+        headers["X-CSRFToken"] = csrfToken;
+    }
+
+    const response = await fetch("/accounts/juego_racha/", {
+        method: "POST",
+        headers,
+        body: formData,
+    });
+
+    if (!response.ok) {
+        throw new Error(`Error al actualizar la racha: ${response.statusText}`);
+    }
+
+    return response.json();
 }
 
 async function updateRachaUser(juego, condicion, ultima_respuesta) {
     try {
-        let rachaActual;
+        const data = await obtenerRachaUser(await getUsuarioId(), juego);
+        const rachaPrevia = Number(data?.[0]?.racha_actual ?? 0);
+        const mejorRachaPrevia = Number(data?.[0]?.mejor_racha ?? 0);
 
-        let game;
-        const data = await obtenerRacha(juego); // tu función obtenerRacha devuelve array
-        game = data;
+        const rachaActual =
+            condicion === 0 ? 0 : rachaPrevia + (condicion === 1 ? 1 : 0);
 
-        // Obtener racha actual según condición
-        if (condicion === 0) {
-            rachaActual = 0;
-        } else {
-            rachaActual = (data?.[0]?.racha_actual || 0) + (condicion === 1 ? 1 : 0);
+        const payload = {
+            racha: rachaActual,
+            juego,
+            ultimaRespuesta: ultima_respuesta,
+        };
+        if (rachaActual > mejorRachaPrevia) {
+            payload.mejorRacha = rachaActual;
         }
 
-        // console.log(game)
-
-        // Crear FormData
-        const formData = new FormData();
-        formData.append('racha', rachaActual);
-        formData.append('juego', juego);
-        if(rachaActual > game[0].mejor_racha){
-            formData.append('mejor_racha', rachaActual);
-        }
-        formData.append('user', parseInt(usuario, 10));
-        formData.append('last_answer', ultima_respuesta);
-
-        // POST al endpoint
-        const response = await fetch('/accounts/juego_racha/', {
-            method: 'POST',
-            body: formData
-        });
-
-        if (!response.ok) {
-            throw new Error(`Error al actualizar la racha: ${response.statusText}`);
-        }
-
-        const result = await response.json();
-        console.log('Racha actualizada:', result);
-        return result;
-
+        return await enviarRachaBackend(payload);
     } catch (error) {
-        console.error('Error al actualizar racha:', error);
+        console.error("Error al actualizar racha:", error);
         return null;
     }
 }
 
-async function updateRachaUserLineal(juego, racha, ultima_respuesta) {
+async function updateRachaUserLineal(juego, racha, ultima_respuesta = null) {
     try {
+        const usuarioId = await getUsuarioId();
+        const data = await obtenerRachaUser(usuarioId, juego);
+        const mejorRachaPrevia = Number(data?.[0]?.mejor_racha ?? 0);
+        const rachaNum = Number(racha) || 0;
 
-        const game = await obtenerRachaUser(parseInt(usuario, 10), juego)
-
-        // Crear FormData
-        const formData = new FormData();
-        formData.append('racha', racha);
-        if(racha > game.mejor_racha){
-            formData.append('mejor_racha', racha);
-        }
-        formData.append('juego', juego);
-        formData.append('user', parseInt(usuario, 10));
-        formData.append('last_answer', ultima_respuesta);
-
-        // POST al endpoint
-        const response = await fetch('/accounts/juego_racha/', {
-            method: 'POST',
-            body: formData
-        });
-
-        if (!response.ok) {
-            throw new Error(`Error al actualizar la racha: ${response.statusText}`);
+        const payload = {
+            racha: rachaNum,
+            juego,
+            ultimaRespuesta: ultima_respuesta,
+        };
+        if (rachaNum > mejorRachaPrevia) {
+            payload.mejorRacha = rachaNum;
         }
 
-        const result = await response.json();
-        console.log('Racha actualizada:', result);
-        return result;
-
+        return await enviarRachaBackend(payload);
     } catch (error) {
-        console.error('Error al actualizar racha:', error);
+        console.error("Error al actualizar racha:", error);
         return null;
+    }
+}
+
+export async function updateRachaJuegoLineal(juego, racha, ultima_respuesta = null) {
+    const usuarioId = await getUsuarioId();
+    if (!usuarioId) {
+        updateRachaCookiesLineal(juego, racha);
+    } else {
+        await updateRachaUserLineal(juego, racha, ultima_respuesta);
+    }
+}
+
+export async function updateRacha(juego, condicion, ultima_respuesta) {
+    const usuarioId = await getUsuarioId();
+    if (!usuarioId) {
+        updateRachaCookies(juego, condicion);
+    } else {
+        await updateRachaUser(juego, condicion, ultima_respuesta);
     }
 }
 
 export async function obtenerUltimaRespuesta(juego) {
-    const res = await fetch(
-        `/accounts/ultima_respuesta/?usuario=${usuario}&juego=${juego}`
-    );
-    const data = await res.json();
-    return data; // number | null
+    try {
+        const usuarioId = await getUsuarioId();
+        if (!usuarioId) return null;
+
+        const res = await fetch(
+            `/accounts/ultima_respuesta/?usuario=${encodeURIComponent(usuarioId)}&juego=${encodeURIComponent(juego)}`
+        );
+        if (!res.ok) {
+            throw new Error(`Error al obtener última respuesta: ${res.statusText}`);
+        }
+        return await res.json();
+    } catch (error) {
+        console.error("Error en obtenerUltimaRespuesta:", error);
+        return null;
+    }
 }
 
 export function displayRacha(racha, juego, ultima_vez_jugado) {
-    const displayJuego = document.getElementById('racha-'+juego)
-    // buscar el padre del displayJuego con clase .game-button
-    const gameButton = displayJuego.closest('.game-button');
-    gameButton.dataset.ultimaVezJugado = obtenerFechaFormato(ultima_vez_jugado);
-    if(racha === 0 || !racha){
-        displayJuego.classList.remove('fire')
-        displayJuego.style.display = '100%';
-        displayJuego.textContent = '0';
-    }else{
-        displayJuego.style.display = '100%';
-        displayJuego.textContent = racha;
+    const displayJuego = document.getElementById(`racha-${juego}`);
+    if (!displayJuego) return;
+
+    const gameButton = displayJuego.closest(".game-button");
+    if (gameButton && ultima_vez_jugado) {
+        gameButton.dataset.ultimaVezJugado = obtenerFechaFormato(ultima_vez_jugado);
+    }
+
+    if (!racha || Number(racha) === 0) {
+        displayJuego.classList.remove("fire");
+        displayJuego.textContent = "0";
+    } else {
+        displayJuego.textContent = String(racha);
     }
 }
 
 export function comprobarRacha(racha) {
-    
-    let ultimoDia = new Date(racha.ultima_vez_jugado);
-    let hoy = new Date();
-    let diferenciaDias = Math.floor((hoy - ultimoDia) / (1000 * 60 * 60 * 24));
-    let result = true;
+    const ultimoDia = new Date(racha.ultima_vez_jugado);
+    const hoy = new Date();
+    const diferenciaDias = Math.floor((hoy - ultimoDia) / (1000 * 60 * 60 * 24));
+    const result = diferenciaDias <= 1;
 
-   if (diferenciaDias > 1) {
-        result = false; // La racha se rompe
-    }
-
-    return {result, ultimoDia, hoy, diferenciaDias}; // Devuelve un objeto con la información
+    return { result, ultimoDia, hoy, diferenciaDias };
 }
 
-
 export async function cargarRanking(juegoId) {
-
     try {
-        // Llamamos a tu API de rankings
-        const response = await fetch(`/api/rankings/?juego=${juegoId}`);
-        const data = await response.json();
-        return data
+        const response = await fetch(
+            `/api/rankings/?juego=${encodeURIComponent(juegoId)}`
+        );
+        if (!response.ok) {
+            throw new Error(`Error al cargar ranking: ${response.statusText}`);
+        }
+        return await response.json();
     } catch (error) {
-        console.error('Error al cargar ranking:', error);
+        console.error("Error al cargar ranking:", error);
         throw error;
     }
 }

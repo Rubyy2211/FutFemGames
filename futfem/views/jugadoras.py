@@ -9,13 +9,13 @@ from django.db.models import Avg, CharField, Max, OuterRef, Q, Subquery, Sum, Va
 from django.db.models.functions import Concat
 import random
 from django.templatetags.static import static
-from futfem.api_views import posicion_to_dict
 from futfem.models import Jugadora, JugadoraPais, JugadoraPosicion, Trayectoria
 from futfem.services.soccerdonna_service import actualizar_market_values
 from futfem.services.jugadoras_pool import generar_pool_bingo
 from futfem.utils import construir_url_imagen, formatear_nombre_corto, formatear_valor_mercado
 from futfem.views.equipos import equipo_to_dict
 from futfem.views.paises import pais_to_dict
+from futfem.views.posiciones import posicion_to_dict
 
 logger = logging.getLogger(__name__)
 

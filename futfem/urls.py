@@ -1,7 +1,6 @@
 from django.urls import path
 from futfem import api_views
-from futfem.views import api, equipos, jugadoras, paises
-from futfem.services import soccerdonna_service
+from futfem.views import api, equipos, jugadoras, paises, ligas, trofeos, posiciones
 
 urlpatterns = [   
     # API endpoints for Jugadoras 
@@ -32,15 +31,18 @@ urlpatterns = [
     path('paisesxid', paises.paisesxid, name='paisesxid'),
     path('paisxnombre', paises.paisxnombre, name='paisxnombre'),
     path('paisesconligas', paises.obtener_paises_con_ligas, name='paisesconligas'),
-    path('ligasxid', api_views.ligasxid, name='ligasxid'),
-    path('ligasxpais', api_views.ligasxpais, name='ligasxpais'),
-    
-    path('posicionesall', api_views.posicionesall, name='posicionesall'),
-    path('posicionxjugadora', api_views.posicion_por_jugadora, name='posicionxjugadora'),
-    path('posicionxnombre', api_views.posicionxnombre, name='posicionxnombre'),
-    path('jugadora_trofeos_individuales', api_views.trofeos_individuales, name='jugadora_trofeos_individuales'),
-    path('equipo_palmares', api_views.equipo_palmares, name='equipo_palmares'),
-    path('trofeosxid', api_views.trofeosxid, name='trofeosxid'),
+    path('ligasxid', ligas.ligasxid, name='ligasxid'),
+    path('ligasxpais', ligas.ligasxpais, name='ligasxpais'),
+
+    # API endpoints for Posiciones
+    path('posicionesall', posiciones.posicionesall, name='posicionesall'),
+    path('posicionxjugadora', posiciones.posicion_por_jugadora, name='posicionxjugadora'),
+    path('posicionxnombre', posiciones.posicionxnombre, name='posicionxnombre'),
+
+    # API endpoints for Trofeos
+    path('jugadora_trofeos_individuales', trofeos.trofeos_individuales, name='jugadora_trofeos_individuales'),
+    path('equipo_palmares', trofeos.equipo_palmares, name='equipo_palmares'),
+    path('trofeosxid', trofeos.trofeosxid, name='trofeosxid'),
 
     path("club_players/", api.api_club_players, name="club_players"),
     path("update_mkvalue/", api.actualizar_valores_jugadoras, name="update_mkvalue"),
