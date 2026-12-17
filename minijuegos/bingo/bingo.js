@@ -207,7 +207,7 @@ async function iniciar(dificultad = '') {
  * @returns {Promise<boolean>} true si el pool quedó cargado.
  */
 async function cargarPool(paises, clubes, ligas) {
-    const url = new URL('../api/jugadoras_poll', window.location.origin);
+    const url = new URL('../api/jugadoras_pool', window.location.origin);
     paises.forEach(p => url.searchParams.append('nacionalidades[]', p));
     clubes.forEach(c => url.searchParams.append('equipos[]', c));
     ligas.forEach(l => url.searchParams.append('ligas[]', l));

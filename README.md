@@ -22,7 +22,7 @@ Por esta razón se ha creado **FutFemGames**: una plataforma web que ofrece una 
 | Base de datos | MySQL |
 | Imágenes | Cloudinary |
 | Estáticos | WhiteNoise, django-compressor |
-| Despliegue | Gunicorn (configurado para Railway) |
+| Despliegue | Gunicorn (configurado para Render) |
 
 ## Estructura del proyecto
 
@@ -122,7 +122,7 @@ python manage.py update_altura_pie
 
 ## Despliegue
 
-El proyecto está preparado para desplegarse con Gunicorn (por ejemplo, en Railway). En producción:
+El proyecto está preparado para desplegarse con Gunicorn (por ejemplo, en Render). En producción:
 
 1. Define todas las variables de entorno de la tabla anterior, con `DEBUG=False`.
 2. Ejecuta `python manage.py collectstatic --noinput` y `python manage.py migrate`.

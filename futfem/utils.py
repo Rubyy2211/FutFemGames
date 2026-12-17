@@ -1,7 +1,6 @@
 # futfem/utils.py
 import cloudinary.utils, random
 from .models import Jugadora, Equipo, Trayectoria
-from django.http import JsonResponse
 
 
 def construir_url_imagen(raw_path):
@@ -61,6 +60,30 @@ def formatear_valor_mercado(valor):
         return f"{val:.0f}k €" if num % 1_000 == 0 else f"{val:.1f}k €"
     
     return f"{int(num)} €" if num.is_integer() else f"{num} €"
+
+def parse_temporada(temporada_str):
+    año_actual = cloudinary.utils.datetime.now().year
+
+    if "-" in temporada_str:
+        inicio, fin = temporada_str.split("-")
+        inicio = int(inicio)
+
+        if fin.lower() == "act":
+            fin = año_actual
+        else:
+            # soporta 21-22 y 2021-2022
+            fin = int("20" + fin) if len(fin) == 2 else int(fin)
+    else:
+        inicio = fin = int(temporada_str)
+
+    return inicio, fin
+
+def restar_anios(fecha, anios):
+    """Resta años a una fecha, tolerando el 29 de febrero."""
+    try:
+        return fecha.replace(year=fecha.year - anios)
+    except ValueError:
+        return fecha.replace(year=fecha.year - anios, day=28)
 
 def formatear_nombre_corto(nombre_str, apellidos_str):
     # 1. Procesar Nombre (siempre la primera palabra)

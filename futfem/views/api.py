@@ -1,6 +1,8 @@
-import json
+from asyncio.log import logger
+import json, logging
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST, require_GET
 from futfem.models import Jugadora
 
 from futfem.services.soccerdonna_service import (
@@ -9,19 +11,28 @@ from futfem.services.soccerdonna_service import (
     actualizar_market_values
 )
 
-@csrf_exempt
+def _parse_json_body(request):
+    try:
+        return json.loads(request.body), None
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return None, JsonResponse({"error": "Cuerpo JSON inválido"}, status=400)
+
+@require_POST
 def actualizar_soccerdonna_url(request):
     """
     Espera un POST con JSON: { name: "Rika González", url: "..." }
     Actualiza la jugadora cuyo nombre coincida parcialmente con name
     """
+    data, error_response = _parse_json_body(request)
+    if error_response:
+        return error_response
+    
     if request.method != "POST":
         return JsonResponse({"error": "Método no permitido"}, status=405)
 
     try:
-        data = json.loads(request.body)
-        name = data.get("name")
-        url = data.get("url")
+        name = data.get("name").strip()
+        url = data.get("url").strip()
 
         if not name or not url:
             return JsonResponse({"error": "Faltan name o url"}, status=400)
@@ -32,16 +43,16 @@ def actualizar_soccerdonna_url(request):
             return JsonResponse({"error": f"No se encontró jugadora con nombre {name}"}, status=404)
 
         jugadora.soccerdonna_url = url
-        jugadora.save()
+        jugadora.save(update_fields=["soccerdonna_url"])
 
         return JsonResponse({"status": "ok", "jugadora": jugadora.nombre, "url": url})
 
     except Exception as e:
         return JsonResponse({"error": str(e)}, status=500)
 
-
+@require_GET
 def api_club_players(request):
-    club_url = request.GET.get("club_url")
+    club_url = (request.GET.get("club_url") or "").strip()
 
     if not club_url:
         return JsonResponse({"error": "No se proporcionó club_url"}, status=400)
@@ -50,29 +61,33 @@ def api_club_players(request):
         urls = get_player_urls_from_club(club_url)
         return JsonResponse({"player_urls": urls})
     except Exception as e:
+        logger.exception("Error al obtener jugadores del club: %s", club_url)
         return JsonResponse({"error": str(e)}, status=500)
 
 
-@csrf_exempt
+@require_POST
 def obtener_valor_mercado(request):
+    data, error_response = _parse_json_body(request)
+    if error_response:
+        return error_response
+    
     if request.method != "POST":
         return JsonResponse({"error": "Método no permitido"}, status=405)
 
+    url = (data.get("url") or "").strip()
+    
+    if not url:
+        return JsonResponse({"error": "URL no proporcionada"}, status=400)
+
     try:
-        data = json.loads(request.body)
-        url = data.get("url")
-
-        if not url:
-            return JsonResponse({"error": "URL no proporcionada"}, status=400)
-
         result = obtener_valor_mercado_desde_url(url)
-        return JsonResponse(result)
+        return JsonResponse(result, safe=isinstance(result, dict))
 
     except Exception as e:
+        logger.exception("Error al obtener valor de mercado desde URL: %s", url)
         return JsonResponse({"error": str(e)}, status=500)
 
-
-@csrf_exempt
+@require_POST
 def actualizar_valores_jugadoras(request):
     if request.method != "POST":
         return JsonResponse({"error": "Método no permitido"}, status=405)

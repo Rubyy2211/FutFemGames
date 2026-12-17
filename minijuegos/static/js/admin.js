@@ -67,7 +67,7 @@ function Grid() {
         console.log(datos)
         if (datos.error) {
             // Manejar el error
-            input.textContent = datos.error; // Mostrar mensaje de error en el input
+            //input.textContent = datos.error; // Mostrar mensaje de error en el input
         } else {
             // Suponiendo que "idJugadora" es una propiedad de la respuesta JSON
             input1.value = datos.club4 // Usar .value para actualizar un input

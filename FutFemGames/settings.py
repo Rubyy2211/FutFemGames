@@ -25,7 +25,13 @@ def env_bool(name, default=False):
 
 def env_list(name, default=''):
     """Lee una variable de entorno con valores separados por comas."""
-    return [item.strip() for item in os.getenv(name, default).split(',') if item.strip()]
+    valor = os.getenv(name)
+    if valor is None:
+        if isinstance(default, str):
+            valor = default
+        else:
+            return list(default)
+    return [item.strip() for item in valor.split(',') if item.strip()]
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -88,7 +94,7 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env_list(
     'ALLOWED_HOSTS',
-    ['localhost', '127.0.0.1', 'https://futfemgames.onrender.com', 'https://fut-fem-wiki.vercel.app']
+    ['localhost', '127.0.0.1', 'https://futfemgames.onrender.com'],
 )
 INTERNAL_IPS = [
     "127.0.0.1",
@@ -126,7 +132,6 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
-    'django.middleware.common.CommonMiddleware',
     'django.middleware.gzip.GZipMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'FutFemGames.middleware.CustomWhiteNoiseMiddleware',
@@ -178,7 +183,7 @@ CSRF_TRUSTED_ORIGINS = env_list(
 )
 
 # Orígenes permitidos para CORS (por defecto, ninguno: solo mismo origen).
-CORS_ALLOWED_ORIGINS = env_list('CORS_ALLOWED_ORIGINS', ['https://futfemgames.onrender.com', 'https://fut-fem-wiki.vercel.app'])
+CORS_ALLOWED_ORIGINS = env_list('CORS_ALLOWED_ORIGINS', ['https://fut-fem-wiki.vercel.app'],)
 
 WSGI_APPLICATION = 'FutFemGames.wsgi.application'
 
@@ -289,3 +294,45 @@ if not DEBUG:
 
     # Evitar que la web se incruste en otros sitios
     X_FRAME_OPTIONS = 'DENY'
+
+# Token de los endpoints internos (cabecera X-API-Token). Vacío = endpoints cerrados.
+INTERNAL_API_TOKEN = os.getenv('INTERNAL_API_TOKEN', '')
+SESSION_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_SAMESITE = 'Lax'
+SECURE_REFERRER_POLICY = 'same-origin'
+
+# --- Base de datos: conexiones controladas ---
+# Cada hilo de gunicorn mantiene una conexión abierta mientras dure CONN_MAX_AGE. Las bases
+# de datos gestionadas (p. ej. el plan DEV de Clever Cloud) limitan las conexiones por
+# usuario; si se superan (picos, o un despliegue con dos instancias a la vez) salen 500
+# intermitentes. Ajustable por entorno sin tocar el código.
+DATABASES['default']['CONN_MAX_AGE'] = int(os.getenv('DB_CONN_MAX_AGE', '60'))
+DATABASES['default'].setdefault('OPTIONS', {}).update({
+    # Una BD caída o colgada no debe dejar bloqueado al worker de gunicorn
+    'connect_timeout': int(os.getenv('DB_CONNECT_TIMEOUT', '10')),
+    'read_timeout': int(os.getenv('DB_READ_TIMEOUT', '30')),
+    'write_timeout': int(os.getenv('DB_WRITE_TIMEOUT', '30')),
+})
+
+# Responde 503 (y deja traza en el log) si la BD falla, en vez de un 500 genérico.
+# Va al final de la lista: es el primero en ver las excepciones de las vistas.
+MIDDLEWARE.append('FutFemGames.middleware.DatabaseErrorMiddleware')
+
+# --- Logging: sin esto, con DEBUG=False los 500 no dejan traza en los logs de Render ---
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'simple': {'format': '%(asctime)s %(levelname)s %(name)s: %(message)s'},
+    },
+    'handlers': {
+        'console': {'class': 'logging.StreamHandler', 'formatter': 'simple'},
+    },
+    'root': {'handlers': ['console'], 'level': os.getenv('LOG_LEVEL', 'INFO')},
+    'loggers': {
+        'django.request': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
+    },
+}
+
+# La comprobación de salud la llama la plataforma por HTTP interno: no redirigir a HTTPS
+SECURE_REDIRECT_EXEMPT = [r'^healthz/$']

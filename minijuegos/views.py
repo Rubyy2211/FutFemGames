@@ -74,6 +74,7 @@ def futfemXIClubs(request):
         return render(request, 'XI_Clubs.html')
 
 @never_cache
+@login_required
 def juegoxid(request):
     id_juego = request.GET.get('id_juego')
 
