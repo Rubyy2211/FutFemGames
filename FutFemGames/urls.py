@@ -14,12 +14,13 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.views.decorators.http import require_GET
 from django.contrib import admin
+from django.http import HttpResponse
 from django.shortcuts import redirect
 from django.urls import path, include
 from django.conf import settings
 from django.views.i18n import JavaScriptCatalog, set_language
-from django.conf.urls.static import static
 from django.views.decorators.csrf import csrf_exempt
 from django.views.static import serve
 from django.utils.cache import patch_cache_control
@@ -28,9 +29,15 @@ admin.site.site_header = "FutFem Games Admin"       # Título de la barra superi
 admin.site.site_title = "Panel de Control"          # Título de la pestaña del navegador
 admin.site.index_title = "Gestión del Juego"        # Subtítulo en la página de inicio
 
+@require_GET
+def healthz(request):
+    return HttpResponse("ok", status=200, content_type="text/plain; charset=utf-8")
+
 urlpatterns = [
     #path("__reload__/", include("django_browser_reload.urls")),
     #path("__debug__/", include("debug_toolbar.urls")),
+    path("healthz/", healthz, name="healthz"),
+    path("healthz", healthz),
     path('admin/', admin.site.urls),
     path('', include('minijuegos.urls')),
     path('api/', include('futfem.urls')),
