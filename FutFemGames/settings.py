@@ -211,6 +211,11 @@ DATABASES = {
     }
 }
 
+DATABASES["default"]["TEST"] = {
+    "NAME": "test_futfemgames",
+    "MIGRATE": False,  # Si usas un runner/config que respete no migrar tablas ya creadas
+}
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
