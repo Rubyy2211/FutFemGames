@@ -868,12 +868,6 @@ section .container .web-button .web-button-text{
     color: var(--color-detalles); /* Cambiar el color del texto en hover */
 }
 
-
-#wiki h2{
-    font-size: 3rem;
-    display: none;
-}
-
 #wiki .wiki-preview {
     position: relative;
     width: 50%;

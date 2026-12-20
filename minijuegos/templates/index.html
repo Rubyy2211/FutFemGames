@@ -30,23 +30,6 @@
     <link rel="preload" as="image" href="/static/img/fondos-botones/likita.webp" 
         media="(min-width: 769px)" fetchpriority="high">
 
-    <link rel="preload" as="image" href="/static/img/fondos-botones/mini/mapa.webp" 
-      media="(max-width: 768px)" fetchpriority="high">
-
-    <link rel="preload" as="image" href="/static/img/fondos-botones/mapa.webp" 
-        media="(min-width: 769px)" fetchpriority="high">
-
-    <link rel="preload" as="image" href="/static/img/fondos-botones/mini/grada.webp" 
-      media="(max-width: 768px)" fetchpriority="high">
-
-    <link rel="preload" as="image" href="/static/img/fondos-botones/grada.webp" 
-        media="(min-width: 769px)" fetchpriority="high">
-
-    <link rel="preload" as="image" href="/static/img/fondos-botones/mini/ranking.webp" 
-      media="(max-width: 768px)" fetchpriority="high">
-
-    <link rel="preload" as="image" href="/static/img/fondos-botones/ranking.webp" 
-        media="(min-width: 769px)" fetchpriority="high">
 
     {% compress css inline %}
     <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
@@ -103,15 +86,15 @@
             </div>
             <div id="wiki" class="panel-info">
                 <!--<img src="/static/img/logo-wiki.webp" alt="futfemwiki logo">-->
-                <h2 style="order: 1;">FUTFEM<span>·</span>WIKI</h2>
+                <h2 style="order: 1;">WIKI</h2>
                 <p style="order: 2;">{% trans "Descubre, analiza y explora nuestra base de datos del fútbol femenino." %}</p>
-                <div class="wiki-preview">
+                <!-- <div class="wiki-preview">
                     <iframe
                         src="https://fut-fem-wiki.vercel.app/"
                         title="Vista previa de FutfemWiki"
                         loading="lazy">
                     </iframe>
-                </div>
+                </div> -->
                 <a
                         href="https://fut-fem-wiki.vercel.app/"
                         rel="noopener noreferrer"

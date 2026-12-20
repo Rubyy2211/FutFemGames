@@ -1,6 +1,15 @@
 // Variable global para controlar el tiempo de espera
 let debounceTimer;
 
+function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) {
+        return decodeURIComponent(parts.pop().split(';').shift());
+    }
+    return '';
+}
+
 export async function updateJugadoraPerfil(id_jugadora) {
     const inputField = document.getElementById('jugadora-input');
     const nuevoNombre = inputField.value.trim();
@@ -9,11 +18,15 @@ export async function updateJugadoraPerfil(id_jugadora) {
         alert('El nombre de la jugadora debe tener al menos 3 caracteres.');
         return;
     }
+
+    const csrftoken = getCookie('csrftoken');
+
     try {
         const response = await fetch(`/accounts/jugadora_favorita/`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
+                'X-CSRFToken': csrftoken
             },
             body: JSON.stringify({ 
                 jugadora: id_jugadora, // Enviamos el ID en el body
@@ -36,11 +49,15 @@ export async function updateJugadoraPerfil(id_jugadora) {
 // Función genérica para enviar datos al servidor
 async function actualizarCampoPerfil(campo, valor, extraData = {}) {
     const payload = { campo, valor, ...extraData };
+    const csrftoken = getCookie('csrftoken');
     
     try {
         const response = await fetch('/accounts/actualizar_perfil/', {
             method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrftoken
+            },
             body: JSON.stringify(payload)
         });
         return await response.json();
@@ -58,45 +75,52 @@ document.querySelectorAll('.editable-group').forEach(group => {
     const display = group.querySelector('.display-value');
     const editMode = group.querySelector('.edit-mode');
     const input = group.querySelector('.edit-input');
+    const h2 = group.querySelector('h2');
     const fieldType = group.dataset.field;
 
     btnEdit?.addEventListener('click', () => {
-        btnEdit.style.display = 'none';
-        display.style.display = 'none';
-        editMode.style.display = 'inline-flex';
-        input.focus();
+        if (btnEdit) btnEdit.style.display = 'none';
+        if (display) display.style.display = 'none';
+        if (h2) h2.style.display = 'none';
+        if (editMode) editMode.style.display = 'inline-flex';
+        input?.focus();
     });
 
     btnCancel?.addEventListener('click', () => {
-        editMode.style.display = 'none';
-        display.style.display = 'inline';
-        btnEdit.style.display = 'inline';
+        if (editMode) editMode.style.display = 'none';
+        if (display) display.style.display = 'inline';
+        if (btnEdit) btnEdit.style.display = 'inline';
+        if (h2) h2.style.display = '';
         location.reload(); // Revertir cambios no guardados
     });
 
     btnSave?.addEventListener('click', async () => {
-        let value = input.value.trim();
-        let extra = {};
+        if (!input || !fieldType) return;
 
-        // Caso especial: Jugadora favorita
+        const value = input.value.trim();
+        const extra = {};
+
         if (fieldType === 'jugadora_favorita') {
             extra.jugadora_id = input.getAttribute('data-id');
-        }else if (fieldType === 'equipo_favorito') {
+        } else if (fieldType === 'equipo_favorito') {
             extra.equipo_id = input.getAttribute('data-id');
         }
 
         const result = await actualizarCampoPerfil(fieldType, value, extra);
 
         if (result?.status === 'ok') {
-            display.textContent = value;
-            if (result.reload) location.reload(); // Por si cambia el username o hay nueva foto
-            
-            // Revertir a vista normal
-            editMode.style.display = 'none';
-            display.style.display = 'inline';
-            btnEdit.style.display = 'inline';
+            if (display) display.textContent = value || '---';
+            if (result.reload) {
+                location.reload();
+                return;
+            }
+
+            if (editMode) editMode.style.display = 'none';
+            if (display) display.style.display = 'inline';
+            if (btnEdit) btnEdit.style.display = 'inline';
+            if (h2) h2.style.display = '';
         } else {
-            alert("Error al actualizar: " + (result?.message || "inténtalo de nuevo"));
+            alert('Error al actualizar: ' + (result?.message || 'inténtalo de nuevo'));
         }
     });
 });

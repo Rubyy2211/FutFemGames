@@ -113,7 +113,7 @@ const rachasDiv = document.getElementById('rachas');
 // 1. Creamos la estructura del Slider
 rachasDiv.innerHTML = `
     <div class="slider-header">
-        <h2>Rachas</h2>
+        <h2>${gettext("Rachas")}</h2>
         <div class="slider-controls">
             <button class="nav-btn prev" id="prevBtn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-left" viewBox="0 0 16 16">
                 <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
@@ -170,12 +170,12 @@ rachasFiltradas.forEach((racha, index) => {
             <div class="game-details mx-3 flex-grow-1">
                 <div class="game-name text-muted mb-1 small">${racha.juego.nombre}</div>
                 <div class="streak-stats d-flex align-items-center gap-2">
-                    <span class="current">Racha: <strong>${racha.racha_actual}</strong></span>
+                    <span class="current">${gettext("Racha")}: <strong>${racha.racha_actual}</strong></span>
                     <div class="progress-container flex-grow-1" style="max-width: 120px;">
                         <div class="progress-bar" style="width: ${porcentaje}%"></div>
                     </div>
                     <span class="separator">•</span>
-                    <span class="best">Mejor: ${racha.mejor_racha}</span>
+                    <span class="best">${gettext("Mejor")}: ${racha.mejor_racha}</span>
                 </div>
             </div>
 

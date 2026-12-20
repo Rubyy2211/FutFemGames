@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 11:53+0100\n"
+"POT-Creation-Date: 2026-12-20 13:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,28 +17,39 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-#: .\minijuegos\bingo\bingo.js:118
+
+#: .\minijuegos\bingo\bingo.js:114
 msgid ""
 "Recibe futbolistas al azar y colócalas en las casillas de equipo, país o "
 "liga que encajen con su trayectoria. ¡Llena el tablero y canta bingo!"
 msgstr ""
-"Get random players and place them in the team, country or league squares that match their career history. Fill the board and shout BINGO!"
+"Get random players and place them in the team, country or league squares "
+"that match their career history. Fill the board and shout BINGO!"
 
-#: .\minijuegos\bingo\bingo.js:121
+#: .\minijuegos\bingo\bingo.js:117
 msgid "Futfem Bingo"
 msgstr ""
 
-#: .\minijuegos\bingo\bingo.js:593 .\minijuegos\grid\grid.js:487
+#: .\minijuegos\bingo\bingo.js:621 .\minijuegos\grid\grid.js:487
 #: .\minijuegos\wordle\wordle.js:339
 msgid "Has perdido"
 msgstr ""
 
-#: .\minijuegos\companyeras\companyeras.js:87
+#: .\minijuegos\companyeras\companyeras.js:90
 msgid ""
 "Adivina la futbolista misteriosa a partir de las compañeras con las que "
 "compartió vestuario. ¡Resuélvelo lo más rápido posible y mantén tu racha!"
 msgstr ""
-"Guess the mystery footballer based on the teammates she's played alongside. Solve it as quickly as possible and keep your streak going!"
+"Guess the mystery footballer based on the teammates she's played alongside. "
+"Solve it as quickly as possible and keep your streak going!"
+
+#: .\minijuegos\companyeras\companyeras.js:152
+msgid "Jugadora"
+msgstr ""
+
+#: .\minijuegos\companyeras\companyeras.js:166
+msgid "Compañera misteriosa"
+msgstr ""
 
 #: .\minijuegos\grid\grid.js:90
 msgid ""
@@ -46,7 +57,8 @@ msgid ""
 "jugadoras exactas. ¡Demuestra tu dominio del fútbol femenino y mantén tu "
 "racha!"
 msgstr ""
-"Cross the teams in each row and column and complete the grid with the exact players. Show off your women's football knowledge and keep your streak going!"
+"Cross the teams in each row and column and complete the grid with the exact "
+"players. Show off your women's football knowledge and keep your streak going!"
 
 #: .\minijuegos\grid\grid.js:92
 msgid "Futfem Grid"
@@ -66,12 +78,22 @@ msgid ""
 "si es mayor o más alta que tu intento. ¡Tienes 10 intentos para adivinarla y "
 "mantener tu racha!"
 msgstr ""
-"Choose a player and use the 6 clues to narrow it down: discover what matches and whether she's older or taller than your guess. You have 10 attempts to guess correctly and keep your streak going!"
+"Choose a player and use the 6 clues to narrow it down: discover what matches "
+"and whether she's older or taller than your guess. You have 10 attempts to "
+"guess correctly and keep your streak going!"
 
-#: .\minijuegos\guess\adivina2.js:45 .\minijuegos\guess\adivina2.js:124
-#: .\minijuegos\guess\adivina2.js:247
+#: .\minijuegos\guess\adivina2.js:50 .\minijuegos\guess\adivina2.js:315
+#: .\minijuegos\guess\adivina2.js:424
 msgid "Vidas restantes: "
 msgstr "Lives left: "
+
+#: .\minijuegos\guess\adivina2.js:331
+msgid "Por favor, introduce el nombre de la jugadora."
+msgstr ""
+
+#: .\minijuegos\guess\adivina2.js:343
+msgid "Ya has probado esa jugadora."
+msgstr ""
 
 #: .\minijuegos\guesstrayectoria\guesstrayectoria.js:65
 msgid "Futfem Career"
@@ -82,7 +104,8 @@ msgid ""
 "Sigue la trayectoria de la jugadora escudo a escudo y descubre de quién se "
 "trata. Demuestra cuánto sabes de fútbol femenino y mantén tu racha."
 msgstr ""
-"Follow the player's career, club by club, and figure out who she is. Show off your women's football knowledge and keep your streak going!"
+"Follow the player's career, club by club, and figure out who she is. Show "
+"off your women's football knowledge and keep your streak going!"
 
 #: .\minijuegos\guesstrayectoria\guesstrayectoria.js:261
 msgid "Sigue intentando!"
@@ -133,3 +156,15 @@ msgid ""
 "en la posición incorrecta se marcarán en amarillo, y las letras incorrectas "
 "se marcarán en gris. ¡Buena suerte!"
 msgstr ""
+
+#: .\usuarios\static\usuarios\js\perfil.js:116
+msgid "Rachas"
+msgstr "Streaks"
+
+#: .\usuarios\static\usuarios\js\perfil.js:173
+msgid "Racha"
+msgstr "Streak"
+
+#: .\usuarios\static\usuarios\js\perfil.js:178
+msgid "Mejor"
+msgstr "Best"

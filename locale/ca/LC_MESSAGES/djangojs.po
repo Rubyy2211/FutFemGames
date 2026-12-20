@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 11:09+0100\n"
+"POT-Creation-Date: 2026-12-20 13:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -39,8 +39,8 @@ msgid ""
 "Adivina la futbolista misteriosa a partir de las compañeras con las que "
 "compartió vestuario. ¡Resuélvelo lo más rápido posible y mantén tu racha!"
 msgstr ""
-"Endevina la futbolista misteriosa a partir de les companyes amb les que va"
-"compartir vestuari. ¡Resol y continua la teua ratxa!"
+"Endevina la futbolista misteriosa a partir de les companyes amb les que "
+"vacompartir vestuari. ¡Resol y continua la teua ratxa!"
 
 #: .\minijuegos\companyeras\companyeras.js:152
 msgid "Jugadora"
@@ -57,8 +57,8 @@ msgid ""
 "racha!"
 msgstr ""
 "Creua els equips de cada fila i columna i completa el tabler amb les "
-"jugadores exactes. ¡Demostra el teu domini del futbol femení i continua la teua "
-"ratxa!"
+"jugadores exactes. ¡Demostra el teu domini del futbol femení i continua la "
+"teua ratxa!"
 
 #: .\minijuegos\grid\grid.js:92
 msgid "Futfem Grid"
@@ -160,6 +160,18 @@ msgstr ""
 "correcta en la posició correcta es marcarà en verd, les lletres correctes en "
 "la posició incorrecta es marcaran en groc, i les lletres incorrectes es "
 "marcaran en grisa. Bona sort!"
+
+#: .\usuarios\static\usuarios\js\perfil.js:116
+msgid "Rachas"
+msgstr "Ratxes"
+
+#: .\usuarios\static\usuarios\js\perfil.js:173
+msgid "Racha"
+msgstr "Ratxa"
+
+#: .\usuarios\static\usuarios\js\perfil.js:178
+msgid "Mejor"
+msgstr "Millor"
 
 #~ msgid "Ganado"
 #~ msgstr "Guanyat"
