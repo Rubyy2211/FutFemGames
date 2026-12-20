@@ -456,6 +456,16 @@ hr {
     th{
         font-size: xx-small;
     }
+    #resto-info #nombre-usuario .row .field-container{
+        max-width: 45% !important;
+        width: 100% !important;
+    }
+    #resto-info>.row input{
+        width: 100% !important;
+    }
+    #resto-info >.row .field-container h2{
+        display: none;
+    }
     .container-perfil #datos-personales .profile-img{
         width: 100px !important;
         padding-inline: 0;
