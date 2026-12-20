@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-11 13:13+0100\n"
+"POT-Creation-Date: 2026-12-20 11:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,139 +17,139 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: .\FutFemWiki\static\FutFemWiki\js\ficha-equipo.js:19
-msgid "Ganado"
-msgstr "Guanyat"
-
-#: .\FutFemWiki\static\FutFemWiki\js\ficha-equipo.js:19
-msgid "veces"
-msgstr "vegades"
-
-#: .\FutFemWiki\static\FutFemWiki\js\wiki.js:203
-msgid "JUGADORA"
-msgstr ""
-
-#: .\FutFemWiki\static\FutFemWiki\js\wiki.js:204
-msgid "EDAD"
-msgstr "EDAT"
-
-#: .\FutFemWiki\static\FutFemWiki\js\wiki.js:205
-msgid "CLUB"
-msgstr ""
-
-#: .\FutFemWiki\static\FutFemWiki\js\wiki.js:206
-msgid "VALOR"
-msgstr "Valor de mercat"
-
-#: .\minijuegos\static\js\games\adivina2.js:34
-#: .\minijuegos\static\js\games\adivina2.js:121
-#: .\minijuegos\static\js\games\adivina2.js:242
-msgid "Vidas restantes: "
-msgstr "Intents restants: "
-
-#: .\minijuegos\static\js\games\bingo.js:104
+#: .\minijuegos\bingo\bingo.js:114
 msgid ""
-"¡Pon a prueba tu memoria en \"Futfem Bingo\"! En este juego recibirás "
-"jugadoras al azar y deberás colocarlas en las casillas de país, equipo o "
-"liga que coincidan con su trayectoria. Cada jugadora tiene varias "
-"características, y tu objetivo es encajarla correctamente en el tablero. "
-"Gana quien logre completar su tarjeta como en un bingo tradicional, ¡pero "
-"con fútbol femenino!"
+"Recibe futbolistas al azar y colócalas en las casillas de equipo, país o "
+"liga que encajen con su trayectoria. ¡Llena el tablero y canta bingo!"
 msgstr ""
-"Posa a prova la teua memòria en Futfem Bingo! En este joc rebràs jugadores a "
-"l'atzar i hauràs de col·locar-les en les caselles de país, equip o lliga que "
-"coincidisquen amb la seua trajectòria. Cada jugadora té diverses "
-"característiques, i el teu objectiu és encaixar-la correctament en el "
-"tauler. Gana qui aconseguisca completar la seua targeta com en un bingo "
-"tradicional, però amb futbol femení!"
+"Rep futbolistes a l'atzar i col·loca-les a les casellas d'equip, país o "
+"lliga que corresponguen. ¡Omple el cartó i canta bingo!"
 
-#: .\minijuegos\static\js\games\bingo.js:109
+#: .\minijuegos\bingo\bingo.js:117
 msgid "Futfem Bingo"
 msgstr ""
 
-#: .\minijuegos\static\js\games\bingo.js:490
-#: .\minijuegos\static\js\games\grid.js:531
-#: .\minijuegos\static\js\games\wordle.js:334
+#: .\minijuegos\bingo\bingo.js:621 .\minijuegos\grid\grid.js:487
+#: .\minijuegos\wordle\wordle.js:339
 msgid "Has perdido"
 msgstr "Has perdut"
 
-#: .\minijuegos\static\js\games\funciones-comunes.js:195
-#: .\minijuegos\static\js\games\funciones-comunes.js:201
-#: .\minijuegos\static\js\games\funciones-comunes.js:205
-#: .\minijuegos\static\js\games\funciones-comunes.js:215
-#: .\minijuegos\static\js\games\funciones-comunes.js:219
-#: .\minijuegos\static\js\games\wordle.js:52
-#: .\minijuegos\static\js\games\wordle.js:154
-msgid "¡Has Ganado!"
-msgstr "¡Has Guanyat!"
-
-#: .\minijuegos\static\js\games\funciones-comunes.js:284
-msgid "Iniciar"
-msgstr "Iniciar"
-
-#: .\minijuegos\static\js\games\funciones-comunes.js:295
-msgid "Selecciona dificultad"
-msgstr "Selecciona dificultat"
-
-#: .\minijuegos\static\js\games\funciones-comunes.js:305
-msgid "Fácil"
-msgstr "Fàcil"
-
-#: .\minijuegos\static\js\games\funciones-comunes.js:309
-msgid "Medio"
-msgstr "Mitjana"
-
-#: .\minijuegos\static\js\games\funciones-comunes.js:313
-msgid "Difícil"
-msgstr ""
-
-#: .\minijuegos\static\js\games\grid.js:133
+#: .\minijuegos\companyeras\companyeras.js:90
 msgid ""
-"¡Pon a prueba tu conocimiento! Rellena la cuadrícula con nombres de "
-"jugadoras que hayan militado en los dos equipos que coinciden en cada celda "
-"(fila y columna). ¡Completa el tablero y demuestra que eres quien más sabe "
-"de fútbol femenino!"
+"Adivina la futbolista misteriosa a partir de las compañeras con las que "
+"compartió vestuario. ¡Resuélvelo lo más rápido posible y mantén tu racha!"
 msgstr ""
-"Posa a prova el teu coneixement! Emplena la quadrícula amb noms de jugadores "
-"que hagen militat en els dos equips que coincidixen en cada cel·la (fila i "
-"columna). Completa el tauler i demostra que eres qui més sap de futbol "
-"femení!"
+"Endevina la futbolista misteriosa a partir de les companyes amb les que va"
+"compartir vestuari. ¡Resol y continua la teua ratxa!"
 
-#: .\minijuegos\static\js\games\grid.js:135
+#: .\minijuegos\companyeras\companyeras.js:152
+msgid "Jugadora"
+msgstr ""
+
+#: .\minijuegos\companyeras\companyeras.js:166
+msgid "Compañera misteriosa"
+msgstr "Companya misteriosa"
+
+#: .\minijuegos\grid\grid.js:90
+msgid ""
+"Cruza los equipos de cada fila y columna y completa el tablero con las "
+"jugadoras exactas. ¡Demuestra tu dominio del fútbol femenino y mantén tu "
+"racha!"
+msgstr ""
+"Creua els equips de cada fila i columna i completa el tabler amb les "
+"jugadores exactes. ¡Demostra el teu domini del futbol femení i continua la teua "
+"ratxa!"
+
+#: .\minijuegos\grid\grid.js:92
 msgid "Futfem Grid"
 msgstr "FutFem Graella"
 
-#: .\minijuegos\static\js\games\grid.js:263
+#: .\minijuegos\grid\grid.js:203
 msgid "No encontrada en las columnas."
 msgstr "No trobada a les columnes"
 
-#: .\minijuegos\static\js\games\grid.js:315
+#: .\minijuegos\grid\grid.js:254
 msgid "No se han encontrado coincidencias."
 msgstr "No s'han trobat coincidències."
 
-#: .\minijuegos\static\js\games\guesstrayectoria.js:99
+#: .\minijuegos\guess\adivina2.js:8
 msgid ""
-"Adivina la Jugadora de Fútbol es un juego de trivia donde debes identificar "
-"a una futbolista según los equipos en los que ha jugado. Usa las pistas, "
-"demuestra tu conocimiento y compite para ver quién acierta más."
+"Elige una jugadora y usa las 6 pistas para afinar: descubre qué coincide y "
+"si es mayor o más alta que tu intento. ¡Tienes 10 intentos para adivinarla y "
+"mantener tu racha!"
 msgstr ""
-"Endevina la Jugadora de Futbol és un joc de *trivia on has d'identificar a "
-"una futbolista segons els equips en els quals ha jugat. Usa les pistes, "
-"demostra el teu coneixement i competix per a veure qui encerta més."
+"Tria una jugadora i usa les 6 pistes per afinar: descobreix qué coincideix y "
+"si es major o més alta que el teu intent. ¡Tens 10 intents per adivinar-la i "
+"mantidre la teua ratxa!"
 
-#: .\minijuegos\static\js\games\guesstrayectoria.js:106
+#: .\minijuegos\guess\adivina2.js:50 .\minijuegos\guess\adivina2.js:315
+#: .\minijuegos\guess\adivina2.js:424
+msgid "Vidas restantes: "
+msgstr "Intents restants: "
+
+#: .\minijuegos\guess\adivina2.js:331
+msgid "Por favor, introduce el nombre de la jugadora."
+msgstr "Per favor, introdueix el nom de la jugadora."
+
+#: .\minijuegos\guess\adivina2.js:343
+msgid "Ya has probado esa jugadora."
+msgstr "Ja has probat aquesta jugadora."
+
+#: .\minijuegos\guesstrayectoria\guesstrayectoria.js:65
 msgid "Futfem Career"
 msgstr "FutFem Carrera"
 
-#: .\minijuegos\static\js\games\guesstrayectoria.js:242
+#: .\minijuegos\guesstrayectoria\guesstrayectoria.js:66
+msgid ""
+"Sigue la trayectoria de la jugadora escudo a escudo y descubre de quién se "
+"trata. Demuestra cuánto sabes de fútbol femenino y mantén tu racha."
+msgstr ""
+"Segueix la trajectoria de la jugadora club a club i descobreix de qui es "
+"tracta. Demostra quant saps de futbol femení i continua la teua ratxa."
+
+#: .\minijuegos\guesstrayectoria\guesstrayectoria.js:261
 msgid "Sigue intentando!"
 msgstr "Continua intentant!"
 
-#: .\minijuegos\static\js\games\wordle.js:90
+#: .\minijuegos\static\js\games\funciones-comunes.js:213
+#: .\minijuegos\static\js\games\funciones-comunes.js:219
+#: .\minijuegos\static\js\games\funciones-comunes.js:223
+#: .\minijuegos\static\js\games\funciones-comunes.js:228
+#: .\minijuegos\static\js\games\funciones-comunes.js:233
+#: .\minijuegos\static\js\games\funciones-comunes.js:237
+#: .\minijuegos\wordle\wordle.js:52 .\minijuegos\wordle\wordle.js:161
+msgid "¡Has Ganado!"
+msgstr "¡Has Guanyat!"
+
+#: .\minijuegos\static\js\games\funciones-comunes.js:304
+msgid "Iniciar"
+msgstr "Iniciar"
+
+#: .\minijuegos\static\js\games\funciones-comunes.js:315
+msgid "Selecciona dificultad"
+msgstr "Selecciona dificultat"
+
+#: .\minijuegos\static\js\games\funciones-comunes.js:321
+msgid "infinite"
+msgstr ""
+
+#: .\minijuegos\static\js\games\funciones-comunes.js:328
+msgid "Fácil"
+msgstr "Fàcil"
+
+#: .\minijuegos\static\js\games\funciones-comunes.js:333
+msgid "Medio"
+msgstr "Mitjana"
+
+#: .\minijuegos\static\js\games\funciones-comunes.js:338
+msgid "Difícil"
+msgstr ""
+
+#: .\minijuegos\wordle\wordle.js:90
 msgid "Error loading word."
 msgstr "Error carregant la paraula"
 
-#: .\minijuegos\static\js\games\wordle.js:347
+#: .\minijuegos\wordle\wordle.js:349
 msgid ""
 "¡Bienvenida a Wordle! Adivina la palabra oculta en 6 intentos. Cada letra "
 "correcta en la posición correcta se marcará en verde, las letras correctas "
@@ -160,3 +160,51 @@ msgstr ""
 "correcta en la posició correcta es marcarà en verd, les lletres correctes en "
 "la posició incorrecta es marcaran en groc, i les lletres incorrectes es "
 "marcaran en grisa. Bona sort!"
+
+#~ msgid "Ganado"
+#~ msgstr "Guanyat"
+
+#~ msgid "veces"
+#~ msgstr "vegades"
+
+#~ msgid "EDAD"
+#~ msgstr "EDAT"
+
+#~ msgid "VALOR"
+#~ msgstr "Valor de mercat"
+
+#~ msgid ""
+#~ "¡Pon a prueba tu memoria en \"Futfem Bingo\"! En este juego recibirás "
+#~ "jugadoras al azar y deberás colocarlas en las casillas de país, equipo o "
+#~ "liga que coincidan con su trayectoria. Cada jugadora tiene varias "
+#~ "características, y tu objetivo es encajarla correctamente en el tablero. "
+#~ "Gana quien logre completar su tarjeta como en un bingo tradicional, ¡pero "
+#~ "con fútbol femenino!"
+#~ msgstr ""
+#~ "Posa a prova la teua memòria en Futfem Bingo! En este joc rebràs "
+#~ "jugadores a l'atzar i hauràs de col·locar-les en les caselles de país, "
+#~ "equip o lliga que coincidisquen amb la seua trajectòria. Cada jugadora té "
+#~ "diverses característiques, i el teu objectiu és encaixar-la correctament "
+#~ "en el tauler. Gana qui aconseguisca completar la seua targeta com en un "
+#~ "bingo tradicional, però amb futbol femení!"
+
+#~ msgid ""
+#~ "¡Pon a prueba tu conocimiento! Rellena la cuadrícula con nombres de "
+#~ "jugadoras que hayan militado en los dos equipos que coinciden en cada "
+#~ "celda (fila y columna). ¡Completa el tablero y demuestra que eres quien "
+#~ "más sabe de fútbol femenino!"
+#~ msgstr ""
+#~ "Posa a prova el teu coneixement! Emplena la quadrícula amb noms de "
+#~ "jugadores que hagen militat en els dos equips que coincidixen en cada "
+#~ "cel·la (fila i columna). Completa el tauler i demostra que eres qui més "
+#~ "sap de futbol femení!"
+
+#~ msgid ""
+#~ "Adivina la Jugadora de Fútbol es un juego de trivia donde debes "
+#~ "identificar a una futbolista según los equipos en los que ha jugado. Usa "
+#~ "las pistas, demuestra tu conocimiento y compite para ver quién acierta "
+#~ "más."
+#~ msgstr ""
+#~ "Endevina la Jugadora de Futbol és un joc de trivia on has d'identificar a "
+#~ "una futbolista segons els equips en els quals ha jugat. Usa les pistes, "
+#~ "demostra el teu coneixement i competix per a veure qui encerta més."
